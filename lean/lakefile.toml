@@ -1,0 +1,14 @@
+name = "kin"
+version = "0.1.0"
+defaultTargets = ["Kin"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Kin"

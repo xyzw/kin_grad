@@ -1,0 +1,3999 @@
+\documentclass[final,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{bbold}
+\usepackage{tikz}
+\usepackage[square,numbers,sort]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{amsaddr}
+\makeatletter
+\AtBeginDocument{%
+  \advance\skip\footins by \dimexpr 11\p@-\footnotesep\relax
+  \def\footnoterule{\kern-\dimexpr 11\p@-\footnotesep+.4\p@\relax
+    \hrule\@width 5pc \kern\dimexpr 11\p@-\footnotesep\relax}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\1}{\mathbb{1}}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\Ts}{T_{\mathrm{S}}}
+\newcommand{\TW}{T_{\mathrm{W}}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\pint}{\mathop{\textstyle\int}\nolimits}
+\newcommand{\piint}{\mathop{\textstyle\iint}\nolimits}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Op}{Op}
+\DeclareMathOperator{\spec}{spec}
+\let\plainnabla\nabla
+\renewcommand{\nabla}{\bm{\plainnabla}}
+\let\plainDelta\Delta
+\renewcommand{\Delta}{\bm{\plainDelta}}
+\newcommand{\D}{\mathbf{D}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\title[Gradient expansion of the kinetic energy]{Gradient expansion of the kinetic energy\\ functional on the torus}
+
+\author[M.\,A. Csirik]{Mih\'aly~A.~Csirik}
+\hypersetup{
+  pdftitle={Gradient expansion of the kinetic energy functional on the torus},
+  pdfauthor={Mih\'aly A. Csirik}
+}
+\address{Department of Mathematical Sciences, Chalmers University of
+Technology and the University of Gothenburg, G\"oteborg, Sweden}
+\thanks{Email: \href{mailto:csirik@gmail.com}{\texttt{csirik@gmail.com}}}
+\subjclass[2020]{Primary 81V55; Secondary 81Q20, 35P20, 35J10, 81V74}
+
+\begin{document}
+
+\begin{abstract}
+The gradient expansion of the mixed-state kinetic energy of noninteracting
+fermions is well known in density functional theory. Through fourth order it
+consists of the Thomas--Fermi term, one ninth of the von Weizs\"acker
+term and the gradient term of Hodges. We prove this expansion
+rigorously, with an error bound, for slowly varying periodic
+perturbations of a constant density, where the perturbation is of
+Sobolev class.
+\end{abstract}
+
+\maketitle
+% Room for the second line of the MSC footnote on the first page.
+\enlargethispage{\baselineskip}
+
+\section{Introduction and main result}
+
+The noninteracting kinetic energy $\Ts(\rho)$ is the least kinetic
+energy of a Slater determinant with density $\rho$.
+Kohn and Sham~\cite{kohn1965self} decomposed the universal density
+functional of interacting electrons into $\Ts(\rho)$, the
+classical electrostatic energy and an exchange--correlation term.
+In the Kohn--Sham method $\Ts(\rho)$ is evaluated exactly through the
+orbitals.
+Orbital-free models replace $\Ts(\rho)$ by an explicit functional of
+$\rho$. The Thomas--Fermi--von Weizs\"acker
+model~\cite{benguria1981thomas} uses the Thomas--Fermi kinetic energy
+plus a multiple of the von Weizs\"acker gradient term.
+
+For slowly varying densities $\rho$ one has the approximation
+\[
+ \Ts(\rho)\approx T_\TF(\rho)+\TW(\rho)+T_4(\rho) .
+\]
+The leading term $T_\TF(\rho)$ is the Thomas--Fermi
+functional~\cite{thomas1927,fermi1927}, the
+integral of the kinetic energy density $c_\TF\,\rho(x)^{5/3}$ of the
+free Fermi gas at the local density $\rho(x)$, with the constant
+$c_\TF$ given below~\eqref{eq:functionals}. The second-order term $\TW(\rho)$ is one ninth
+of the von Weizs\"acker functional~\cite{weizsacker1935}, where the
+factor $\frac19$ is due to Kirzhnits~\cite{kirzhnits1957}. The
+fourth-order term $T_4(\rho)$ is due to
+Hodges~\cite{hodges1973quantum}; see~\cite[Sec.~6.7]{parr1989density}.
+The expansion is usually truncated here, because the integral of the
+sixth-order term diverges for atomic densities, both near the nucleus
+and at large distances~\cite{murphy1981sixth}.
+
+Instead of $\Ts(\rho)$ we use the mixed-state variant $T(\rho)$ defined
+in~\eqref{eq:T}, which minimizes over one-particle density matrices
+$0\le\gamma\le\1$, see~\cite{lieb1983density}. For densities on
+$\RR^3$ with an integer number of particles, $\int\rho=N\in\NN$, the
+corresponding functional $T(\rho)$ is the convex hull of $\Ts(\rho)$, and
+in particular it is at most
+$\Ts(\rho)$~\cite[Sec.~4.1]{lewin2023universal}.
+
+Throughout we use units with $\hbar=1$ and $m=\frac12$, so that the
+one-particle kinetic energy operator is $-\Delta$. A function on
+$\TT^3=\RR^3/\ZZ^3$ is regarded as a $\ZZ^3$-periodic function on $\RR^3$.
+
+Let $Q=[0,1)^3$ be the unit cell of the lattice $\ZZ^3$. A bounded
+operator $A$ on
+$L^2(\RR^3)$ is periodic if it commutes with all translations by
+vectors of $\ZZ^3$. For a periodic $A\ge0$ we define the trace per unit
+cell $\Tr_Q A=\Tr(\1_Q A\1_Q)\in[0,\infty]$. We extend $\Tr_Q$ by linearity to periodic $A$ with $\Tr_Q|A|<\infty$. For
+periodic $B,\gamma\ge0$, with $B$ possibly unbounded, we write
+$\Tr_Q(B\gamma)=\Tr_Q(B^{1/2}\gamma B^{1/2})\in[0,\infty]$, defined
+through the Bloch--Floquet formula~\eqref{eq:bloch-trace} in
+Section~\ref{sec:notation}.
+
+A one-particle density matrix is a periodic, locally trace class
+operator $\gamma$ on $L^2(\RR^3)$ with $0\le\gamma\le\1$ and
+$\Tr_Q(-\Delta\gamma)<\infty$.
+The density $\rho_\gamma\in L^1(\TT^3)$, $\rho_\gamma\ge0$, of a
+one-particle density matrix $\gamma$ is defined by duality,
+$\int_Q\varphi\rho_\gamma\,\dd x=\Tr_Q(\varphi\gamma)$ for
+all real periodic $\varphi\in L^\infty(\RR^3)$. If $\gamma$ has a continuous
+kernel, then $\rho_\gamma(x)=\gamma(x,x)$.
+For $\rho\ge0$ with $\sqrt\rho\in H^1(\TT^3)$ let
+\begin{equation}\label{eq:T}
+ \boxed{T(\rho)=\inf_{\substack{0\le\gamma\le\1\\ \rho_\gamma=\rho}}
+ \Tr_Q(-\Delta\gamma)}
+\end{equation}
+where $\gamma$ ranges over one-particle density matrices and the trace
+gives the kinetic energy per unit volume. Lieb proved attainment for the
+analogous $N$-particle problem on $\RR^3$~\cite{lieb1983density}
+(see also~\cite[Sec.~4.1]{lewin2023universal}).
+
+The Thomas--Fermi functional, one ninth of the von Weizs\"acker
+functional and Hodges' fourth-order gradient
+functional~\cite[Eqs.~(6.7.21) and~(6.7.23)]{parr1989density}, converted
+to the present setting and integrated over one cell, are
+\begin{equation}\label{eq:functionals}
+ \left.
+ \begin{aligned}
+ T_\TF(\rho)&=c_\TF\int_Q \rho^{5/3},\\
+ \TW(\rho)&=\frac19\int_Q|\nabla\sqrt\rho|^2,\\
+ T_4(\rho)&=\frac{1}{450\,c_\TF}\int_Q \rho^{1/3}
+ \Big[\Big(\frac{\Delta \rho}{\rho}\Big)^2
+ -\frac98\,\frac{\Delta \rho\,|\nabla \rho|^2}{\rho^3}
+ +\frac13\,\frac{|\nabla \rho|^4}{\rho^4}\Big] .
+ \end{aligned}
+ \;\right\}
+\end{equation}
+where $c_\TF=\frac35(6\pi^2)^{2/3}$ is the Thomas--Fermi constant.
+It is well known that for a constant density $\rho_0>0$ we have
+$T(\rho_0)=T_\TF(\rho_0)$; see Section~\ref{sec:notation} for a proof.
+
+\begin{theorem}[Gradient expansion of the kinetic energy]\label{thm:main}
+Let $\rho_0>0$, $R>0$, $0<\theta<\frac12$ and $s\ge12/\theta$.
+For every real
+$\sigma\in H^s(\TT^3)$ with $\|\sigma\|_{H^s}\le R$, set
+\[
+ \rho(x)=\rho_0+h^\theta\sigma(x) .
+\]
+Then there are $C<\infty$ and $h_0>0$,
+depending only on $\rho_0,\theta,s,R$, such that $\rho>0$ and
+\begin{equation}\label{eq:rigorous-GE}
+ \Big|h^5T(h^{-3}\rho)-T_\TF(\rho)-h^2\TW(\rho)
+          -h^4T_4(\rho)\Big|\le Ch^6,\qquad 0<h\le h_0 .
+\end{equation}
+The derivatives in \eqref{eq:functionals} are understood in the weak sense.
+\end{theorem}
+
+The theorem concerns slowly varying densities in the following sense.
+The density $h^{-3}\rho$ is $\ZZ^3$-periodic, while the Fermi wavelength,
+the natural length scale of a Fermi gas of this density, is of order
+$h$. Thus the density varies over about $h^{-1}$ Fermi wavelengths.
+Equivalently, the dilation $x\mapsto hx$ turns $h^{-3}\rho$ into the
+density $\rho(h\,\cdot)=\rho_0+h^\theta\sigma(h\,\cdot)$, which is of
+order one and $h^{-1}\ZZ^3$-periodic, and $h^5T(h^{-3}\rho)$ is its least
+kinetic energy per unit volume. In these variables each gradient
+carries a factor $h$: the Thomas--Fermi, von Weizs\"acker and
+fourth-order terms of $\rho(h\,\cdot)$, taken per unit volume, are
+$T_\TF(\rho)$, $h^2\TW(\rho)$ and $h^4T_4(\rho)$.
+Hence~\eqref{eq:rigorous-GE} is the gradient expansion of the slowly
+varying density $\rho(h\,\cdot)$, with $h$ as the small parameter.
+
+For fixed nonconstant $\sigma$, $\TW(\rho)$ is of order
+$h^{2\theta}$. The three integrals in $T_4(\rho)$ are respectively
+$O(h^{2\theta})$, $O(h^{3\theta})$ and $O(h^{4\theta})$. The first and
+last have nonzero leading coefficients. The restriction $\theta<\frac12$
+ensures that the quartic gradient term, including its factor $h^4$, is
+larger than the $O(h^6)$ remainder.
+
+The next proposition, proved in Section~\ref{sec:sobolev-lower}, shows
+that the Sobolev exponent $s$ in Theorem~\ref{thm:main} cannot be
+smaller than $3-\theta$.
+
+\begin{proposition}[Necessary Sobolev exponent]\label{prop:sobolev-lower}
+Fix $\rho_0>0$ and $0<\theta<\frac12$. If \eqref{eq:rigorous-GE} holds
+uniformly for smooth $\sigma$ in bounded subsets of $H^s(\TT^3)$, then
+$s\ge3-\theta$. At $s=3-\theta$ the error cannot be $o(h^6)$ uniformly.
+\end{proposition}
+
+The exponent $3-\theta$ of Proposition~\ref{prop:sobolev-lower} is far
+below the exponent $12/\theta$ of Theorem~\ref{thm:main}.
+Remark~\ref{rem:sobolev-response} shows that $3-\theta$ is the correct
+exponent for the part of the energy that is quadratic in the
+perturbation. There the exact energy is a Fourier multiplier, the
+inverse of the Lindhard function, and the gradient expansion replaces
+it by its Taylor polynomial of degree four
+(Figure~\ref{fig:lindhard}). The two agree for long waves but differ at
+wavelengths comparable to the Fermi wavelength, so the perturbation
+must carry little weight there.
+
+\begin{remark}[The exponent in linear response]\label{rem:sobolev-response}
+The exponent $3-\theta$ is optimal for the quadratic energy of the free
+gas in linear response about $\rho_0$. Put $k_F=(6\pi^2\rho_0)^{1/3}$.
+For the perturbation $h^\theta\sigma$,
+the Legendre transform of the quadratic pressure response is the form
+\[
+ \frac{2\pi^2 h^{2\theta}}{k_F}\sum_{k\in\ZZ^3}
+       D(\pi h|k|/k_F)^{-1}|\widehat\sigma(k)|^2,\qquad
+ D(z)=\frac12+\frac{1-z^2}{4z}\log\left|\frac{1+z}{1-z}\right|,
+\]
+where $D(0)=1$ and $D(1)=1/2$. Indeed the static density response to a
+potential is the Lindhard multiplier
+$(k_F/4\pi^2)D(\pi h|k|/k_F)$~\cite{lindhard1954}.
+The factor at $k=0$ is $k_F/4\pi^2$, the derivative of the density of
+the free gas with respect to its Fermi energy.
+The terms of second order in $h^\theta\sigma$ of
+$T_\TF(\rho)+h^2\TW(\rho)+h^4T_4(\rho)$ are
+\[
+ \frac{2\pi^2 h^{2\theta}}{k_F}\sum_{k\in\ZZ^3}
+       G(\pi h|k|/k_F)\,|\widehat\sigma(k)|^2,\qquad
+ G(z)=1+\frac{z^2}3+\frac{8z^4}{45},
+\]
+where the three terms of $G$ come from $T_\TF$, $\TW$ and $T_4$. This is
+the preceding form with $D(z)^{-1}$ replaced by $G(z)$. At zero, $D(z)^{-1}-G(z)=O(z^6)$ by Taylor
+expansion. At infinity, $D(z)=1/(3z^2)+O(z^{-4})$. Positivity and
+continuity of $D$ give\looseness=-1
+\[
+ |D(z)^{-1}-G(z)|\le C\min(z^6,z^4)\le Cz^{6-2\theta},\qquad z\ge0 .
+\]
+\looseness=0
+By this bound at each $z=\pi h|k|/k_F$, the two quadratic forms differ
+by at most
+\[
+ Ch^{2\theta}\sum_{k\in\ZZ^3}(h|k|)^{6-2\theta}|\widehat\sigma(k)|^2
+ =Ch^6\sum_{k\in\ZZ^3}|k|^{6-2\theta}|\widehat\sigma(k)|^2
+ \le Ch^6\|\sigma\|_{H^{3-\theta}}^2
+\]
+in absolute value. To see necessity,
+take $\sigma(x)=n^{-s}\cos(2\pi nx_1)$ and $h=\lambda/(2\pi n)$ with
+$n\in\NN$. They are bounded in $H^s(\TT^3)$ uniformly in $n$, with
+Fourier coefficients $\widehat\sigma(\pm n,0,0)=n^{-s}/2$ at
+$z=\lambda/(2k_F)$. Hence the two quadratic forms differ by
+\[
+ \frac{\pi^2}{k_F}\big(D(z)^{-1}-G(z)\big)h^{2\theta}n^{-2s}
+ =\frac{\pi^2}{k_F}\Big(\frac{2\pi}{\lambda}\Big)^{2s}
+ \big(D(z)^{-1}-G(z)\big)h^{2s+2\theta} .
+\]
+For sufficiently large fixed $\lambda$ the factor $D(z)^{-1}-G(z)$ is
+nonzero. A bound $Ch^6$ on the difference therefore requires
+$s\ge3-\theta$.
+\end{remark}
+
+\begin{figure}[!ht]
+\centering
+\definecolor{lindblue}{HTML}{257DE0}
+\definecolor{lindorange}{HTML}{F47230}
+\begin{tikzpicture}[
+  exact/.style={line width=0.9pt,lindblue},
+  approx/.style={line width=0.9pt,lindorange,dash pattern=on 4pt off 2.5pt},
+  guide/.style={line width=0.4pt,black!55,densely dotted},
+  axis/.style={line width=0.4pt,black!60}]
+\draw[axis] (0,4.8)--(0,0)--(6,0);
+\foreach \z in {0,1,...,5}
+  \draw[axis] ({1.2*\z},0)--({1.2*\z},-0.09) node[below,black,font=\footnotesize]{$\z$};
+\foreach \y/\l in {0/1,2.4/10,4.8/10^2}
+  \draw[axis] (0,\y)--(-0.09,\y) node[left,black,font=\footnotesize]{$\l$};
+\foreach \m in {2,...,9}{
+  \pgfmathsetmacro\t{log10(\m)}
+  \foreach \k in {0,1} \draw[axis] (0,{2.4*(\t+\k)})--(-0.05,{2.4*(\t+\k)});}
+\node[below,font=\footnotesize] at (5.4,-0.32) {$z$};
+\draw[guide] (1.2,0)--(1.2,4.8);
+\draw[guide] plot coordinates {
+  (0.6928,0.0000) (0.7200,0.0802) (0.7500,0.1653) (0.7800,0.2471) (0.8100,0.3257) (0.8400,0.4016)
+  (0.8700,0.4747) (0.9000,0.5454) (0.9300,0.6137) (0.9600,0.6799) (0.9900,0.7441) (1.0200,0.8063)
+  (1.0500,0.8667) (1.0800,0.9255) (1.1100,0.9826) (1.1399,1.0379) (1.1400,1.0382) (1.1699,1.0921)
+  (1.1700,1.0923) (1.1880,1.1241) (1.1962,1.1385) (1.1988,1.1430) (1.1999,1.1449) (1.2000,1.1451)
+  (1.2000,1.1451) (1.2000,1.1451) (1.2001,1.1453) (1.2012,1.1472) (1.2038,1.1517) (1.2120,1.1658)
+  (1.2300,1.1966) (1.2301,1.1968) (1.2600,1.2468) (1.2601,1.2470) (1.2900,1.2959) (1.3200,1.3438)
+  (1.3500,1.3906) (1.3800,1.4364) (1.4100,1.4813) (1.4400,1.5252) (1.4700,1.5681) (1.5000,1.6103)
+  (1.5300,1.6515) (1.5600,1.6920) (1.5900,1.7317) (1.6200,1.7707) (1.6500,1.8089) (1.6800,1.8465)
+  (1.7100,1.8834) (1.7400,1.9197) (1.7700,1.9553) (1.8000,1.9903) (1.8300,2.0248) (1.8600,2.0587)
+  (1.8900,2.0920) (1.9200,2.1249) (1.9500,2.1572) (1.9800,2.1890) (2.0100,2.2204) (2.0400,2.2512)
+  (2.0700,2.2817) (2.1000,2.3117) (2.1300,2.3412) (2.1600,2.3704) (2.1900,2.3992) (2.2200,2.4275)
+  (2.2500,2.4555) (2.2800,2.4831) (2.3100,2.5104) (2.3400,2.5373) (2.3700,2.5638) (2.4000,2.5900)
+  (2.4300,2.6159) (2.4600,2.6415) (2.4900,2.6668) (2.5200,2.6917) (2.5500,2.7164) (2.5800,2.7408)
+  (2.6100,2.7649) (2.6400,2.7887) (2.6700,2.8123) (2.7000,2.8356) (2.7300,2.8586) (2.7600,2.8814)
+  (2.7900,2.9039) (2.8200,2.9262) (2.8500,2.9483) (2.8800,2.9701) (2.9100,2.9917) (2.9400,3.0131)
+  (2.9700,3.0343) (3.0000,3.0552) (3.0300,3.0759) (3.0600,3.0965) (3.0900,3.1168) (3.1200,3.1370)
+  (3.1500,3.1569) (3.1800,3.1767) (3.2100,3.1962) (3.2400,3.2156) (3.2700,3.2349) (3.3000,3.2539)
+  (3.3300,3.2728) (3.3600,3.2914) (3.3900,3.3100) (3.4200,3.3283) (3.4500,3.3466) (3.4800,3.3646)
+  (3.5100,3.3825) (3.5400,3.4002) (3.5700,3.4178) (3.6000,3.4353) (3.6300,3.4526) (3.6600,3.4697)
+  (3.6900,3.4867) (3.7200,3.5036) (3.7500,3.5204) (3.7800,3.5370) (3.8100,3.5535) (3.8400,3.5698)
+  (3.8700,3.5860) (3.9000,3.6021) (3.9300,3.6181) (3.9600,3.6340) (3.9900,3.6497) (4.0200,3.6653)
+  (4.0500,3.6808) (4.0800,3.6962) (4.1100,3.7115) (4.1400,3.7266) (4.1700,3.7417) (4.2000,3.7566)
+  (4.2300,3.7715) (4.2600,3.7862) (4.2900,3.8008) (4.3200,3.8153) (4.3500,3.8298) (4.3800,3.8441)
+  (4.4100,3.8583) (4.4400,3.8725) (4.4700,3.8865) (4.5000,3.9004) (4.5300,3.9143) (4.5600,3.9281)
+  (4.5900,3.9417) (4.6200,3.9553) (4.6500,3.9688) (4.6800,3.9822) (4.7100,3.9955) (4.7400,4.0088)
+  (4.7700,4.0219) (4.8000,4.0350) (4.8300,4.0480) (4.8600,4.0609) (4.8900,4.0737) (4.9200,4.0865)
+  (4.9500,4.0991) (4.9800,4.1117) (5.0100,4.1242) (5.0400,4.1367) (5.0700,4.1491) (5.1000,4.1614)
+  (5.1300,4.1736) (5.1600,4.1857) (5.1900,4.1978) (5.2200,4.2098) (5.2500,4.2218) (5.2800,4.2337)
+  (5.3100,4.2455) (5.3400,4.2572) (5.3700,4.2689) (5.4000,4.2805) (5.4300,4.2921) (5.4600,4.3035)
+  (5.4900,4.3150) (5.5200,4.3263) (5.5500,4.3376) (5.5800,4.3489) (5.6100,4.3600) (5.6400,4.3712)
+  (5.6700,4.3822) (5.7000,4.3932) (5.7300,4.4042) (5.7600,4.4150) (5.7900,4.4259) (5.8200,4.4367)
+  (5.8500,4.4474) (5.8800,4.4580) (5.9100,4.4686) (5.9400,4.4792) (5.9700,4.4897) (6.0000,4.5001)};
+\draw[guide] plot coordinates {
+  (1.8480,0.0000) (1.8600,0.0269) (1.8900,0.0936) (1.9200,0.1593) (1.9500,0.2239) (1.9800,0.2876)
+  (2.0100,0.3502) (2.0400,0.4120) (2.0700,0.4729) (2.1000,0.5329) (2.1300,0.5920) (2.1600,0.6503)
+  (2.1900,0.7078) (2.2200,0.7646) (2.2500,0.8205) (2.2800,0.8757) (2.3100,0.9302) (2.3400,0.9840)
+  (2.3700,1.0372) (2.4000,1.0896) (2.4300,1.1414) (2.4600,1.1925) (2.4900,1.2431) (2.5200,1.2930)
+  (2.5500,1.3424) (2.5800,1.3911) (2.6100,1.4393) (2.6400,1.4870) (2.6700,1.5341) (2.7000,1.5807)
+  (2.7300,1.6267) (2.7600,1.6723) (2.7900,1.7174) (2.8200,1.7620) (2.8500,1.8061) (2.8800,1.8497)
+  (2.9100,1.8929) (2.9400,1.9357) (2.9700,1.9780) (3.0000,2.0199) (3.0300,2.0614) (3.0600,2.1025)
+  (3.0900,2.1432) (3.1200,2.1835) (3.1500,2.2233) (3.1800,2.2629) (3.2100,2.3020) (3.2400,2.3408)
+  (3.2700,2.3792) (3.3000,2.4173) (3.3300,2.4550) (3.3600,2.4924) (3.3900,2.5295) (3.4200,2.5662)
+  (3.4500,2.6026) (3.4800,2.6387) (3.5100,2.6745) (3.5400,2.7100) (3.5700,2.7452) (3.6000,2.7801)
+  (3.6300,2.8147) (3.6600,2.8490) (3.6900,2.8830) (3.7200,2.9168) (3.7500,2.9503) (3.7800,2.9835)
+  (3.8100,3.0164) (3.8400,3.0491) (3.8700,3.0816) (3.9000,3.1138) (3.9300,3.1457) (3.9600,3.1774)
+  (3.9900,3.2089) (4.0200,3.2401) (4.0500,3.2711) (4.0800,3.3019) (4.1100,3.3324) (4.1400,3.3628)
+  (4.1700,3.3929) (4.2000,3.4228) (4.2300,3.4524) (4.2600,3.4819) (4.2900,3.5112) (4.3200,3.5402)
+  (4.3500,3.5691) (4.3800,3.5977) (4.4100,3.6262) (4.4400,3.6544) (4.4700,3.6825) (4.5000,3.7104)
+  (4.5300,3.7381) (4.5600,3.7656) (4.5900,3.7930) (4.6200,3.8201) (4.6500,3.8471) (4.6800,3.8739)
+  (4.7100,3.9006) (4.7400,3.9270) (4.7700,3.9533) (4.8000,3.9795) (4.8300,4.0055) (4.8600,4.0313)
+  (4.8900,4.0569) (4.9200,4.0824) (4.9500,4.1078) (4.9800,4.1330) (5.0100,4.1580) (5.0400,4.1829)
+  (5.0700,4.2076) (5.1000,4.2322) (5.1300,4.2567) (5.1600,4.2810) (5.1900,4.3052) (5.2200,4.3292)
+  (5.2500,4.3531) (5.2800,4.3769) (5.3100,4.4005) (5.3400,4.4240) (5.3700,4.4473) (5.4000,4.4705)
+  (5.4300,4.4936) (5.4600,4.5166) (5.4900,4.5395) (5.5200,4.5622) (5.5500,4.5848) (5.5800,4.6073)
+  (5.6100,4.6296) (5.6400,4.6518) (5.6700,4.6740) (5.7000,4.6960) (5.7300,4.7179) (5.7600,4.7396)
+  (5.7900,4.7613) (5.8200,4.7828)};
+\node[anchor=south east,black!70,font=\footnotesize] at (0.85,0.72) {$3z^2$};
+\node[anchor=west,black!70,font=\footnotesize] at (2.5,0.85) {$\frac{8}{45}z^4$};
+\draw[approx] plot coordinates {
+  (0.0000,0.0000) (0.0300,0.0002) (0.0600,0.0009) (0.0900,0.0020) (0.1200,0.0035) (0.1500,0.0055)
+  (0.1800,0.0079) (0.2100,0.0108) (0.2400,0.0141) (0.2700,0.0179) (0.3000,0.0222) (0.3300,0.0270)
+  (0.3600,0.0323) (0.3900,0.0381) (0.4200,0.0444) (0.4500,0.0512) (0.4800,0.0587) (0.5100,0.0666)
+  (0.5400,0.0752) (0.5700,0.0843) (0.6000,0.0941) (0.6300,0.1044) (0.6600,0.1154) (0.6900,0.1271)
+  (0.7200,0.1393) (0.7500,0.1523) (0.7800,0.1659) (0.8100,0.1802) (0.8400,0.1952) (0.8700,0.2110)
+  (0.9000,0.2274) (0.9300,0.2445) (0.9600,0.2623) (0.9900,0.2808) (1.0200,0.3001) (1.0500,0.3200)
+  (1.0800,0.3407) (1.1100,0.3621) (1.1399,0.3840) (1.1400,0.3841) (1.1699,0.4068) (1.1700,0.4069)
+  (1.1880,0.4209) (1.1962,0.4273) (1.1988,0.4294) (1.1999,0.4302) (1.2000,0.4303) (1.2000,0.4303)
+  (1.2000,0.4303) (1.2001,0.4304) (1.2012,0.4313) (1.2038,0.4333) (1.2120,0.4399) (1.2300,0.4544)
+  (1.2301,0.4545) (1.2600,0.4791) (1.2601,0.4793) (1.2900,0.5045) (1.3200,0.5305) (1.3500,0.5571)
+  (1.3800,0.5843) (1.4100,0.6121) (1.4400,0.6404) (1.4700,0.6693) (1.5000,0.6987) (1.5300,0.7285)
+  (1.5600,0.7589) (1.5900,0.7897) (1.6200,0.8209) (1.6500,0.8525) (1.6800,0.8845) (1.7100,0.9168)
+  (1.7400,0.9495) (1.7700,0.9825) (1.8000,1.0158) (1.8300,1.0494) (1.8600,1.0832) (1.8900,1.1172)
+  (1.9200,1.1515) (1.9500,1.1859) (1.9800,1.2205) (2.0100,1.2553) (2.0400,1.2902) (2.0700,1.3252)
+  (2.1000,1.3604) (2.1300,1.3956) (2.1600,1.4308) (2.1900,1.4662) (2.2200,1.5015) (2.2500,1.5370)
+  (2.2800,1.5724) (2.3100,1.6078) (2.3400,1.6432) (2.3700,1.6786) (2.4000,1.7139) (2.4300,1.7493)
+  (2.4600,1.7845) (2.4900,1.8197) (2.5200,1.8549) (2.5500,1.8899) (2.5800,1.9249) (2.6100,1.9598)
+  (2.6400,1.9946) (2.6700,2.0293) (2.7000,2.0639) (2.7300,2.0984) (2.7600,2.1327) (2.7900,2.1670)
+  (2.8200,2.2011) (2.8500,2.2351) (2.8800,2.2689) (2.9100,2.3026) (2.9400,2.3362) (2.9700,2.3696)
+  (3.0000,2.4029) (3.0300,2.4360) (3.0600,2.4690) (3.0900,2.5018) (3.1200,2.5345) (3.1500,2.5670)
+  (3.1800,2.5994) (3.2100,2.6316) (3.2400,2.6636) (3.2700,2.6955) (3.3000,2.7272) (3.3300,2.7588)
+  (3.3600,2.7902) (3.3900,2.8214) (3.4200,2.8525) (3.4500,2.8834) (3.4800,2.9142) (3.5100,2.9448)
+  (3.5400,2.9752) (3.5700,3.0055) (3.6000,3.0356) (3.6300,3.0655) (3.6600,3.0953) (3.6900,3.1249)
+  (3.7200,3.1544) (3.7500,3.1837) (3.7800,3.2128) (3.8100,3.2418) (3.8400,3.2706) (3.8700,3.2993)
+  (3.9000,3.3278) (3.9300,3.3562) (3.9600,3.3844) (3.9900,3.4124) (4.0200,3.4403) (4.0500,3.4681)
+  (4.0800,3.4957) (4.1100,3.5231) (4.1400,3.5504) (4.1700,3.5775) (4.2000,3.6045) (4.2300,3.6314)
+  (4.2600,3.6581) (4.2900,3.6847) (4.3200,3.7111) (4.3500,3.7374) (4.3800,3.7635) (4.4100,3.7895)
+  (4.4400,3.8154) (4.4700,3.8411) (4.5000,3.8667) (4.5300,3.8922) (4.5600,3.9175) (4.5900,3.9427)
+  (4.6200,3.9677) (4.6500,3.9926) (4.6800,4.0174) (4.7100,4.0421) (4.7400,4.0666) (4.7700,4.0910)
+  (4.8000,4.1153) (4.8300,4.1394) (4.8600,4.1635) (4.8900,4.1874) (4.9200,4.2112) (4.9500,4.2348)
+  (4.9800,4.2584) (5.0100,4.2818) (5.0400,4.3051) (5.0700,4.3283) (5.1000,4.3513) (5.1300,4.3743)
+  (5.1600,4.3971) (5.1900,4.4199) (5.2200,4.4425) (5.2500,4.4650) (5.2800,4.4874) (5.3100,4.5097)
+  (5.3400,4.5318) (5.3700,4.5539) (5.4000,4.5759) (5.4300,4.5977) (5.4600,4.6195) (5.4900,4.6411)
+  (5.5200,4.6626) (5.5500,4.6841) (5.5800,4.7054) (5.6100,4.7266) (5.6400,4.7478) (5.6700,4.7688)
+  (5.7000,4.7898) (5.7147,4.8000)} node[above,black,font=\footnotesize]{$G(z)$};
+\draw[exact] plot coordinates {
+  (0.0000,0.0000) (0.0300,0.0002) (0.0600,0.0009) (0.0900,0.0020) (0.1200,0.0035) (0.1500,0.0055)
+  (0.1800,0.0079) (0.2100,0.0108) (0.2400,0.0141) (0.2700,0.0179) (0.3000,0.0222) (0.3300,0.0270)
+  (0.3600,0.0324) (0.3900,0.0382) (0.4200,0.0446) (0.4500,0.0516) (0.4800,0.0591) (0.5100,0.0673)
+  (0.5400,0.0762) (0.5700,0.0858) (0.6000,0.0960) (0.6300,0.1071) (0.6600,0.1190) (0.6900,0.1318)
+  (0.7200,0.1455) (0.7500,0.1603) (0.7800,0.1763) (0.8100,0.1935) (0.8400,0.2120) (0.8700,0.2321)
+  (0.9000,0.2539) (0.9300,0.2777) (0.9600,0.3038) (0.9900,0.3325) (1.0200,0.3643) (1.0500,0.3999)
+  (1.0800,0.4404) (1.1100,0.4872) (1.1399,0.5426) (1.1400,0.5429) (1.1699,0.6127) (1.1700,0.6131)
+  (1.1880,0.6684) (1.1962,0.7014) (1.1988,0.7146) (1.1999,0.7214) (1.2000,0.7223) (1.2000,0.7225)
+  (1.2000,0.7226) (1.2001,0.7235) (1.2012,0.7304) (1.2038,0.7439) (1.2120,0.7790) (1.2300,0.8422)
+  (1.2301,0.8427) (1.2600,0.9309) (1.2601,0.9313) (1.2900,1.0090) (1.3200,1.0804) (1.3500,1.1469)
+  (1.3800,1.2096) (1.4100,1.2692) (1.4400,1.3261) (1.4700,1.3807) (1.5000,1.4333) (1.5300,1.4840)
+  (1.5600,1.5331) (1.5900,1.5807) (1.6200,1.6269) (1.6500,1.6718) (1.6800,1.7155) (1.7100,1.7581)
+  (1.7400,1.7997) (1.7700,1.8403) (1.8000,1.8799) (1.8300,1.9187) (1.8600,1.9567) (1.8900,1.9938)
+  (1.9200,2.0303) (1.9500,2.0660) (1.9800,2.1010) (2.0100,2.1353) (2.0400,2.1691) (2.0700,2.2022)
+  (2.1000,2.2348) (2.1300,2.2668) (2.1600,2.2983) (2.1900,2.3292) (2.2200,2.3597) (2.2500,2.3897)
+  (2.2800,2.4192) (2.3100,2.4483) (2.3400,2.4769) (2.3700,2.5052) (2.4000,2.5330) (2.4300,2.5604)
+  (2.4600,2.5875) (2.4900,2.6142) (2.5200,2.6405) (2.5500,2.6665) (2.5800,2.6921) (2.6100,2.7174)
+  (2.6400,2.7424) (2.6700,2.7670) (2.7000,2.7914) (2.7300,2.8155) (2.7600,2.8393) (2.7900,2.8628)
+  (2.8200,2.8860) (2.8500,2.9090) (2.8800,2.9316) (2.9100,2.9541) (2.9400,2.9763) (2.9700,2.9982)
+  (3.0000,3.0199) (3.0300,3.0414) (3.0600,3.0627) (3.0900,3.0837) (3.1200,3.1045) (3.1500,3.1251)
+  (3.1800,3.1455) (3.2100,3.1657) (3.2400,3.1857) (3.2700,3.2054) (3.3000,3.2250) (3.3300,3.2444)
+  (3.3600,3.2637) (3.3900,3.2827) (3.4200,3.3016) (3.4500,3.3203) (3.4800,3.3388) (3.5100,3.3571)
+  (3.5400,3.3753) (3.5700,3.3933) (3.6000,3.4112) (3.6300,3.4289) (3.6600,3.4465) (3.6900,3.4639)
+  (3.7200,3.4812) (3.7500,3.4983) (3.7800,3.5152) (3.8100,3.5321) (3.8400,3.5488) (3.8700,3.5653)
+  (3.9000,3.5818) (3.9300,3.5980) (3.9600,3.6142) (3.9900,3.6302) (4.0200,3.6462) (4.0500,3.6620)
+  (4.0800,3.6776) (4.1100,3.6932) (4.1400,3.7086) (4.1700,3.7239) (4.2000,3.7391) (4.2300,3.7542)
+  (4.2600,3.7692) (4.2900,3.7841) (4.3200,3.7988) (4.3500,3.8135) (4.3800,3.8280) (4.4100,3.8425)
+  (4.4400,3.8569) (4.4700,3.8711) (4.5000,3.8853) (4.5300,3.8993) (4.5600,3.9133) (4.5900,3.9271)
+  (4.6200,3.9409) (4.6500,3.9546) (4.6800,3.9682) (4.7100,3.9817) (4.7400,3.9951) (4.7700,4.0084)
+  (4.8000,4.0217) (4.8300,4.0348) (4.8600,4.0479) (4.8900,4.0609) (4.9200,4.0738) (4.9500,4.0866)
+  (4.9800,4.0994) (5.0100,4.1121) (5.0400,4.1246) (5.0700,4.1372) (5.1000,4.1496) (5.1300,4.1620)
+  (5.1600,4.1743) (5.1900,4.1865) (5.2200,4.1986) (5.2500,4.2107) (5.2800,4.2227) (5.3100,4.2346)
+  (5.3400,4.2465) (5.3700,4.2583) (5.4000,4.2700) (5.4300,4.2817) (5.4600,4.2933) (5.4900,4.3048)
+  (5.5200,4.3163) (5.5500,4.3277) (5.5800,4.3391) (5.6100,4.3504) (5.6400,4.3616) (5.6700,4.3727)
+  (5.7000,4.3838) (5.7300,4.3949) (5.7600,4.4059) (5.7900,4.4168) (5.8200,4.4277) (5.8500,4.4385)
+  (5.8800,4.4492) (5.9100,4.4599) (5.9400,4.4706) (5.9700,4.4812) (6.0000,4.4917)} node[right,black,font=\footnotesize]{$D(z)^{-1}$};
+\end{tikzpicture}
+\caption{The multiplier $D(z)^{-1}$ of the exact quadratic energy
+(solid) and the polynomial $G(z)$ that the gradient
+expansion puts in its place (dashed), with a logarithmic vertical
+axis (Remark~\ref{rem:sobolev-response}). Their Taylor expansions agree
+through fourth order at $z=0$, with
+$D(z)^{-1}-G(z)=\frac{104}{945}z^6+O(z^8)$. At $z=1$, where the
+wavenumber is twice the Fermi wavenumber, $D(z)^{-1}$ has infinite slope. The dotted curves are
+the asymptotes $3z^2$ and $\frac{8}{45}z^4$.}
+\label{fig:lindhard}
+\end{figure}
+
+\medskip
+
+\noindent\textbf{Acknowledgments.} The author acknowledges funding from
+the European Research Council through ERC-2021-STG Grant Agreement
+No.~101041487 \mbox{(REGAL)}.
+
+\medskip
+
+\noindent\textbf{AI disclosure.} The large language models Claude
+Fable~5.2 and Claude Opus~5.5 (Anthropic), and GPT-6.2 Astra (OpenAI),
+were used throughout the development of this paper. The author has
+reviewed all content and takes full responsibility for the contents of
+this paper.
+
+\medskip
+
+\noindent\textbf{Lean formalization.} The Lean~4 project in
+\texttt{lean/}\footnote{Available at
+\url{https://github.com/xyzw/kin_grad}.}
+formalizes the main theorem and its proof relative to well-known results
+from analysis and explicit semiclassical estimates.
+
+\section{Proofs}
+
+\subsection{Notation}\label{sec:notation}
+
+For a periodic $f$ we use the Fourier coefficients
+\[
+ \widehat f(k)=\int_Q f(x)e^{-2\pi i k\cdot x}\,\dd x,\qquad k\in\ZZ^3.
+\]
+Below, $C$ and $c$ denote positive constants whose values may change from
+line to line. They never depend on $h$, $x$, $E$ or on the choice of a
+potential within the class defined in Section~\ref{sec:sharp}. We write
+$\|f\|_{C^k}=\max_{|\alpha|\le k}\sup_x|\partial^\alpha f(x)|$.
+
+\subsubsection{Bloch--Floquet decomposition}
+Let $Q^*=[-\pi,\pi)^3$. By the
+Bloch--Floquet decomposition~\cite[Sec.~XIII.16]{reed1978methods},
+\cite[Ch.~7]{lewin2024spectral}, a periodic $A$ is unitarily equivalent to a direct integral
+$\int^\oplus_{Q^*}A_q\,\dd q/(2\pi)^3$ of operators $A_q$ on $L^2(\TT^3)$,
+and
+\begin{equation}\label{eq:bloch-trace}
+ \Tr_Q A=\frac{1}{(2\pi)^3}\int_{Q^*}\Tr_{L^2(\TT^3)}A_q\,\dd q .
+\end{equation}
+Similarly, for $B,\gamma\ge0$ on $L^2(\TT^3)$, with $B$ possibly unbounded,
+we write
+\[
+ \Tr_{L^2(\TT^3)}(B\gamma)=\Tr_{L^2(\TT^3)}(B^{1/2}\gamma B^{1/2}).
+\]
+The fibers of $-\Delta$ are the operators $(-i\nabla+q)^2$ on
+$L^2(\TT^3)$, and multiplication by a periodic function acts in each
+fiber as multiplication by the same function. Thus $\Tr_Q$ averages the traces of all Bloch fibers
+with the normalized quasimomentum measure. In particular it retains the
+continuum of occupied momenta even for a constant potential.
+
+\subsubsection{The free Fermi gas}
+For $w>0$ the free Fermi gas on $\RR^3$ with
+Fermi energy $w$ is the Fermi sea
+\[
+ \gamma_w=\1_{(-\infty,w)}(-\Delta),\qquad
+ \gamma_w(x,y)=\frac{1}{(2\pi)^3}\int_{|k|^2<w}e^{ik\cdot(x-y)}\,\dd k,
+\]
+in which every plane wave $e^{ik\cdot x}$ with $|k|^2<w$ is occupied. Its
+density and its kinetic energy per unit volume are the constants
+\[
+ \rho_{\gamma_w}=\frac{1}{(2\pi)^3}\int_{|k|^2<w}\dd k=\frac{w^{3/2}}{6\pi^2},
+ \qquad
+ \Tr_Q(-\Delta\gamma_w)=\frac{1}{(2\pi)^3}\int_{|k|^2<w}|k|^2\,\dd k
+ =\frac{w^{5/2}}{10\pi^2}.
+\]
+Eliminating $w$ gives $\Tr_Q(-\Delta\gamma_w)=t(\rho_{\gamma_w})$,
+where
+\[
+ t(\rho)=c_\TF\,\rho^{5/3}
+\]
+is the integrand of $T_\TF$. The pressure of the Fermi sea is
+\[
+ p(w)=\Tr_Q(-\Delta-w)_-
+ =\frac{1}{(2\pi)^3}\int_{\RR^3}\big(|k|^2-w\big)_-\,\dd k
+ =\frac{w_+^{5/2}}{15\pi^2},\qquad w\in\RR,
+\]
+where $x_\pm=\max\{\pm x,0\}$, also for self-adjoint operators via the
+spectral theorem. We work with the pressure rather than with the
+kinetic energy because it is a function of the potential, not of the
+density. Indeed, Proposition~\ref{prop:lower} below with $h=1$ and $u\equiv w$
+shows that
+$-p(w)$ is the least value of $\Tr_Q\big((-\Delta-w)\gamma\big)$ over all
+one-particle density matrices $\gamma$, attained at $\gamma_w$. This
+minimization carries no density constraint, and the density and the
+kinetic energy are recovered from $p$ by differentiation. The first
+derivative $p'(w)=w_+^{3/2}/(6\pi^2)$ is the density of $\gamma_w$. The
+second derivative $p''(w)=w_+^{1/2}/(4\pi^2)$ is the derivative of the
+density with respect to the Fermi energy, which equals the squared
+density times the compressibility. For $u>0$ and $\rho=p'(u)$,
+\begin{equation}\label{eq:legendre-TF}
+ u\rho-p(u)=\frac{u^{5/2}}{10\pi^2}=t(\rho).
+\end{equation}
+Since $p$ is convex,
+\[
+ t(\rho)=\sup_{u\in\RR}\big(u\rho-p(u)\big)
+\]
+is the Legendre transform of $p$.
+
+For a constant density $\rho_0>0$ we have $T(\rho_0)=t(\rho_0)$.
+For the lower bound let $\gamma$ be a one-particle density matrix with
+$\rho_\gamma=\rho_0$ and let $u\in\RR$. Then
+$\Tr_Q\gamma=\int_Q\rho_\gamma\,\dd x=\rho_0$, so the minimization
+property of $p$ stated above gives
+\[
+ \Tr_Q(-\Delta\gamma)-u\rho_0=\Tr_Q\big((-\Delta-u)\gamma\big)\ge-p(u).
+\]
+Taking the infimum over $\gamma$ and then the supremum over $u$, we
+obtain
+\[
+ T(\rho_0)\ge\sup_{u\in\RR}\big(u\rho_0-p(u)\big)=t(\rho_0).
+\]
+For the upper bound take $u=(6\pi^2\rho_0)^{2/3}$, so that
+$p'(u)=\rho_0$. The Fermi sea $\gamma_u$ is translation invariant, in
+particular periodic, so it is a one-particle density matrix. Its
+density is the constant $\rho_0$, hence it is admissible
+in~\eqref{eq:T}. Therefore
+\[
+ T(\rho_0)\le\Tr_Q(-\Delta\gamma_u)=\frac{u^{5/2}}{10\pi^2}=t(\rho_0)
+\]
+by~\eqref{eq:legendre-TF}, as we wanted.
+
+\subsection{Fermi gas in an external potential}\label{sec:potential}
+
+For $h>0$ and real $u\in C^\infty(\TT^3)$, we consider the Fermi gas in
+the external potential $-u$ with Fermi level zero, so that $u$ plays
+the role of a local Fermi energy. Set
+\[
+ \gamma^h_u=\1_{(-\infty,0)}(-h^2\Delta-u).
+\]
+Since $u$ is $\ZZ^3$-periodic, $\gamma^h_u$ is periodic, but for
+nonconstant $u$ it is in general no longer translation invariant.
+Its normalized density is $\rho^h(x;u)=h^3\,\gamma^h_u(x,x)$, and for
+$E\in\RR$ we have
+\[
+ \rho^h(x;u+E)=h^3\,\1_{(-\infty,E)}(-h^2\Delta-u)(x,x).
+\]
+The local pressure is
+\[
+ p^h(x;u)=h^3\,(-h^2\Delta-u)_-(x,x),
+\]
+and the pressure is
+\begin{equation}\label{eq:bulk-pressure}
+ P^h(u)=\int_Q p^h(x;u)\,\dd x=h^3\Tr_Q(-h^2\Delta-u)_- .
+\end{equation}
+The kernels are smooth by Lemma~\ref{lem:kernels}. Finally, let
+\begin{equation}\label{eq:J}
+ \boxed{e^h(\rho,u)=\int_Q u\rho\,\dd x-P^h(u).}
+\end{equation}
+We call $e^h$ the dual functional.
+
+The proof of Theorem~\ref{thm:main} follows the same route as for the
+free Fermi gas, with a nonconstant potential $u$. We do not analyze
+the constrained search $T(\rho)$ directly. Instead we expand the pressure
+$P^h(u)$, which reduces to $p(w)$ for a constant $u\equiv w$, and use
+the dual functional $e^h(\rho,u)$.
+The next proposition shows that $e^h(\rho,u)$ bounds
+$h^5T(h^{-3}\rho)$ from below for every $u$, and that it equals the
+kinetic energy $h^3\Tr_Q(-h^2\Delta\gamma^h_u)$ of $\gamma^h_u$ when
+$\rho^h(\cdot;u)=\rho$. Theorem~\ref{thm:trial} shows that the bound is sharp
+up to $O(h^6)$ for a suitable $u$.
+
+\begin{proposition}[Lower bound]\label{prop:lower}
+Let $u\in C^\infty(\TT^3)$ be real. For every one-particle density matrix $\gamma$,
+\begin{equation}\label{eq:dual}
+ h^3\Tr_Q(-h^2\Delta\gamma)-h^3\int_Q u\rho_\gamma\,\dd x
+ \ \ge\ -P^h(u),
+\end{equation}
+with equality for $\gamma=\gamma^h_u$. Consequently, for every $\rho\ge0$
+with $\sqrt\rho\in H^1(\TT^3)$,
+\begin{equation}\label{eq:dual-lower}
+ h^5T(h^{-3}\rho)\ \ge\ e^h(\rho,u).
+\end{equation}
+\end{proposition}
+
+In other words, the Fermi density $\rho^h(\cdot;u)$
+is a subgradient of $P^h$ at $u$. Indeed, applying~\eqref{eq:dual} at a
+real smooth periodic potential $v$ to $\gamma^h_u$ and using equality at $u$ gives
+\[
+ P^h(v)\ge P^h(u)+\int_Q\big(v(x)-u(x)\big)\rho^h(x;u)\,\dd x .
+\]
+
+\begin{proof}
+\textbf{Step 1. One fiber.} Decompose $\gamma=\int^\oplus\gamma_q$. The
+fibers of $-h^2\Delta-u$ are the operators $h^2(-i\nabla+q)^2-u$ on $L^2(\TT^3)$. By
+\eqref{eq:bloch-trace}, for almost every $q$ we have $0\le\gamma_q\le\1$,
+$\Tr_{L^2(\TT^3)}\gamma_q<\infty$ and
+$\Tr_{L^2(\TT^3)}\big((-i\nabla+q)^2\gamma_q\big)<\infty$. The operator $h^2(-i\nabla+q)^2-u$
+is self-adjoint, bounded below and has compact resolvent. Let
+$\varphi_1,\varphi_2,\dots$ be an orthonormal basis of eigenfunctions,
+\[
+ \big(h^2(-i\nabla+q)^2-u\big)\varphi_j=\lambda_j\varphi_j .
+\]
+Write
+\[
+ \gamma_q=\sum_i\mu_i|\psi_i\rangle\langle\psi_i|
+\]
+with $\psi_i$ in $H^1(\TT^3)$, the form domain of $h^2(-i\nabla+q)^2-u$. Its
+quadratic form is $\psi\mapsto\sum_j\lambda_j|\langle\varphi_j,\psi\rangle|^2$
+on $H^1(\TT^3)$. Evaluating it at each $\psi_i$ and summing with the weights
+$\mu_i$ gives
+\begin{align*}
+ h^2\Tr_{L^2(\TT^3)}\big((-i\nabla+q)^2\gamma_q\big)
+ -\Tr_{L^2(\TT^3)}(u\gamma_q)
+ &=\sum_i\mu_i\sum_j\lambda_j|\langle\varphi_j,\psi_i\rangle|^2\\
+ &=\sum_j\lambda_j\langle\varphi_j,\gamma_q\varphi_j\rangle .
+\end{align*}
+The sums may be exchanged by Tonelli's theorem, applied with
+$\lambda_j+\|u\|_\infty\ge0$ in place of $\lambda_j$, since
+$\sum_i\mu_i\sum_j|\langle\varphi_j,\psi_i\rangle|^2=\Tr_{L^2(\TT^3)}\gamma_q<\infty$.
+As $0\le\langle\varphi_j,\gamma_q\varphi_j\rangle\le1$, the right side is at
+least
+\[
+ \sum_{\lambda_j<0}\lambda_j=-\Tr_{L^2(\TT^3)}\big(h^2(-i\nabla+q)^2-u\big)_- .
+\]
+We have shown that for almost every $q\in Q^*$,
+\begin{multline}\label{eq:fiber-bound}
+ h^2\Tr_{L^2(\TT^3)}\big((-i\nabla+q)^2\gamma_q\big)
+ -\Tr_{L^2(\TT^3)}(u\gamma_q)\\
+ \ge-\Tr_{L^2(\TT^3)}\big(h^2(-i\nabla+q)^2-u\big)_- ,
+\end{multline}
+with equality for $\gamma_q=\1_{(-\infty,0)}\big(h^2(-i\nabla+q)^2-u\big)$.
+
+\smallskip\noindent\textbf{Step 2. Averaging.} We integrate~\eqref{eq:fiber-bound} over $q\in Q^*$
+with respect to $(2\pi)^{-3}\dd q$. By~\eqref{eq:bloch-trace} this gives
+\[
+ \Tr_Q(-h^2\Delta\gamma)-\Tr_Q(u\gamma)\ge-\Tr_Q(-h^2\Delta-u)_- .
+\]
+Here $\Tr_Q(u\gamma)=\int_Qu\rho_\gamma\,\dd x$ by the definition of
+$\rho_\gamma$ with $\varphi=u$, and $h^3\Tr_Q(-h^2\Delta-u)_-=P^h(u)$
+by~\eqref{eq:bulk-pressure}. Multiplying by $h^3$ we obtain~\eqref{eq:dual}.
+If $h^3\rho_\gamma=\rho$, the second term on the left
+of~\eqref{eq:dual} equals $\int_Qu\rho$, and the first equals
+$h^5\Tr_Q(-\Delta\gamma)$. Taking the infimum over such $\gamma$ and using the
+definition~\eqref{eq:T} of $T$ at the density $h^{-3}\rho$ gives
+\eqref{eq:dual-lower}.
+
+\smallskip\noindent\textbf{Step 3. Equality.} The fibers of $\gamma^h_u$ are the
+projections $\1_{(-\infty,0)}\big(h^2(-i\nabla+q)^2-u\big)$. By the min-max
+principle and $u\le\|u\|_\infty$, the rank of such a projection is at most
+the number of points of $2\pi\ZZ^3+q$ in the ball of radius
+$h^{-1}\|u\|_\infty^{1/2}$, hence at most $N=C(1+h^{-3}\|u\|_\infty^{3/2})$,
+uniformly in $q$. For $\lambda_j<0$ we have $h^2\|(-i\nabla+q)\varphi_j\|^2
+=\lambda_j+\langle\varphi_j,u\varphi_j\rangle\le\|u\|_\infty$. Therefore
+\begin{gather*}
+ \Tr_{L^2(\TT^3)}\1_{(-\infty,0)}\big(h^2(-i\nabla+q)^2-u\big)\le N,\\
+ \Tr_{L^2(\TT^3)}\Big((-i\nabla+q)^2\,
+ \1_{(-\infty,0)}\big(h^2(-i\nabla+q)^2-u\big)\Big)
+ \le Nh^{-2}\|u\|_\infty,
+\end{gather*}
+and by~\eqref{eq:bloch-trace}, $\Tr_Q\gamma^h_u<\infty$ and
+$\Tr_Q(-\Delta\gamma^h_u)<\infty$.
+Thus $\gamma^h_u$ is a one-particle density matrix, and by the equality case
+of~\eqref{eq:fiber-bound}, equality holds in~\eqref{eq:dual} for
+$\gamma=\gamma^h_u$.
+\end{proof}
+
+By Proposition~\ref{prop:lower}, the dual functional $e^h(\rho,u)$ bounds
+$h^5T(h^{-3}\rho)$ from below for every $u$. For the matching upper bound
+we need a trial
+state whose density is exactly $\rho$. The states whose energy we can
+compute, such as $\gamma^h_u$ and the mixtures of two Fermi projections
+used in Section~\ref{sec:proof}, have densities that agree with $\rho$ only up
+to small errors. To measure how far such a state is from equality in the
+lower bound~\eqref{eq:dual}, we define the excess of a one-particle density
+matrix $\gamma$ at a real $u\in C^\infty(\TT^3)$ as the difference of the
+two sides of~\eqref{eq:dual},
+\[
+ \mathcal E_u(\gamma)=h^3\Tr_Q(-h^2\Delta\gamma)-h^3\int_Qu\rho_\gamma\,\dd x+P^h(u) .
+\]
+It is the excess grand potential of $\gamma$ over the Fermi sea $\gamma^h_u$.
+By Proposition~\ref{prop:lower} it is nonnegative and vanishes for
+$\gamma=\gamma^h_u$. The next theorem corrects the density by transporting a
+state of density $m$ along a diffeomorphism\footnote{Similar ideas, in
+which a state is deformed by a diffeomorphism in order to prescribe its
+density, were used in the works of Bokanowski and
+Gr\'ebert~\cite{bokanowski1996decomposition,bokanowski1996deformations,bokanowski1998utilization}.}
+that pushes $m$ to $\rho$. The
+cost is $2\mathcal E_u(\gamma)$ plus a term quadratic in $m-\rho$. In
+particular, an error of order $h^3$ in the density costs only $O(h^6)$ in
+energy.
+
+The theorem involves the kinetic energy density $\tau_\gamma$ of the
+state, a nonnegative function with
+$\int_Q\tau_\gamma\,\dd x=\Tr_Q(-\Delta\gamma)$. It is defined in
+Appendix~\ref{app:transport}, and for a smooth kernel it equals
+$\tau_\gamma(x)=\nabla_x\cdot\nabla_y\gamma(x,y)|_{y=x}$.
+
+\begin{theorem}[Upper bound via transport]\label{thm:trial}
+Let $m,\rho\in C^2(\TT^3)$ be real functions such that $m(x)\ge c$ and
+$\rho(x)\ge c$ for all $x\in\TT^3$, with some constant $c>0$, and
+\[
+ \int_Qm=\int_Q\rho .
+\]
+Let $\gamma$ be a one-particle density matrix such
+that $h^3\rho_\gamma=m$ and $\tau_\gamma$ is bounded. Let $u\in C^\infty(\TT^3)$ be real. If
+$\|m-\rho\|_2$ is sufficiently small, then for $0<h\le1$,
+\begin{equation}\label{eq:upper}
+ h^5T(h^{-3}\rho)
+ \le e^h(\rho,u)+2\mathcal E_u(\gamma)+C\big(\|m-\rho\|_2^2+h^2\|\nabla(m-\rho)\|_2^2\big).
+\end{equation}
+The constant $C$ and the smallness threshold for $\|m-\rho\|_2$ depend only
+on $c$ and on upper bounds for $\|m\|_{C^2}$, $\|\rho\|_{C^2}$,
+$\|u\|_{C^2}$ and $\|h^5\tau_\gamma\|_\infty$. In particular, they do not
+depend on $h$ as long as these four norms stay bounded.
+\end{theorem}
+
+The rather lengthy proof of the theorem is given in
+Appendix~\ref{app:transport}.
+
+\subsection{Local and integrated coefficients}\label{sec:local}
+
+Proposition~\ref{prop:lower} and Theorem~\ref{thm:trial} show that
+$h^5T(h^{-3}\rho)$ equals $e^h(\rho,u)$ up to $O(h^6)$ whenever there
+is a state $\gamma$ as in Theorem~\ref{thm:trial} with
+\[
+ \mathcal E_u(\gamma)=O(h^6),\qquad
+ \|m-\rho\|_2+h\|\nabla(m-\rho)\|_2=O(h^3).
+\]
+Below we construct such $u$ and $\gamma$ and expand
+$e^h(\rho,u)=\int_Qu\rho-P^h(u)$ up to $O(h^6)$. Both tasks use expansions
+of the local density $\rho^h(\cdot;u)$ and the local pressure $p^h(\cdot;u)$ in powers of
+$h^2$ whose coefficients are local functions of $u$ and its derivatives. In
+this subsection we compute these coefficients from the diagonal of the
+kernel of the Schr\"odinger semigroup, and transfer them to general
+functions of $-h^2\Delta-u$.
+
+Let $\omega$ be a standard Brownian bridge in $\RR^3$ on $[0,1]$, that is,
+$\omega(s)=B(s)-sB(1)$ for a standard Brownian motion $B$ in $\RR^3$ with
+$B(0)=0$, and let $\mathbb E$ denote the expectation with respect to the law
+of $B$. The bridge $\omega$ is a Brownian motion conditioned to return to the origin at
+time one. Thus $\omega(0)=\omega(1)=0$, and $\omega$ is a centered Gaussian
+process with covariance
+\[
+ \mathbb E\big(\omega^i(s)\omega^j(t)\big)=\delta_{ij}\,G(s,t),\qquad
+ G(s,t)=\min(s,t)-st .
+\]
+In terms of $\omega$, the Feynman--Kac formula~\cite{simon2005functional}
+on the diagonal reads
+\begin{equation}\label{eq:feynman-kac}
+ e^{-t(-\frac12\Delta+V)}(x,x)
+ =(2\pi t)^{-3/2}\,\mathbb E\exp\Big(-t\int_0^1V\big(x+\sqrt t\,\omega(s)\big)\,\dd s\Big)
+\end{equation}
+for $t>0$, $x\in\RR^3$ and real, bounded, continuous $V$ on $\RR^3$. The free
+heat kernel is $e^{t\Delta/2}(x,y)=(2\pi t)^{-3/2}e^{-|x-y|^2/(2t)}$, so the
+prefactor is its value on the diagonal, and~\eqref{eq:feynman-kac} reduces to
+it for $V=0$. The path $r\mapsto x+\sqrt t\,\omega(r/t)$, $r\in[0,t]$, is a
+Brownian path of duration $t$ that starts and ends at $x$.
+
+\begin{proposition}[Diagonal of the semigroup kernel]\label{prop:heat}
+Let $u\in C^\infty(\RR^3)$ be real and bounded together with all its derivatives,
+let $\beta>0$ and $K\in\NN_0$. Then, uniformly in $x\in\RR^3$,
+\begin{equation}\label{eq:heat-expansion}
+ h^3e^{\beta(h^2\Delta+u)}(x,x)
+ =(4\pi\beta)^{-3/2}e^{\beta u(x)}
+ \Big(\sum_{k=0}^Kh^{2k}c_{2k}(x,\beta;u)+O(h^{2K+2})\Big),
+\end{equation}
+where $c_0(x,\beta;u)=1$ and, for $k\ge1$, $c_{2k}(x,\beta;u)=\sum_{j=k+1}^{3k}
+c_{2k,j}(x;u)\beta^j$. Each $c_{2k,j}(x;u)$ is a universal polynomial without
+constant term in the derivatives $\partial^\alpha u(x)$ with
+$1\le|\alpha|\le2k$. The $O$-constant depends on $\beta$, $K$ and
+$\|u\|_{C^{2K+2}}$. Explicitly,
+\begin{align}
+ c_2(x,\beta;u)&=\frac{\beta^2}{6}\Delta u+\frac{\beta^3}{12}|\nabla u|^2,
+ \label{eq:c2}\\
+ c_4(x,\beta;u)&=\frac{\beta^3}{60}\Delta^2u
+ +\beta^4\Big(\frac{(\Delta u)^2}{72}+\frac{|\D^2u|^2}{90}
+ +\frac{\nabla u\cdot\nabla\Delta u}{30}\Big)\notag\\
+ &\quad+\beta^5\Big(\frac{|\nabla u|^2\Delta u}{72}
+ +\frac{\nabla u\cdot(\D^2u)\nabla u}{60}\Big)
+ +\frac{\beta^6}{288}|\nabla u|^4 ,
+ \label{eq:c4}
+\end{align}
+where $\D^2u$ is the Hessian and $|\D^2u|$ its Hilbert--Schmidt norm.
+\end{proposition}
+
+In particular, no odd powers of $h$ occur in~\eqref{eq:heat-expansion}. The
+next coefficient $c_6$ is considerably longer and is not needed here.
+
+\begin{proof}
+\textbf{Step 1. Feynman--Kac formula.} We have
+$\beta(h^2\Delta+u)=-t(-\frac12\Delta+V)$ with $t=2\beta h^2$ and
+$V=-u/(2h^2)$. Since $tV=-\beta u$ and $\sqrt t=h(2\beta)^{1/2}$,
+formula~\eqref{eq:feynman-kac} gives
+\[
+ \begin{gathered}
+ h^3e^{\beta(h^2\Delta+u)}(x,x)=(4\pi\beta)^{-3/2}e^{\beta u(x)}F_x(h),\\
+ F_x(h)=\mathbb E\exp\bigg(\beta\int_0^1\Big[u\big(x+h(2\beta)^{1/2}\omega(s)\big)
+ -u(x)\Big]\dd s\bigg).
+ \end{gathered}
+\]
+Here we used $(4\pi\beta)^{-3/2}=h^3(2\pi t)^{-3/2}$.
+
+\smallskip\noindent\textbf{Step 2. Taylor expansion.} The function $h\mapsto F_x(h)$ is smooth.
+Its $m$-th derivative is the expectation of a polynomial in
+$(2\beta)^{1/2}\omega(s)$ and in derivatives of $u$ of order at most $m$, times
+the exponential. The exponential is bounded by $e^{2\beta\|u\|_\infty}$, and
+$\mathbb E(1+\sup_s|\omega(s)|)^m<\infty$. Hence $|\partial_h^mF_x|\le C_m$
+uniformly in $x$ and $h$. Taylor's formula at $h=0$ with remainder of order
+$2K+2$ gives~\eqref{eq:heat-expansion} with
+$c_{2k}=\partial_h^{2k}F_x(0)/(2k)!$. The odd Taylor coefficients vanish
+because $\omega$ and $-\omega$ have the same law.
+
+\smallskip\noindent\textbf{Step 3. Wick's rule.} Put $\varkappa=h(2\beta)^{1/2}$ and let
+\begin{align*}
+ X_m&=\int_0^1(\D^mu)(x)[\omega(s),\dots,\omega(s)]\,\dd s\\
+ &=\partial_{i_1}\cdots\partial_{i_m}u(x)
+   \int_0^1\omega^{i_1}(s)\cdots\omega^{i_m}(s)\,\dd s
+\end{align*}
+be the integrated $m$-th differential, written in the second line in
+coordinates with summation over repeated indices. The exponent
+$\beta\int_0^1[u(x+\varkappa\omega(s))-u(x)]\,\dd s$ in $F_x$ has the Taylor
+series $\beta\sum_{m\ge1}\varkappa^mX_m/m!$ in $\varkappa$, obtained by expanding
+$u$ about $x$. Since $c_{2k}=\partial_h^{2k}F_x(0)/(2k)!$ and the
+derivatives may be taken inside the expectation by Step~2, $c_{2k}$ is
+$(2\beta)^k$ times the coefficient of $\varkappa^{2k}$ in the formal power
+series $\mathbb E\exp(\beta\sum_m\varkappa^mX_m/m!)$. This coefficient is a
+finite sum of moments $\mathbb E(X_{m_1}\cdots X_{m_r})$ with
+$m_1+\dots+m_r=2k$. This shows the stated
+structure of $c_{2k}$. A term with $r\ge1$ factors $X_m$ carries the power
+$\beta^{k+r}$, and $r\le2k$. The process $\omega$ is Gaussian, so the
+moments are given by Wick's rule: for a centered Gaussian vector
+$(Y_1,\dots,Y_n)$,
+\[
+ \mathbb E(Y_1\cdots Y_n)=\sum_{\pi}\prod_{\{a,b\}\in\pi}\mathbb E(Y_aY_b),
+\]
+where $\pi$ runs over the partitions of $\{1,\dots,n\}$ into pairs. In
+particular, odd moments vanish. We apply it to $Y_a=\omega^{i_a}(s_a)$, for
+which $\mathbb E(Y_aY_b)=\delta_{i_ai_b}G(s_a,s_b)$.
+
+\smallskip\noindent\textbf{Step 4. Calculation of $\boldsymbol{c_2}$.} Expanding the exponential in
+$\mathbb E\exp(\beta\varkappa X_1+\frac\beta2\varkappa^2X_2+\dots)$, the
+coefficient of $\varkappa^2$ is
+\[
+ \tfrac\beta2\,\mathbb EX_2+\tfrac{\beta^2}2\,\mathbb EX_1^2 .
+\]
+In $\mathbb EX_2$ the factors $\omega^i(s)\omega^j(s)$ form the only pair,
+and $\delta_{ij}$ contracts the Hessian to its trace. Since
+$\int_0^1(s-s^2)\,\dd s=\frac16$,
+\[
+ \mathbb EX_2=\partial_i\partial_ju(x)\,\delta_{ij}\int_0^1G(s,s)\,\dd s
+ =\tfrac16\Delta u .
+\]
+In $\mathbb EX_1^2$ the pair joins the two factors, and $\delta_{ij}$ gives a
+scalar product. Since $\iint\min(s,t)\,\dd s\,\dd t=\frac13$ and
+$\iint st\,\dd s\,\dd t=\frac14$, with the double integrals over $[0,1]^2$,
+\[
+ \mathbb EX_1^2=\partial_iu(x)\,\partial_ju(x)\,\delta_{ij}
+ \iint G(s,t)\,\dd s\,\dd t=\tfrac1{12}|\nabla u|^2 .
+\]
+By Step~3, $c_2$ is $2\beta$ times the coefficient of $\varkappa^2$, that is,
+$2\beta\big(\frac\beta{12}\Delta u+\frac{\beta^2}{24}|\nabla u|^2\big)$,
+which is~\eqref{eq:c2}.
+
+\begin{figure}[t]
+\centering
+\tikzset{v/.style={circle,fill,inner sep=1.4pt},
+         lab/.style={font=\scriptsize,below=1pt}}
+\newcommand{\vtx}[3]{\node[v] (#1) at (#2) {};
+  \node[lab] at (#1) {$X_{#3}$};}
+\newcommand{\lp}[3]{\draw (#1) .. controls +(#2:0.75) and +(#3:0.75) .. (#1);}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l@{\qquad}c@{\qquad}c@{}}
+$\mathbb EX_4$ &
+\begin{tikzpicture}[baseline=-2pt]
+ \vtx{a}{0,0}{4}\lp{a}{15}{75}\lp{a}{105}{165}
+\end{tikzpicture} & \\[-2pt]
+& $3\cdot\frac1{30}\,\Delta^2u$ & \\[8pt]
+$\mathbb EX_1X_3$ &
+\begin{tikzpicture}[baseline=-2pt]
+ \vtx{a}{0,0}{1}\vtx{b}{1,0}{3}\draw (a)--(b);\lp{b}{50}{130}
+\end{tikzpicture} & \\[-2pt]
+& $3\cdot\frac1{60}\,\nabla u\cdot\nabla\Delta u$ & \\[8pt]
+$\mathbb EX_2^2$ &
+\begin{tikzpicture}[baseline=-2pt]
+ \vtx{a}{0,0}{2}\vtx{b}{1,0}{2}\lp{a}{50}{130}\lp{b}{50}{130}
+\end{tikzpicture} &
+\begin{tikzpicture}[baseline=-2pt]
+ \vtx{a}{0,0}{2}\vtx{b}{1,0}{2}
+ \draw (a) to[bend left=35] (b);\draw (a) to[bend right=35] (b);
+\end{tikzpicture} \\[-2pt]
+& $1\cdot\frac1{36}\,(\Delta u)^2$ & $2\cdot\frac1{90}\,|\D^2u|^2$ \\[8pt]
+$\mathbb EX_1^2X_2$ &
+\begin{tikzpicture}[baseline=-2pt]
+ \vtx{a}{0,0}{1}\vtx{b}{0.8,0}{1}\vtx{c}{1.8,0}{2}
+ \draw (a)--(b);\lp{c}{50}{130}
+\end{tikzpicture} &
+\begin{tikzpicture}[baseline=-2pt]
+ \vtx{a}{0,0}{1}\vtx{c}{1,0}{2}\vtx{b}{2,0}{1}
+ \draw (a)--(c)--(b);
+\end{tikzpicture} \\[-2pt]
+& $1\cdot\frac1{72}\,|\nabla u|^2\Delta u$
+& $2\cdot\frac1{120}\,\nabla u\cdot(\D^2u)\nabla u$ \\[8pt]
+$\mathbb EX_1^4$ &
+\begin{tikzpicture}[baseline=-2pt]
+ \vtx{a}{0,0}{1}\vtx{b}{0.8,0}{1}\vtx{c}{1.6,0}{1}\vtx{d}{2.4,0}{1}
+ \draw (a)--(b);\draw (c)--(d);
+\end{tikzpicture} & \\[-2pt]
+& $3\cdot\frac1{144}\,|\nabla u|^4$ &
+\end{tabular}
+\caption{Pairing diagrams for the moments in Step~5 of the proof of
+Proposition~\ref{prop:heat}. A vertex $X_m$ carries $m$ factors $\omega^i(s)$ at a
+common time $s$. A loop pairs two factors of the same vertex and produces a
+Laplacian and the weight $G(s,s)$. An edge between two vertices produces a
+scalar product and the weight $G(s,t)$.}
+\label{fig:pairings}
+\end{figure}
+
+\smallskip\noindent\textbf{Step 5. Calculation of $\boldsymbol{c_4}$.} The coefficient of $\varkappa^4$ is
+\[
+ \frac{\beta}{24}\mathbb EX_4
+ +\beta^2\Big(\frac18\mathbb EX_2^2+\frac16\mathbb EX_1X_3\Big)
+ +\frac{\beta^3}4\mathbb EX_1^2X_2+\frac{\beta^4}{24}\mathbb EX_1^4 .
+\]
+Wick's rule as in Step~4, together with the integrals there and
+\[
+ \int_0^1\!G(s,s)^2\dd s=\tfrac1{30},\qquad
+ \int_0^1\!G(s,t)\,\dd s=\tfrac12G(t,t),\qquad
+ \iint G^2=\tfrac1{90},
+\]
+gives, with the pairings shown in Figure~\ref{fig:pairings},
+\[
+ \begin{gathered}
+ \mathbb EX_4=\tfrac1{10}\Delta^2u,\qquad
+ \mathbb EX_1X_3=\tfrac1{20}\nabla u\cdot\nabla\Delta u,\qquad
+ \mathbb EX_2^2=\tfrac1{36}(\Delta u)^2+\tfrac1{45}|\D^2u|^2,\\
+ \mathbb EX_1^2X_2=\tfrac1{72}|\nabla u|^2\Delta u
+ +\tfrac1{60}\nabla u\cdot(\D^2u)\nabla u,\qquad
+ \mathbb EX_1^4=\tfrac1{48}|\nabla u|^4 .
+ \end{gathered}
+\]
+For instance, $\mathbb EX_1X_3$ has three pairings. Each contributes
+$\nabla u\cdot\nabla\Delta u$ times
+\[
+ \iint G(s,t)G(t,t)\,\dd s\,\dd t=\frac12\int_0^1G(t,t)^2\,\dd t=\frac1{60}.
+\]
+In $\mathbb EX_1^2X_2$, each of the two pairings that link $X_2$ to both
+factors $X_1$ contributes $\nabla u\cdot(\D^2u)\nabla u$ times
+$\int_0^1(\frac12G(r,r))^2\dd r=\frac1{120}$. Multiplying the coefficient of
+$\varkappa^4$ by $4\beta^2$ gives~\eqref{eq:c4}.
+\end{proof}
+
+For real $u\in C^\infty$ and points where $u(x)>0$, we define the local
+density and pressure coefficients
+\begin{equation}\label{eq:coeff}
+ \begin{gathered}
+ D_{2k}(x;u)=\sum_jc_{2k,j}(x;u)\,p^{(j+1)}(u(x)),\qquad
+ \fp_{2k}(x;u)=\sum_jc_{2k,j}(x;u)\,p^{(j)}(u(x)),\\
+ P_{2k}(u)=\int_Q\fp_{2k}(x;u)\,\dd x .
+ \end{gathered}
+\end{equation}
+Thus each $\beta^j$ in $c_{2k}(x,\beta;u)$ is replaced by $p^{(j+1)}(u(x))$,
+respectively $p^{(j)}(u(x))$. In particular $D_0(x;u)=p'(u(x))$, $\fp_0(x;u)=p(u(x))$, and
+\begin{align}
+ D_2(x;u)&=\frac{2p'''(u)\Delta u+p^{(4)}(u)|\nabla u|^2}{12},
+ \label{eq:D2}\\
+ D_4(x;u)&=\frac{p^{(4)}(u)\Delta^2u}{60}
+ +p^{(5)}(u)\Big(\frac{(\Delta u)^2}{72}+\frac{|\D^2u|^2}{90}
+ +\frac{\nabla u\cdot\nabla\Delta u}{30}\Big)\notag\\
+ &\quad+p^{(6)}(u)\Big(\frac{|\nabla u|^2\Delta u}{72}
+ +\frac{\nabla u\cdot(\D^2u)\nabla u}{60}\Big)
+ +\frac{p^{(7)}(u)|\nabla u|^4}{288}.
+ \label{eq:D4}
+\end{align}
+The local pressure coefficients $\fp_2(x;u)$ and $\fp_4(x;u)$ are
+obtained
+from~\eqref{eq:D2} and~\eqref{eq:D4} by lowering the order of every
+derivative of $p$ by one. Since the $c_{2k,j}$ involve only derivatives of
+$u$, we have $c_{2k,j}(x;u+E)=c_{2k,j}(x;u)$ for constants $E$, and hence
+$D_{2k}(x;u+E)=\sum_jc_{2k,j}(x;u)\,p^{(j+1)}(u(x)+E)$.
+
+Proposition~\ref{prop:heat} expands only the semigroup, that is, the function
+$\lambda\mapsto e^{-\beta\lambda}$ of $-h^2\Delta-u$. The local density
+and the local pressure correspond instead to the functions $\1_{(-\infty,E)}(\lambda)$ and
+$(E-\lambda)_+$. The next theorem expands $h^3\varphi(-h^2\Delta-u)(x,x)$ for
+$\varphi\in\mathcal S(\RR)$; the passage to these two nonsmooth functions is
+carried out in Section~\ref{sec:sharp}. The coefficients of the expansion are distributions $\nu_k(x;u)$ in
+the energy variable $\lambda$, and we identify them by comparing their
+Laplace transforms with Proposition~\ref{prop:heat}. This is the rigorous
+counterpart of the inverse Laplace transform in the formal
+derivation~\cite[Sec.~6.7]{parr1989density}. Pairing a distribution with
+$\1_{(-\infty,E)}$ or with $(E-\lambda)_+$ amounts to taking its first or
+second primitive at $E$, so the local density and pressure coefficients
+are
+primitives of the $\nu_{2k}$. We define these primitives as follows.
+
+Let $\nu$ be a distribution on $\RR$ with
+$\supp\nu\subset[a,\infty)$. A primitive of $\nu$ is a
+distribution on $\RR$ whose derivative is $\nu$. Any two primitives
+differ by a constant. Since $\nu=0$ on $(-\infty,a)$, every primitive
+equals a constant on $(-\infty,a)$. The first primitive $\pint\nu$ is
+the primitive for which this constant is zero. The second primitive
+is $\piint\nu=\pint(\pint\nu)$. If $\nu$ is a measure, then both are
+functions,
+\[
+ \big(\pint\nu\big)(E)=\nu\big((-\infty,E)\big),\qquad
+ \big(\piint\nu\big)(E)=\int(E-\lambda)_+\,\dd\nu(\lambda) .
+\]
+The second one is continuous. The first one has locally bounded
+variation and jumps at the atoms of $\nu$, so it is continuous only
+when $\nu$ has no atoms. For example, the density of states
+$\nu(\lambda)=\lambda_+^{1/2}/(4\pi^2)$ of the free Fermi gas has
+$\pint\nu=p'$ and $\piint\nu=p$. In general, for
+$\varphi\in C_c^\infty(\RR)$ we have
+$\langle\nu,\varphi\rangle=-\langle\pint\nu,\varphi'\rangle
+=\langle\piint\nu,\varphi''\rangle$.
+
+\begin{theorem}[Local functional calculus]\label{thm:fc}
+Let $\cU$ be a family of real functions in $C^\infty(\RR^3)$ that is bounded
+in every $C^m(\RR^3)$. For $k\in\NN_0$, $u\in\cU$ and $x\in\RR^3$ there are
+distributions $\nu_k(x;u)\in\mathcal S'(\RR)$ with the following
+properties.
+\begin{enumerate}
+\item[(i)] $\nu_k(x;u)$ is a finite linear combination of the
+distributions $\partial_\lambda^j(\lambda+u(x))_+^{s}$ with $j\in\NN_0$
+and $s\in\frac12+\NN_0$. Each coefficient is a polynomial in finitely
+many derivatives $\partial^\alpha u(x)$, and the polynomial does not
+depend on $u$ or $x$. In particular $\nu_k(x;u)$ is supported in
+$[-u(x),\infty)$ and smooth on $(-u(x),\infty)$.
+\item[(ii)] For every $\varphi\in\mathcal S(\RR)$ and $K\in\NN_0$,
+\[
+ \sup_{x\in\RR^3,\,u\in\cU}\Big|h^3\varphi(-h^2\Delta-u)(x,x)
+ -\sum_{k=0}^Kh^k\langle\nu_k(x;u),\varphi\rangle\Big|
+ \le C_{K,\varphi}h^{K+1}.
+\]
+\item[(iii)] $\nu_k=0$ for odd $k$, and for $k\ge1$,
+\[
+ \nu_{2k}(x;u)=\sum_{j=k+1}^{3k}c_{2k,j}(x;u)\,\partial_\lambda^j\nu_0(x;u),
+ \qquad \nu_0(x;u)(\lambda)=\frac{1}{4\pi^2}\big(\lambda+u(x)\big)_+^{1/2}.
+\]
+\item[(iv)] For $E>-u(x)$,
+\[
+ \big(\pint\nu_{2k}(x;u)\big)(E)=D_{2k}(x;u+E),\qquad
+ \big(\piint\nu_{2k}(x;u)\big)(E)=\fp_{2k}(x;u+E).
+\]
+\end{enumerate}
+\end{theorem}
+
+For example, by~(iii) and~\eqref{eq:c2},
+\[
+ \nu_2(x;u)=\frac{\Delta u(x)}{6}\,\partial_\lambda^2\nu_0(x;u)
+ +\frac{|\nabla u(x)|^2}{12}\,\partial_\lambda^3\nu_0(x;u).
+\]
+The proof of the theorem is given in Appendix~\ref{app:fc}.
+
+The integrated coefficients $P_{2k}(u)$ of~\eqref{eq:coeff} simplify
+after integration by parts.
+
+\begin{lemma}[Integrated coefficients]\label{lem:integrated}
+Let $u\in C^\infty(\TT^3)$ be real with $u>0$. Then
+\begin{align}
+ P_0(u)&=\int_Qp(u(x))\,\dd x,\qquad
+ P_2(u)=-\frac1{12}\int_Qp'''(u(x))\,|\nabla u(x)|^2\,\dd x,\label{eq:P2}\\
+ P_4(u)&=\int_Q\Big(\frac{p^{(4)}(u(x))}{120}\big(\Delta u(x)\big)^2
+ +\frac{p^{(5)}(u(x))}{180}\,|\nabla u(x)|^2\Delta u(x)\notag\\
+ &\qquad\quad+\frac{p^{(6)}(u(x))}{1440}\,|\nabla u(x)|^4\Big)\dd x .\label{eq:pressure-coeff}
+\end{align}
+Moreover, for real $w\in C^\infty(\TT^3)$,
+\begin{equation}\label{eq:D2-variation}
+ \frac{\dd}{\dd t}P_2(u+tw)\Big|_{t=0}=\int_QD_2(x;u)\,w(x)\,\dd x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All integrals are over $Q$, and we integrate by parts on $\TT^3$ without
+boundary terms.
+
+\emph{$P_2$.} By~\eqref{eq:D2},
+\[
+ P_2=\int\Big(\frac16p''(u)\Delta u+\frac1{12}p'''(u)|\nabla u|^2\Big),
+ \qquad \int p''(u)\Delta u=-\int p'''(u)|\nabla u|^2 .
+\]
+
+\emph{$P_4$.} Let
+\[
+ \begin{aligned}
+ \mathcal I_1&=\int_Qp^{(4)}(u(x))\big(\Delta u(x)\big)^2\,\dd x,\\
+ \mathcal I_2&=\int_Qp^{(5)}(u(x))\,|\nabla u(x)|^2\Delta u(x)\,\dd x,\\
+ \mathcal I_3&=\int_Qp^{(6)}(u(x))\,|\nabla u(x)|^4\,\dd x,\\
+ \mathcal J&=\int_Qp^{(5)}(u(x))\,\nabla u(x)\cdot\big(\D^2u(x)\big)\nabla u(x)\,\dd x .
+ \end{aligned}
+\]
+Integration by parts gives
+\[
+ \begin{aligned}
+ \int_Qp'''(u(x))\,\Delta^2u(x)\,\dd x&=\mathcal I_1+\mathcal I_2,\\
+ \int_Qp^{(4)}(u(x))\,\nabla u(x)\cdot\nabla\Delta u(x)\,\dd x
+   &=-(\mathcal I_1+\mathcal I_2),\\
+ \int_Qp^{(4)}(u(x))\,|\D^2u(x)|^2\,\dd x
+   &=\mathcal I_1+\mathcal I_2-\mathcal J,\\
+ \mathcal J&=-\tfrac12(\mathcal I_2+\mathcal I_3).
+ \end{aligned}
+\]
+For the first two, use $\nabla p'''(u)=p^{(4)}(u)\nabla u$ and
+\[
+ \operatorname{div}\big(p^{(4)}(u)\nabla u\big)=p^{(5)}(u)|\nabla u|^2+p^{(4)}(u)\Delta u .
+\] For the third, use
+$\partial_i(\partial_i\partial_ju)=\partial_j\Delta u$. For the fourth, use
+$(\D^2u)\nabla u=\frac12\nabla|\nabla u|^2$. By~\eqref{eq:coeff},
+$P_4=\int\fp_4$ with
+\[
+ \begin{aligned}
+ \fp_4={}&\frac{p'''(u)\Delta^2u}{60}
+ +p^{(4)}(u)\Big(\frac{(\Delta u)^2}{72}+\frac{|\D^2u|^2}{90}
+ +\frac{\nabla u\cdot\nabla\Delta u}{30}\Big)\\
+ &+p^{(5)}(u)\Big(\frac{|\nabla u|^2\Delta u}{72}+\frac{\nabla u\cdot(\D^2u)\nabla u}{60}\Big)
+ +\frac{p^{(6)}(u)|\nabla u|^4}{288}.
+ \end{aligned}
+\]
+Inserting the identities, we obtain the stated
+formula~\eqref{eq:pressure-coeff}.
+
+\emph{Variation.} By~\eqref{eq:P2},
+\[
+ \begin{aligned}
+ \frac{\dd}{\dd t}P_2(u+tw)\Big|_{t=0}
+ &=-\frac1{12}\int\big(p^{(4)}(u)|\nabla u|^2w+2p'''(u)\,\nabla u\cdot\nabla w\big)\\
+ &=\frac1{12}\int\big(p^{(4)}(u)|\nabla u|^2+2p'''(u)\Delta u\big)w ,
+ \end{aligned}
+\]
+using $-\int p'''(u)\nabla u\cdot\nabla w=\int(p^{(4)}(u)|\nabla u|^2+p'''(u)\Delta u)w$. This is
+$\int D_2(\cdot;u)w$ by~\eqref{eq:D2}.
+All these identities extend to positive $u\in C^4(\TT^3)$ and real
+$w\in C^2(\TT^3)$ by periodic mollification, since the integrands
+converge uniformly.
+\end{proof}
+
+\subsection{Sharp expansions at fixed potential}\label{sec:sharp}
+
+We need the expansions of the local density and the local pressure for
+potentials
+of limited regularity whose Fourier series is cut off at a frequency
+$h^{-\delta}$. Let $u_0>0$ and $0<\theta<\frac12$, and fix $\delta$ with
+\begin{equation}\label{eq:frequency-scales}
+ \frac{(3-\theta)\theta}{12}<\delta<\frac\theta4 .
+\end{equation}
+This interval is nonempty. For $M>0$ the polynomial class
+$\cP^h(u_0,\theta,M)$ consists of the potentials
+$u=u_0+h^\theta w^h$, where $w^h$ is a real Fourier polynomial
+satisfying
+\begin{equation}\label{eq:cutoff-hyp}
+ \widehat w^h(k)=0\quad(|k|>h^{-\delta}),\qquad
+ \|w^h\|_{H^{12/\theta}}\le M .
+\end{equation}
+On this class we have $u\ge u_0/2$ for sufficiently small $h$, by
+Sobolev embedding. All estimates in this subsection are uniform on the
+class. The proof of the sharp expansions uses a quantitative form of
+momentum localization on the energy shell,
+Theorem~\ref{lem:truncated-confinement} in Appendix~\ref{app:momentum}.
+
+\begin{theorem}[Local density and pressure expansions]\label{prop:density}
+Let $M>0$. There are $C,h_0>0$ such that for all
+$u\in\cP^h(u_0,\theta,M)$, $x\in\TT^3$ and $0<h\le h_0$,
+\begin{equation}\label{eq:density-C0}
+ \begin{aligned}
+ \big|\rho^h(x;u)-p'(u(x))-h^2D_2(x;u)-h^4D_4(x;u)\big| &\le Ch^6,\\
+ \big|p^h(x;u)-p(u(x))-h^2\fp_2(x;u)-h^4\fp_4(x;u)\big| &\le Ch^6.
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first describe the plan. The functions
+$\lambda\mapsto\1_{(-\infty,0)}(\lambda)$ and $\lambda\mapsto\lambda_-$
+that define the local density and the local pressure are not smooth at
+$\lambda=0$, so Theorem~\ref{thm:fc} does not apply to them.
+We therefore regularize the step at $\lambda=0$ on a small energy scale
+$\varepsilon$, expand the regularized quantities, and bound the error of
+the regularization by $C\varepsilon$. For a remainder of order $h^6$ we
+need
+$\varepsilon\le Ch^6$. By the uncertainty principle, resolving energies
+at the scale $\varepsilon$ requires the propagator up to times of order
+$h/\varepsilon$, which is a negative power of $h$. Its diagonal can be
+controlled for such long times because $u$ is close to a constant: a
+particle on the energy shell keeps its momentum, moves away from its
+starting point at a speed bounded below, and never returns.
+
+The proof has five steps. Step~1 rescales the variable so that all
+derivatives of the potential are uniformly bounded. Step~2 shows that
+the diagonal of the propagator is negligible for all times between a
+fixed small time and the long time $T$. Step~3 uses this to expand the
+regularized density and pressure, with the coefficients of
+Theorem~\ref{thm:fc}. Step~4 bounds the error of the regularization.
+Step~5
+chooses $\varepsilon$ and the order of the expansion.
+
+\smallskip\noindent\textbf{Step 1. Rescaling.}
+With $\delta$ as in~\eqref{eq:frequency-scales} put
+\[
+ H=-h^{2(1-\delta)}\Delta-u(h^\delta\,\cdot) .
+\]
+This is a Schr\"odinger operator on $L^2(\RR^3)$ with the semiclassical
+parameter $h^{1-\delta}$ in place of $h$ and with the potential
+$x\mapsto u(h^\delta x)$. Recall that $u=u_0+h^\theta w^h$, where
+$w^h$ is the Fourier polynomial of~\eqref{eq:cutoff-hyp}. All
+derivatives of $x\mapsto w^h(h^\delta x)$, and hence of the potential
+of $H$, are uniformly bounded. Indeed,
+\[
+ w^h(h^\delta x)=\sum_{\substack{k\in\ZZ^3\\|k|\le h^{-\delta}}}
+ \widehat w^h(k)\,e^{2\pi ih^\delta k\cdot x},
+\]
+and the derivative $\partial_j$ multiplies the $k$th term by
+$2\pi ih^\delta k_j$, a factor of modulus at most $2\pi$. Hence, for
+every multi-index $\alpha$,
+\[
+ \big|\partial_x^\alpha\big[w^h(h^\delta x)\big]\big|
+ \le(2\pi)^{|\alpha|}\sum_{k\in\ZZ^3}|\widehat w^h(k)|
+ \le C\|w^h\|_{H^{12/\theta}}\le C .
+\]
+Since $12/\theta>3/2$, the second inequality follows from the
+Cauchy--Schwarz inequality. The unitary dilation of $L^2(\RR^3)$,
+\[
+ (V\psi)(x)=h^{3\delta/2}\psi(h^\delta x),
+\]
+conjugates $-h^2\Delta-u$ to $H$, that is,
+\[
+ V(-h^2\Delta-u)V^*=H,
+\]
+and the semiclassical momentum $-ih\nabla$ to $-ih^{1-\delta}\nabla$. Write
+\[
+ U(\tau)=\exp\big(-i\tau H/h^{1-\delta}\big)
+\]
+for the propagator of $H$. The dilation conjugates the propagator of
+$-h^2\Delta-u$ at time $t$ to that of $H$ at the rescaled time
+$\tau=h^{-\delta}t$, that is,
+\[
+ V\exp\big(-it(-h^2\Delta-u)/h\big)V^*=\exp\big(-itH/h\big)
+ =U(h^{-\delta}t),\qquad t\in\RR,
+\]
+since $t/h=h^{-\delta}t/h^{1-\delta}$. It also preserves the normalized
+diagonal, that is,
+\[
+ h^3F(-h^2\Delta-u)(x,x)=h^{3(1-\delta)}F(H)(h^{-\delta}x,h^{-\delta}x)
+\]
+for every bounded Borel function $F$ that vanishes on a half-line
+$[a,\infty)$. The condition on $F$ is needed only for the diagonals to
+be defined: for such $F$ the operators $F(-h^2\Delta-u)$ and $F(H)$
+have smooth kernels by Lemma~\ref{lem:kernels}, whereas for $F=1$ they
+are the identity operator. To prove the displayed relation, note that
+$F(-h^2\Delta-u)=V^*F(H)V$ by the functional calculus. Since
+\[
+ (V^*\psi)(x)=h^{-3\delta/2}\psi(h^{-\delta}x),
+\]
+the substitution $y=h^{-\delta}x'$ gives
+\begin{align*}
+ \big(V^*F(H)V\psi\big)(x)
+ &=\int_{\RR^3}F(H)(h^{-\delta}x,y)\,\psi(h^\delta y)\,\dd y\\
+ &=h^{-3\delta}\int_{\RR^3}F(H)(h^{-\delta}x,h^{-\delta}x')\,\psi(x')\,\dd x' .
+\end{align*}
+Hence the kernels are related by
+\[
+ F(-h^2\Delta-u)(x,x')=h^{-3\delta}F(H)(h^{-\delta}x,h^{-\delta}x') ,
+\]
+and the claim follows by putting $x'=x$ and multiplying by $h^3$.
+
+\smallskip\noindent\textbf{Step 2. Propagation.}
+Fix an open interval $I\Subset(-u_0/4,u_0/4)$ containing zero. This is
+the window of energies about the Fermi level zero in which we work: the
+energy cutoffs $\chi$ of this step and $\eta$ of Step~3 are supported
+in $I$. Put $T=h^{-m}$ for the long time, with an exponent $m>0$ to be
+chosen in Step~5.
+Here and below, $O(h^\infty)$ denotes a quantity that is $O(h^N)$ for
+every $N\in\NN$, with a constant depending on $N$.
+
+Let $\chi\in C_c^\infty(I)$. The operator $\chi(H)$ is localized in
+momentum to the annulus
+\[
+ \mathcal A=\big\{\xi\in\RR^3:\ u_0/4\le|\xi|^2\le2u_0\big\},
+\]
+which is separated from zero, in the following sense. If
+$Q\in C^\infty(\RR^3)$ is bounded together with all its derivatives and
+$Q=1$ in a neighborhood of $\mathcal A$, then
+\[
+ \big\|\big(\1-Q(-ih^{1-\delta}\nabla)\big)\chi(H)\big\|=O(h^\infty) .
+\]
+Indeed, by the expansion of $\varphi(-h^2\Delta-u)$ in
+Appendix~\ref{app:fc}, applied to $H$ and $\varphi=\chi$, for every $K$
+the operator $\chi(H)$ is the Weyl quantization of a symbol supported in
+\[
+ \big\{(x,\xi):\ |\xi|^2-u(h^\delta x)\in\supp\chi\big\},
+\]
+up to an error $O(h^{(K+1)(1-\delta)})$ in operator norm. By the
+bound of Step~1 with $\alpha=0$, we have
+$|u(x)-u_0|=h^\theta|w^h(x)|\le Ch^\theta$ for all $x$. Hence
+$u_0/2\le u(x)\le3u_0/2$ for all $x$ and small $h$. Moreover
+$\supp\chi\subset(-u_0/4,u_0/4)$. On this set we therefore have
+\mbox{$u_0/4<|\xi|^2<7u_0/4$}, so it lies in $\RR^3\times\mathcal A$ at
+a positive distance from the support of $1-Q(\xi)$. The product of two
+semiclassical operators whose symbols have supports a positive distance
+apart is $O(h^\infty)$ in operator norm, by the composition formula of
+the Weyl calculus~\cite[Ch.~4]{zworski2012}. As $K$ is arbitrary, the
+claim follows.
+
+The classical Hamiltonian of $H$ is $|\xi|^2-u(h^\delta x)$, so by
+Hamilton's equations a classical particle with momentum $\xi$ has the
+velocity $\dot x=2\xi$. We split $\mathcal A$ into small pieces on each
+of which all velocities point roughly in the same direction; see
+Figure~\ref{fig:balls}. Cover
+$\mathcal A$ by finitely many balls of radius $r=\sqrt{u_0}/8$ with
+centers in $\mathcal A$. Fix one of them, with center $\xi_0$, and put
+$e=\xi_0/|\xi_0|$. Since $|\xi_0|\ge\sqrt{u_0}/2$, on the concentric
+ball of radius $2r$ we have
+\[
+ 2\xi\cdot e\ge2\big(|\xi_0|-2r\big)\ge2c,\qquad c=\sqrt{u_0}/4 .
+\]
+Thus every particle with momentum in the larger ball moves in the
+direction $e$ at a speed of at least $2c$. This is what carries the
+evolution away from its starting point.
+
+\begin{figure}[t]
+\centering
+\definecolor{lindblue}{HTML}{257DE0}
+\definecolor{lindorange}{HTML}{F47230}
+\begin{tikzpicture}[>=stealth,font=\footnotesize]
+\clip (-0.75,-2.3) rectangle (6.15,2.65);
+\fill[black!7,even odd rule] (0,0) circle (5.091) (0,0) circle (1.8);
+\draw[black!50,line width=0.4pt] (0,0) circle (1.8) (0,0) circle (5.091);
+\foreach \a/\d in {33/3.85,-30/2.75}{
+  \fill[black!17] (\a:\d) circle (0.45);
+  \draw[black!45,line width=0.4pt] (\a:\d) circle (0.45);
+  \draw[black!55,->,line width=0.5pt] (\a:\d)--(\a:{\d+0.8});}
+\draw[black!50,line width=0.4pt] (0,0)--(3.7,0);
+\fill[lindblue!13] (3.7,0) circle (0.9);
+\draw[lindblue,line width=0.6pt] (3.7,0) circle (0.9);
+\fill[lindblue!32] (3.7,0) circle (0.45);
+\draw[lindblue,line width=0.6pt] (3.7,0) circle (0.45);
+\draw[black!70,line width=0.4pt] (3.7,0)--++(125:0.45);
+\node at ([shift={(125:0.66)}]3.7,0) {$r$};
+\draw[black!70,line width=0.4pt] (3.7,0)--++(-55:0.9);
+\node at ([shift={(-88:0.68)}]3.7,0) {$2r$};
+\draw[->,line width=0.9pt] (3.7,0)--(4.95,0) node[above left=-1pt] {$e$};
+\fill (3.7,0) circle (1.1pt) node[below left=-1pt] {$\xi_0$};
+\draw[lindorange,line width=0.9pt,dash pattern=on 4pt off 2.5pt] (0.9,-2.3)--(0.9,2.65);
+\node[right] at (0.9,2.35) {$\xi\cdot e=c$};
+\fill (0,0) circle (1.1pt) node[below left=-1pt] {$0$};
+\node[above right=-1pt] at (1.8,0) {$\sqrt{u_0}/2$};
+\node[right] at (5.091,0) {$\sqrt{2u_0}$};
+\node at (4.3,-1.45) {$\mathcal A$};
+\end{tikzpicture}
+\caption{The construction in Step~2 of the proof of
+Theorem~\ref{prop:density}, in a plane of momentum space through
+the origin, drawn to scale. The annulus $\mathcal A$ (gray) is covered
+by balls of radius $r=\sqrt{u_0}/8$ with centers in $\mathcal A$. For a
+ball with center $\xi_0$ and $e=\xi_0/|\xi_0|$, the concentric ball
+of radius $2r$ lies in the half-space $\xi\cdot e\ge c$ with
+$c=\sqrt{u_0}/4$, so every velocity $2\xi$ in it has a component of at
+least $2c$ along $e$. The cutoff $Q_1$ is supported in the smaller
+ball and $B$ in the larger one. Each ball of the cover has its own
+direction $e$.}
+\label{fig:balls}
+\end{figure}
+
+The potential does change the momentum of the particle. By Hamilton's
+equations,
+\[
+ \dot\xi=\nabla_x\big(u(h^\delta x)\big)
+ =h^\theta\,\nabla_x\big(w^h(h^\delta x)\big),
+\]
+which is at most $Ch^\theta$ in absolute value by Step~1. This force is
+small, but over the long times $|\tau|\le T$ its effect could add up
+and turn the momentum out of the larger ball.
+Theorem~\ref{lem:truncated-confinement} shows that this does not happen:
+a momentum that starts in the smaller ball stays in the larger ball for
+all these times, up to a negligible error. To state this, let $Q_1$ be a
+smooth momentum cutoff supported in the smaller ball, and choose a
+smooth momentum cutoff $0\le B\le1$ supported in the larger
+ball and equal to one near $\supp Q_1$. Fix $L>0$. After conjugation
+with the dilation, Theorem~\ref{lem:truncated-confinement} gives
+\begin{equation}\label{eq:momentum-estimate}
+ \big(\1-B(-ih^{1-\delta}\nabla)\big)U(\tau)\,
+ Q_1(-ih^{1-\delta}\nabla)\chi(H)=O(h^L),\qquad|\tau|\le T .
+\end{equation}
+
+It remains to pass from~\eqref{eq:momentum-estimate} to the diagonal of
+the kernel of $U(\tau)\chi(H)$. We follow the propagation argument
+of~\cite[Proposition~2.14]{ivrii2018}. The idea is that a state with
+momentum in the larger ball advances in the direction $e$ by at least
+$cs/2$ during every short time $s$. After any number of such steps it
+has therefore left a neighborhood of its starting point. The argument
+has four parts, Steps~2(i)--2(iv). Below we write $B$ for the operator
+$B(-ih^{1-\delta}\nabla)$.
+
+\begin{figure}[t]
+\centering
+\definecolor{lindblue}{HTML}{257DE0}
+\definecolor{lindorange}{HTML}{F47230}
+\begin{tikzpicture}[>=stealth,font=\footnotesize,x=0.92cm,y=1cm]
+\fill[lindblue!13] (-0.5,0)--(7.5,3)--(9.5,3)--(9.5,0)--cycle;
+\draw[black!50,line width=0.4pt] (-1.6,0)--(9.5,0);
+\draw[black!50,line width=0.4pt] (-1.6,3)--(9.5,3);
+\draw[black!50,->,line width=0.4pt] (9.5,0)--(10.05,0);
+\node[anchor=north] at (9.85,-0.08) {$x\cdot e$};
+\foreach \a/\b/\c in {0.3/9.0/3,1.6/9.3/2.22,3.4/9.3/1.38}
+  \draw[lindblue!75!black,->,line width=0.5pt] (\a,0)--(\b,\c);
+\draw[lindblue,line width=0.6pt] (-0.5,0)--(7.5,3)
+  node[pos=0.43,sloped,above,inner sep=2pt,text=black]
+  {$x\cdot e=d-\varrho+cs$};
+\draw[lindblue,line width=1.6pt] (-0.5,0)--(9.5,0);
+\draw[lindblue,line width=1.6pt] (7.5,3)--(9.5,3);
+\draw[lindorange,line width=1.6pt] (-1.6,3)--(4.5,3);
+\draw[<->,line width=0.5pt] (4.5,3)--(7.5,3);
+\node[anchor=north,inner sep=2.5pt] at (5.5,3) {$cs_0/2-2\varrho$};
+\foreach \x in {-0.5,0}
+  \draw[black!70,line width=0.4pt] (\x,-0.09)--(\x,0.09);
+\foreach \x in {4,4.5,7.5}
+  \draw[black!70,line width=0.4pt] (\x,2.91)--(\x,3.09);
+\node[anchor=north east,inner sep=2pt] at (-0.5,-0.09) {$d-\varrho$};
+\node[anchor=north west,inner sep=2pt] at (0,-0.09) {$d$};
+\node[anchor=north] at (4.6,-0.09) {$\supp\phi_+$};
+\node[anchor=south] at (0.9,3.09) {$\supp\phi_-$};
+\node[anchor=south east,inner sep=2pt] at (4,3.09) {$d+cs_0/2$};
+\node[anchor=south west,inner sep=2pt] at (4.5,3.09) {$d+cs_0/2+\varrho$};
+\node[anchor=south,inner sep=2pt] at (7.75,3.09) {$d-\varrho+cs_0$};
+\node[anchor=east] at (-1.7,0) {$s=0$};
+\node[anchor=east] at (-1.7,3) {$s=s_0$};
+\end{tikzpicture}
+\caption{The short step of Step~2(i), with the coordinate $x\cdot e$
+horizontal and the time $s$ vertical, drawn to scale for the shortest
+step $s_0=\tau_0/2$. At time zero the symbol $\phi_+(x)B(\xi)$ is
+supported in $\{x\cdot e\ge d-\varrho\}$ (lower line). Every classical
+trajectory that starts there (arrows) advances in the direction $e$ at a
+speed of at least $c$, so it stays in the shaded region. At time $s_0$
+it lies in $\{x\cdot e\ge d-\varrho+cs_0\}$, at the distance
+$cs_0/2-2\varrho\ge3c\tau_0/16$ from the support
+$\{x\cdot e\le d+cs_0/2+\varrho\}$ of $\phi_-$ (upper line, left).}
+\label{fig:short-step}
+\end{figure}
+
+\smallskip\noindent\textbf{Step 2(i). One short step.}
+Let $C_0$ be a bound for the gradient of the potential of $H$, which is
+uniform by Step~1. Fix a sufficiently small $\tau_0$ with
+$0<\tau_0\le c/(2C_0)$ and put $\varrho=c\tau_0/32$. We claim that,
+uniformly for $s_0\in[\tau_0/2,\tau_0]$ and $d\in\RR$,
+\begin{equation}\label{eq:half-space}
+ \big\|\1_{\{x\cdot e<d+cs_0/2\}}\,U(s_0)\,B\,
+ \1_{\{x\cdot e\ge d\}}\big\|=O(h^\infty).
+\end{equation}
+In words, a state in the half-space $\{x\cdot e\ge d\}$ with momentum
+in the larger ball lies in the half-space $\{x\cdot e\ge d+cs_0/2\}$
+after the time $s_0$; see Figure~\ref{fig:short-step}. To prove this, consider first a classical
+trajectory $(x(s),\xi(s))$ of the Hamiltonian $|\xi|^2-u(h^\delta x)$
+with $\xi(0)\in\supp B$. Then $2\xi(0)\cdot e\ge2c$ and
+$|\dot\xi|\le C_0$, so
+\[
+ 2\xi(s)\cdot e\ge2c-2C_0s\ge c,\qquad 0\le s\le\tau_0 .
+\]
+Since $\dot x=2\xi$, this gives $x(s_0)\cdot e\ge x(0)\cdot e+cs_0$.
+Now fix $\phi\in C^\infty(\RR)$ with $\phi=1$ on $[0,\infty)$ and
+$\phi=0$ on $(-\infty,-\varrho]$, and put
+\[
+ \phi_+(x)=\phi(x\cdot e-d),\qquad
+ \phi_-(x)=\phi(d+cs_0/2-x\cdot e) .
+\]
+These functions are smooth, with derivatives bounded independently of
+$d$ and $s_0$. Since $\phi_+=1$ on $\{x\cdot e\ge d\}$ and $\phi_-=1$
+on $\{x\cdot e<d+cs_0/2\}$, the operator in~\eqref{eq:half-space} does
+not change if we insert $\phi_-$ after the first indicator and $\phi_+$
+before the second. It therefore suffices to show that
+$\phi_-U(s_0)B\phi_+=O(h^\infty)$ in operator norm. The classical flow
+at time $s_0$ maps the support of $\phi_+(x)B(\xi)$ into
+$\{x\cdot e\ge d-\varrho+cs_0\}$, while $\phi_-$ is supported in
+$\{x\cdot e\le d+cs_0/2+\varrho\}$. These two sets are at a distance of
+at least $cs_0/2-2\varrho\ge3c\tau_0/16$ from each other. For a fixed
+time the evolution transports the support of a symbol along the
+classical flow, up to $O(h^\infty)$~\cite[Chs.~10 and~11]{zworski2012}.
+Hence the product is $O(h^\infty)$. The bound depends on the potential
+only through bounds on its derivatives, which do not change under
+translations, so it is uniform in $d$.
+
+\smallskip\noindent\textbf{Step 2(ii). Many steps.}
+Let $f\in L^2(\RR^3)$ and put $g=Q_1(-ih^{1-\delta}\nabla)\chi(H)f$, so
+that $\|g\|\le C\|f\|$. Fix $s_0\in[\tau_0/2,\tau_0]$ and $d_0\in\RR$.
+For integers $i\ge0$ with $is_0\le T$ let
+\[
+ g_i=U(is_0)g,\qquad d_i=d_0+ics_0/2 .
+\]
+By~\eqref{eq:momentum-estimate} we have
+$\|(\1-B)g_i\|\le Ch^L\|f\|$. We split
+\[
+ g_{i+1}=U(s_0)B\,\1_{\{x\cdot e\ge d_i\}}g_i
+ +U(s_0)B\,\1_{\{x\cdot e<d_i\}}g_i+U(s_0)(\1-B)g_i
+\]
+and multiply by $\1_{\{x\cdot e<d_{i+1}\}}$. The first term becomes
+$O(h^\infty)\|f\|$ by~\eqref{eq:half-space} with $d=d_i$. The second
+has norm at most $\|\1_{\{x\cdot e<d_i\}}g_i\|$, since $U(s_0)$, $B$ and
+the indicators are contractions. The third has norm at most
+$Ch^L\|f\|$. Hence
+\[
+ \|\1_{\{x\cdot e<d_{i+1}\}}g_{i+1}\|
+ \le\|\1_{\{x\cdot e<d_i\}}g_i\|+Ch^L\|f\| ,
+\]
+and by induction, for every $j\ge1$ with $js_0\le T$,
+\begin{equation}\label{eq:many-steps}
+ \|\1_{\{x\cdot e<d_j\}}U(js_0)g\|
+ \le\|\1_{\{x\cdot e<d_0\}}g\|+Cjh^L\|f\| .
+\end{equation}
+Thus the part of the state behind the moving threshold $d_j$ does not
+grow, up to the error of the momentum estimate.
+
+\smallskip\noindent\textbf{Step 2(iii). Localization.}
+Fix $x_0\in\RR^3$, let $\Omega=\{x\in\RR^3:|x-x_0|<\varrho\}$, and let
+$f$ be supported in $\Omega$. The kernel of
+$Q_1(-ih^{1-\delta}\nabla)\chi(H)$ is negligible away from the diagonal.
+Indeed, by the expansion in Appendix~\ref{app:fc}, for every $K$ this
+operator is the Weyl quantization of a symbol that is a Schwartz
+function of $\xi$, uniformly in $x$, up to an error
+$O(h^{(K+1)(1-\delta)})$ in operator norm. The kernel of such a
+quantization at $(x,y)$ is bounded by
+$C_Nh^{-3(1-\delta)}(h^{1-\delta}/|x-y|)^N$ for every $N$. Hence
+\[
+ \|\1_{\{|x-x_0|\ge2\varrho\}}\,g\|=O(h^\infty)\|f\| .
+\]
+Take $d_0=x_0\cdot e-2\varrho$. Then the half-space $\{x\cdot e<d_0\}$
+does not meet the ball of radius $2\varrho$ about $x_0$, so the first
+term on the right of~\eqref{eq:many-steps} is $O(h^\infty)\|f\|$. On
+the other hand, for $j\ge1$ we have
+$d_j\ge d_0+c\tau_0/4=x_0\cdot e+6\varrho$, so that
+$\Omega\subset\{x\cdot e<d_j\}$. Since $j\le T/s_0\le2T/\tau_0$, we
+obtain from~\eqref{eq:many-steps}
+\[
+ \big\|\1_\Omega\,U(js_0)\,Q_1(-ih^{1-\delta}\nabla)\chi(H)\,
+ \1_\Omega\big\|\le CTh^L ,
+\]
+uniformly in $x_0$, $s_0$ and $j$. Every $\tau\in[\tau_0,T]$ is of the
+form $js_0$ with an integer $j\ge1$ and $s_0\in[\tau_0/2,\tau_0]$: take
+$j=\lceil\tau/\tau_0\rceil$ and $s_0=\tau/j$. For $-T\le\tau\le-\tau_0$
+the same argument applies with the half-spaces reversed, since the
+backward evolution moves the state in the direction $-e$. Finally, let
+$Q_1$ run through a smooth partition of unity on a neighborhood of
+$\mathcal A$ that is subordinate to the cover by the smaller balls. The
+sum $Q$ of these cutoffs equals one near $\mathcal A$, so
+$\big(\1-Q(-ih^{1-\delta}\nabla)\big)\chi(H)=O(h^\infty)$ by the momentum
+localization of $\chi(H)$ shown at the beginning of this step. Summing
+over the partition, we obtain
+\begin{equation}\label{eq:local-norm}
+ \big\|\1_\Omega\,U(\tau)\chi(H)\,\1_\Omega\big\|\le CTh^L,
+ \qquad\tau_0\le|\tau|\le T ,
+\end{equation}
+uniformly in $x_0\in\RR^3$.
+
+\smallskip\noindent\textbf{Step 2(iv). The diagonal.}
+Fix a real $\tilde\chi\in C_c^\infty(\RR)$ equal to one on $\supp\chi$,
+so that $U(\tau)\chi(H)=\tilde\chi(H)\,U(\tau)\chi(H)\,\tilde\chi(H)$.
+As in Step~3 of the proof of Lemma~\ref{lem:kernels}, let
+$\psi_{x_0}\in L^2(\RR^3)$ be the function with
+$(\tilde\chi(H)f)(x_0)=\langle\psi_{x_0},f\rangle$ for all
+$f\in L^2(\RR^3)$. Then
+\[
+ [U(\tau)\chi(H)](x_0,x_0)
+ =\big\langle\psi_{x_0},U(\tau)\chi(H)\,\psi_{x_0}\big\rangle ,
+\]
+and $\|\psi_{x_0}\|\le Ch^{-3(1-\delta)/2}$ by Steps~1 and~2 of that
+proof. Up to complex conjugation, $\psi_{x_0}(y)$ is the kernel of
+$\tilde\chi(H)$ at $(x_0,y)$. The expansion in Appendix~\ref{app:fc},
+together with the weighted bound on its remainder and Step~2 of the
+proof of Lemma~\ref{lem:kernels}, shows that this kernel is negligible
+away from the diagonal in the sense that
+$\|\1_{\Omega^c}\psi_{x_0}\|=O(h^\infty)$. We split
+$\psi_{x_0}=\1_\Omega\psi_{x_0}+\1_{\Omega^c}\psi_{x_0}$ on both sides
+of the scalar product. The terms that contain $\1_{\Omega^c}\psi_{x_0}$
+are $O(h^\infty)$, and by~\eqref{eq:local-norm} the remaining term is
+at most $CTh^L\|\psi_{x_0}\|^2\le CTh^{L-3(1-\delta)}$ in absolute
+value. Since $x_0$ was arbitrary, we obtain
+\begin{equation}\label{eq:diagonal-estimate}
+  h^{3(1-\delta)}[U(\tau)\chi(H)](x,x)=O(Th^L),
+  \qquad \tau_0\le|\tau|\le T ,
+\end{equation}
+uniformly in $x\in\RR^3$.
+
+\smallskip\noindent\textbf{Step 3. Expansion of the regularized quantities.}
+This step has six parts, Steps~3(i)--3(vi).
+
+\smallskip\noindent\textbf{Step 3(i). The local spectral measure.}
+For $x\in\TT^3$ let $\mu_x$ be the local spectral measure of
+$-h^2\Delta-u$ at $x$, normalized by $h^3$. This is the positive
+measure on $\RR$ with
+\begin{equation}\label{eq:mu-def}
+ \int F\,\dd\mu_x=h^3F(-h^2\Delta-u)(x,x)
+ =h^{3(1-\delta)}F(H)(h^{-\delta}x,h^{-\delta}x)
+\end{equation}
+for every bounded Borel function $F$ that vanishes on a half-line
+$[a,\infty)$. The second equality is the identity of Step~1. Since
+$u(x)\le3u_0/2$ for all $x$, we have
+\[
+ \big\langle\psi,(-h^2\Delta-u)\psi\big\rangle
+ =h^2\|\nabla\psi\|^2-\int_{\RR^3}u\,|\psi|^2\,\dd x
+ \ge-\frac{3u_0}2\,\|\psi\|^2
+\]
+for all $\psi\in H^1(\RR^3)$. Hence the spectrum of $-h^2\Delta-u$ lies
+in $[-3u_0/2,\infty)\subset[-2u_0,\infty)$. If $F$ vanishes on the
+spectrum, then $F(-h^2\Delta-u)=0$, so $\mu_x$ is supported in
+$[-2u_0,\infty)$ as well. The function $\lambda_-$ is bounded there,
+and by the definitions of the local density and the local pressure,
+\begin{equation}\label{eq:spectral-measure}
+ \rho^h(x;u)=\int\1_{(-\infty,0)}(\lambda)\,\dd\mu_x(\lambda),\qquad
+ p^h(x;u)=\int\lambda_-\,\dd\mu_x(\lambda).
+\end{equation}
+
+\smallskip\noindent\textbf{Step 3(ii). Regularization in energy.}
+Fix a cutoff $0\le\eta\in C_c^\infty(I)$ equal to one near zero. Let
+$\kappa$ be an even nonnegative Schwartz function of integral one that
+is positive near zero and satisfies
+$\supp\widehat\kappa\subset[-1,1]$, where
+$\widehat\kappa(t)=\int\kappa(z)e^{-itz}\,\dd z$. Such a function
+exists. Indeed, take
+a nonnegative even $\vartheta\in C_c^\infty(\RR)$ supported in
+$[-1/2,1/2]$ and not identically zero, and let $\check\vartheta$ be its
+inverse Fourier transform. This is a real even Schwartz function with
+$\check\vartheta(0)\ne0$, and the Fourier transform of its square is a
+constant multiple of the convolution $\vartheta*\vartheta$, which is
+supported in $[-1,1]$. Hence
+$\kappa=\check\vartheta^2/\int\check\vartheta^2$ has the required
+properties. Put
+\[
+ \varepsilon=\frac{h^{1-\delta}}T=h^{m+1-\delta},\qquad
+ \kappa_\varepsilon(z)=\varepsilon^{-1}\kappa(z/\varepsilon).
+\]
+Thus $\kappa_\varepsilon$ is an approximate identity on the energy scale
+$\varepsilon$. Let $b\in C_c^\infty(I)$ be arbitrary. Below we need two
+such functions, $b=\eta$ for the local density and
+$b(\lambda)=\lambda\eta(\lambda)$ for the local pressure, and
+Steps~3(ii)--3(iv) apply to both. We study the smooth function
+\[
+ \big(\kappa_\varepsilon*(b\mu_x)\big)(z)
+ =\int\kappa_\varepsilon(z-\lambda)\,b(\lambda)\,\dd\mu_x(\lambda),
+ \qquad z\in\RR .
+\]
+Fourier inversion and the substitution $t=\tau/h^{1-\delta}$ give
+\[
+ \kappa_\varepsilon(z-\lambda)=\frac1{2\pi h^{1-\delta}}\int_{-T}^T
+ \widehat\kappa(\tau/T)\,
+ \exp\big(i\tau(z-\lambda)/h^{1-\delta}\big)\,\dd\tau .
+\]
+Only the times $|\tau|\le T$ occur, because
+$\supp\widehat\kappa\subset[-1,1]$ and $\varepsilon/h^{1-\delta}=1/T$.
+We integrate against $b\,\dd\mu_x$ and use~\eqref{eq:mu-def} with
+$F(\lambda)=\exp(-i\tau\lambda/h^{1-\delta})\,b(\lambda)$. This gives
+\begin{equation}\label{eq:fourier-rep}
+ \big(\kappa_\varepsilon*(b\mu_x)\big)(z)
+ =\frac1{2\pi h^{1-\delta}}\int_{-T}^T\widehat\kappa(\tau/T)\,
+ \exp\big(i\tau z/h^{1-\delta}\big)\,\Theta_b(\tau)\,\dd\tau ,
+\end{equation}
+where
+\[
+ \Theta_b(\tau)
+ =\int\exp\big(-i\tau\lambda/h^{1-\delta}\big)\,b(\lambda)\,\dd\mu_x(\lambda)
+ =h^{3(1-\delta)}[U(\tau)b(H)](h^{-\delta}x,h^{-\delta}x) .
+\]
+Thus~\eqref{eq:fourier-rep} expresses the regularized measure through
+the diagonal of $U(\tau)b(H)$ at the times $|\tau|\le T$. The finer the
+energy scale $\varepsilon$, the longer the time
+$T=h^{1-\delta}/\varepsilon$ that is needed.
+
+\smallskip\noindent\textbf{Step 3(iii). Long and short times.}
+We use two bounds on $\Theta_b$. First, choose
+$\bar b\in C_c^\infty(I)$ with $|b|\le\bar b$.
+By~\eqref{eq:mu-def} and Theorem~\ref{thm:fc}(ii) with $K=0$, applied
+to $H$,
+\[
+ |\Theta_b(\tau)|\le\int|b|\,\dd\mu_x\le\int\bar b\,\dd\mu_x\le C,
+ \qquad\tau\in\RR .
+\]
+Second, by~\eqref{eq:diagonal-estimate} with $\chi=b$,
+\[
+ |\Theta_b(\tau)|\le CTh^L,\qquad\tau_0\le|\tau|\le T .
+\]
+Fix an even $\zeta\in C_c^\infty(\RR)$ with $\zeta=1$ on
+$[-\tau_0,\tau_0]$ and $\supp\zeta\subset[-2\tau_0,2\tau_0]$, and insert
+$1=\zeta(\tau)+(1-\zeta(\tau))$ into~\eqref{eq:fourier-rep}. In the part
+with $1-\zeta$ we have $\tau_0\le|\tau|\le T$. Since
+$|\widehat\kappa|\le1$, this part is at most
+\[
+ \frac1{2\pi h^{1-\delta}}\cdot2T\cdot CTh^L
+ =\frac C\pi\,T^2h^{L-1+\delta}\le CT^2h^{L-1}
+\]
+in absolute value, where we dropped the factor $h^\delta\le1$. In the
+part with $\zeta$ we replace
+$\widehat\kappa(\tau/T)$ by one. Since $\kappa$ is even and has integral
+one, we have $\widehat\kappa(0)=1$ and $\widehat\kappa'(0)=0$, so that
+$|\widehat\kappa(\tau/T)-1|\le C\tau^2/T^2$. By the first bound on
+$\Theta_b$, the replacement changes this part by at most
+\[
+ \frac1{2\pi h^{1-\delta}}\int_{-2\tau_0}^{2\tau_0}
+ \frac{C\tau^2}{T^2}\,\dd\tau\le Ch^{\delta-1}T^{-2} .
+\]
+Altogether, uniformly in $z\in\RR$,
+\begin{equation}\label{eq:short-long}
+ \big(\kappa_\varepsilon*(b\mu_x)\big)(z)
+ =S_b(z)+O\big(h^{\delta-1}T^{-2}+T^2h^{L-1}\big),
+\end{equation}
+with the short-time integral
+\[
+ S_b(z)=\frac1{2\pi h^{1-\delta}}\int\zeta(\tau)\,
+ \exp\big(i\tau z/h^{1-\delta}\big)\,\Theta_b(\tau)\,\dd\tau .
+\]
+The second error in~\eqref{eq:short-long} is of arbitrary order in $h$,
+since $L$ is chosen after $m$.
+
+\smallskip\noindent\textbf{Step 3(iv). The short-time expansion.}
+In this part and the next we write $\nu_j$ for the distribution
+$\nu_j\big(h^{-\delta}x;u(h^\delta\,\cdot)\big)$ of
+Theorem~\ref{thm:fc}, which belongs to the potential of $H$ at the
+point $h^{-\delta}x$. By Theorem~\ref{thm:fc}(i) it is a smooth function
+on $(-u(x),\infty)$. This interval contains the closure of $I$, since
+$u(x)\ge u_0/2$ and $I\Subset(-u_0/4,u_0/4)$. We claim that for every
+$J\in\NN_0$ and every compact interval $I'\subset I$,
+\begin{equation}\label{eq:short-time-expansion}
+ S_b(z)=\sum_{j=0}^Jh^{j(1-\delta)}\,b(z)\,\nu_j(z)
+ +O\big(h^{(J+1)(1-\delta)}\big),\qquad z\in I' ,
+\end{equation}
+uniformly in $z$, $x$ and $u$. The expansion holds to every order, but
+we will use it only for $J=7$, in Step~5.
+
+That $S_b$ has an expansion of this form, with some coefficients
+$s_j(z)$ in place of $b(z)\nu_j(z)$, is the standard short-time
+expansion of the spectral function. For the short times
+$|\tau|\le2\tau_0$ the propagator $U(\tau)$ is given by an oscillatory
+integral, and the integral over $\tau$ is then evaluated by the method
+of stationary phase. The method applies by microhyperbolicity: on the
+energy shells $|\xi|^2-u(h^\delta x)=\lambda$ with $\lambda\in\supp b$
+we have $|\xi|\ge c$, as shown in Step~2, so the gradient $2\xi$ of the
+symbol with respect to $\xi$ does not vanish.
+See~\cite[(1.4) and (1.8)]{ivrii2018}. Here $\tau_0$ is assumed to be
+sufficiently small. The coefficients $s_j(z)$ are smooth in $z$ and
+depend on the potential only through its derivatives at the point
+$h^{-\delta}x$, and the remainder is bounded in terms of finitely many
+of the derivative bounds of Step~1.
+
+It remains to show that $s_j=b\,\nu_j$ on $I$. Let
+$\varphi\in C_c^\infty(I)$. By the definition of $\Theta_b$,
+\[
+ \int S_b(z)\,\varphi(z)\,\dd z
+ =\int\varphi_h(\lambda)\,b(\lambda)\,\dd\mu_x(\lambda),
+\]
+where $\varphi_h$ is the function whose Fourier transform is
+$\zeta(h^{1-\delta}t)\,\widehat\varphi(t)$. Since $\zeta=1$ on
+$[-\tau_0,\tau_0]$ and $\widehat\varphi$ is a Schwartz function,
+\[
+ \sup_\lambda|\varphi_h(\lambda)-\varphi(\lambda)|
+ \le\frac1{2\pi}\int_{|t|\ge\tau_0/h^{1-\delta}}|\widehat\varphi(t)|\,\dd t
+ =O(h^\infty) .
+\]
+Thus testing against $\varphi$ removes the time cutoff. As
+$\int|b|\,\dd\mu_x\le C$, we obtain from~\eqref{eq:mu-def} and
+Theorem~\ref{thm:fc}(ii), applied to $H$ and to the function
+$\varphi b\in C_c^\infty(\RR)$,
+\[
+ \int S_b\,\varphi\,\dd z=\int\varphi\,b\,\dd\mu_x+O(h^\infty)
+ =\sum_{j=0}^Jh^{j(1-\delta)}\int b\,\nu_j\,\varphi\,\dd z
+ +O\big(h^{(J+1)(1-\delta)}\big) .
+\]
+On the other hand, integrating the expansion of $S_b$ against $\varphi$
+gives the same formula with $\int s_j\varphi\,\dd z$ in place of
+$\int b\,\nu_j\varphi\,\dd z$. Both expansions hold for every
+Schr\"odinger operator with a potential from a family that is bounded
+in every $C^m$, in powers of its semiclassical parameter. For a fixed
+potential the coefficients do not depend on this parameter, and the
+uniqueness of asymptotic expansions gives
+$\int s_j\varphi\,\dd z=\int b\,\nu_j\varphi\,\dd z$ for all $\varphi$,
+that is, $s_j=b\,\nu_j$ on $I$. Since both sides depend on the
+potential only through its derivatives at the point, the identity holds
+in general. This proves~\eqref{eq:short-time-expansion}.
+
+\smallskip\noindent\textbf{Step 3(v). The regularized density and pressure.}
+Since $\eta=1$ near zero, the functions
+$(1-\eta(\lambda))\1_{(-\infty,0)}(\lambda)$ and
+$(1-\eta(\lambda))\lambda_-$ are smooth, and they vanish for
+$\lambda\ge0$. Hence there are
+$\varphi_1,\varphi_2\in C_c^\infty(\RR)$ with
+\[
+ \varphi_1(\lambda)=(1-\eta(\lambda))\1_{(-\infty,0)}(\lambda),\qquad
+ \varphi_2(\lambda)=(1-\eta(\lambda))\lambda_-
+ \qquad\text{for }\lambda\ge-2u_0 .
+\]
+The measure $\mu_x$ is supported in $[-2u_0,\infty)$, and
+$\lambda_-=-\lambda\1_{(-\infty,0)}(\lambda)$.
+By~\eqref{eq:spectral-measure},
+\begin{align*}
+ \rho^h(x;u)&=\int\varphi_1\,\dd\mu_x
+ +\int\eta(\lambda)\,\1_{(-\infty,0)}(\lambda)\,\dd\mu_x(\lambda),\\
+ p^h(x;u)&=\int\varphi_2\,\dd\mu_x
+ -\int\lambda\,\eta(\lambda)\,\1_{(-\infty,0)}(\lambda)\,\dd\mu_x(\lambda).
+\end{align*}
+The first terms are smooth functions of $H$. By~\eqref{eq:mu-def} and
+Theorem~\ref{thm:fc}(ii), for $i=1,2$,
+\[
+ \int\varphi_i\,\dd\mu_x=\sum_{j=0}^Jh^{j(1-\delta)}
+ \langle\nu_j,\varphi_i\rangle+O\big(h^{(J+1)(1-\delta)}\big) .
+\]
+In the second terms we replace the step $\1_{(-\infty,0)}(\lambda)$ by
+the regularized step $F(-\lambda/\varepsilon)$, where
+$F(t)=\int_{-\infty}^t\kappa(z)\,\dd z$. The error of this replacement
+is bounded in Step~4. Since
+\[
+ F(-\lambda/\varepsilon)
+ =\int_{-\infty}^0\kappa_\varepsilon(z-\lambda)\,\dd z ,
+\]
+the regularized second terms are
+\[
+ \rho_\varepsilon
+ =\int_{-\infty}^0\big(\kappa_\varepsilon*(\eta\mu_x)\big)(z)\,\dd z,
+ \qquad
+ p_\varepsilon
+ =-\int_{-\infty}^0\big(\kappa_\varepsilon*(b\mu_x)\big)(z)\,\dd z
+ \quad\text{with }b(\lambda)=\lambda\eta(\lambda) .
+\]
+Fix a point $z_1\in I$ below the support of $\eta$. For
+$\lambda\in\supp\eta$ we have
+\[
+ \int_{-\infty}^{z_1}\kappa_\varepsilon(z-\lambda)\,\dd z
+ =F\big((z_1-\lambda)/\varepsilon\big),
+\]
+and $\lambda-z_1$ is bounded below by a positive constant. As $F(t)$
+decays faster than any power of $|t|$ for
+$t\to-\infty$, the parts of the two integrals over $z\le z_1$ are
+$O(\varepsilon^N)$ for every $N$. On the compact interval
+$[z_1,0]\subset I$ we use~\eqref{eq:short-long}
+and~\eqref{eq:short-time-expansion}. This gives
+\begin{align*}
+ \rho_\varepsilon&=\sum_{j=0}^Jh^{j(1-\delta)}
+ \int_{z_1}^0\eta(z)\,\nu_j(z)\,\dd z
+ +O\big(h^{(J+1)(1-\delta)}+h^{\delta-1}T^{-2}+T^2h^{L-1}\big),\\
+ p_\varepsilon&=-\sum_{j=0}^Jh^{j(1-\delta)}
+ \int_{z_1}^0z\,\eta(z)\,\nu_j(z)\,\dd z
+ +O\big(h^{(J+1)(1-\delta)}+h^{\delta-1}T^{-2}+T^2h^{L-1}\big).
+\end{align*}
+We now add the smooth parts. Recall that
+$\langle\nu,\varphi\rangle=-\langle\pint\nu,\varphi'\rangle
+=\langle\piint\nu,\varphi''\rangle$ for $\varphi\in C_c^\infty(\RR)$.
+The primitives of $\nu_j$ vanish below $-2u_0$ and are smooth on $I$,
+and $\varphi_1'=-\eta'\,\1_{(-\infty,0)}$ on $[-2u_0,\infty)$. An
+integration by parts therefore gives
+\[
+ \langle\nu_j,\varphi_1\rangle
+ =\int_{-\infty}^0\big(\pint\nu_j\big)(\lambda)\,\eta'(\lambda)\,\dd\lambda
+ =\big(\pint\nu_j\big)(0)-\int_{z_1}^0\eta(z)\,\nu_j(z)\,\dd z .
+\]
+In the same way, $\langle\nu_j,\varphi_2\rangle
+=\langle\piint\nu_j,\varphi_2''\rangle$ and two integrations by parts
+give
+\[
+ \langle\nu_j,\varphi_2\rangle
+ =\big(\piint\nu_j\big)(0)+\int_{z_1}^0z\,\eta(z)\,\nu_j(z)\,\dd z .
+\]
+Hence the integrals over $[z_1,0]$ cancel, and
+\begin{equation}\label{eq:regularized-expansion}
+ \begin{aligned}
+ \int\varphi_1\,\dd\mu_x+\rho_\varepsilon
+ &=\sum_{j=0}^Jh^{j(1-\delta)}\big(\pint\nu_j\big)(0),\\
+ \int\varphi_2\,\dd\mu_x+p_\varepsilon
+ &=\sum_{j=0}^Jh^{j(1-\delta)}\big(\piint\nu_j\big)(0),
+ \end{aligned}
+\end{equation}
+up to errors of the size
+$O\big(h^{(J+1)(1-\delta)}+h^{\delta-1}T^{-2}+T^2h^{L-1}\big)$. The left
+sides are the local density and the local pressure with the step
+replaced by the regularized step.
+
+\smallskip\noindent\textbf{Step 3(vi). Rescaling the coefficients.}
+We express the coefficients in~\eqref{eq:regularized-expansion} through
+$u$. By Theorem~\ref{thm:fc}(iii), $\nu_j=0$ for odd $j$, and
+\[
+ \nu_{2k}(x;u)=\sum_ic_{2k,i}(x;u)\,\partial_\lambda^i\nu_0(x;u),
+ \qquad k\ge1 .
+\]
+Here $\nu_0(x;u)$ depends on the potential only through its
+value at the point, and every monomial of $c_{2k,i}(x;u)$ contains
+exactly $2k$ derivatives in total, by Step~3 of the proof of
+Proposition~\ref{prop:heat}. The potential $u(h^\delta\,\cdot)$ of $H$
+takes the value $u(x)$ at the point $h^{-\delta}x$, and each of its
+derivatives carries a factor $h^\delta$. Hence
+\[
+ h^{2k(1-\delta)}\,\nu_{2k}\big(h^{-\delta}x;u(h^\delta\,\cdot)\big)
+ =h^{2k}\,\nu_{2k}(x;u) .
+\]
+By Theorem~\ref{thm:fc}(iv), the terms of order $2k$
+in~\eqref{eq:regularized-expansion} are therefore
+\[
+ h^{2k}\big(\pint\nu_{2k}(x;u)\big)(0)=h^{2k}D_{2k}(x;u),\qquad
+ h^{2k}\big(\piint\nu_{2k}(x;u)\big)(0)=h^{2k}\fp_{2k}(x;u) .
+\]
+
+\smallskip\noindent\textbf{Step 4. Comparison with the sharp projector.}
+It remains to bound the error of the replacement. The convolution
+$\kappa_\varepsilon*(\eta\mu_x)$ is uniformly bounded on a neighborhood
+of $\supp\eta$, by its expansion. Since $\kappa$ is positive near zero,
+$\eta\mu_x$ gives mass at most $C\varepsilon$ to every interval of
+length $\varepsilon$. By the Schwartz decay of $\kappa$, for every $l$,
+\[
+ \big|\1_{(-\infty,0)}(\lambda)-F(-\lambda/\varepsilon)\big|
+ \le C_l\big(1+|\lambda|/\varepsilon\big)^{-l}.
+\]
+Summing over the intervals
+$j\varepsilon\le|\lambda|<(j+1)\varepsilon$ shows that the
+replacement changes the local density by at most $C\varepsilon$. The
+same holds for the local pressure, whose integrand carries the additional bounded
+factor $|\lambda|$.
+
+\smallskip\noindent\textbf{Step 5. Choice of the orders.}
+Choose $m\ge2$ so large that $\varepsilon\le h^6$. Then the short-time
+error is $O(h^{2m-1+\delta})=O(\varepsilon)$ as well. Expand through
+degree seven in $h^{1-\delta}$, that is, take $J=7$ in Step~3. The
+degree-six term is $O(h^6)$ by
+$H^{12/\theta}\subset C^6$, and the remainder is
+$O(h^{8(1-\delta)})=O(h^6)$ since $\delta<1/4$. This
+proves~\eqref{eq:density-C0}.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.1}}\label{sec:proof}
+
+As explained at the beginning of Section~\ref{sec:local}, two tasks
+remain. The first is to construct a potential $u^h$ and a state
+$\gamma$ of normalized density $m$ with
+\[
+ \mathcal E_{u^h}(\gamma)=O(h^6),\qquad
+ \|m-\rho\|_2+h\|\nabla(m-\rho)\|_2=O(h^3).
+\]
+Then $h^5T(h^{-3}\rho)=e^h(\rho,u^h)+O(h^6)$ by
+Proposition~\ref{prop:lower} and Theorem~\ref{thm:trial}. The second is to
+expand $e^h(\rho,u^h)$ up to $O(h^6)$.
+
+Both conditions hold with $\gamma=\gamma^h_{u^h}$ if this Fermi sea has
+density exactly $\rho$. We solve this equation only up to an error
+$O(h^4)$. By Theorem~\ref{prop:density} the Fermi sea of a
+potential $v$ in the polynomial class has density
+$p'(v)+h^2D_2(\cdot;v)+O(h^4)$. Formally, for $v=u+h^2u_2$ this is
+\[
+ p'(u)+h^2\big(p''(u)u_2+D_2(\cdot;u)\big)+O(h^4),
+\]
+which agrees with $\rho$ to this order if $p'(u)=\rho$ and
+$p''(u)u_2+D_2(\cdot;u)=0$. These two equations define $u$ and $u_2$
+in Step~1. No further correction is needed, since the conditions above
+tolerate an error of order $h^3$ in the density.
+
+The function $u+h^2u_2$ is not a Fourier polynomial, so it does not
+belong to the polynomial class. Step~1 therefore truncates its Fourier
+series at $|k|\le h^{-\delta}$. The resulting potential
+$u^h$ lies in the polynomial class, and the truncation error is
+$O(h^3)$ in $L^2$. Theorem~\ref{thm:trial} requires that $m$ and
+$\rho$ have the same integral, which may fail for the Fermi sea of
+$u^h$. Step~2 therefore takes for $\gamma$ a mixture of two Fermi
+projections at levels $\pm\Lambda h^3$ and verifies the two
+conditions. Step~3 expands $e^h(\rho,u^h)$ about $u$ by
+Theorem~\ref{prop:density} and Lemma~\ref{lem:integrated}. Step~4
+expresses the coefficients in terms of $\rho$.
+
+\smallskip\noindent\textbf{Step 1. Approximate potential.}
+Let $\rho=\rho_0+h^\theta\sigma$ satisfy the assumptions of the theorem.
+For small $h$, $\rho\ge\rho_0/2$ by Sobolev embedding. Put
+\[
+ \begin{aligned}
+ u_0&=(6\pi^2\rho_0)^{2/3},\\
+ u(x)&=(6\pi^2\rho(x))^{2/3},\\
+ u_2(x)&=-D_2(x;u)/p''(u(x)),\\
+ w(x)&=u(x)+h^2u_2(x) .
+ \end{aligned}
+\]
+Thus $p'(u)=\rho$. Since $D_2$ involves derivatives of order at most
+two and vanishes on constants, Sobolev multiplication and smooth
+composition on a compact positive interval give
+\[
+ \|u-u_0\|_{H^s}+\|u_2\|_{H^{s-2}}\le Ch^\theta .
+\]
+With $\delta$ as in~\eqref{eq:frequency-scales}, let $S^h$ be the Fourier
+projection onto the modes $|k|\le h^{-\delta}$,
+\[
+ S^hf(x)=\sum_{\substack{k\in\ZZ^3\\|k|\le h^{-\delta}}}\widehat f(k)e^{2\pi ik\cdot x},
+\]
+and put $u^h=S^hw$. Since $S^h$ retains only these modes,
+\[
+ \|S^hu_2\|_{H^s}\le Ch^{-2\delta}\|u_2\|_{H^{s-2}} .
+\]
+Moreover $S^h$ fixes constants, so the preceding bounds give
+\[
+ \|u^h-u_0\|_{H^s}\le\|u-u_0\|_{H^s}+h^2\|S^hu_2\|_{H^s}\le Ch^\theta .
+\]
+In particular $u^h\in\cP^h(u_0,\theta,M)$ for some $M$ independent
+of $h$. Moreover $w$ and $u^h$ are uniformly
+bounded in $C^8$ by Sobolev embedding, since $s-2>8+3/2$.
+Put $g^h=u^h-w$. Then
+\[
+ g^h=-(\1-S^h)(u-u_0)-h^2(\1-S^h)u_2
+\]
+consists of the modes $|k|>h^{-\delta}$. By Parseval, for
+$0\le j\le r$ and $f\in H^r(\TT^3)$,
+\[
+ \|(\1-S^h)f\|_{H^j}\le h^{\delta(r-j)}\|f\|_{H^r} .
+\]
+Applying this to $u-u_0$ with $r=s$ and to $u_2$ with $r=s-2$ gives,
+for $0\le j\le3$,
+\begin{equation}\label{eq:fourier-tail}
+ \|g^h\|_{H^j}
+ \le C h^{\theta+\delta(s-j)}(1+h^{2-2\delta})
+ \le C h^{3-j\delta}.
+\end{equation}
+Here $\theta+\delta s\ge3$ by~\eqref{eq:frequency-scales} and $s\ge12/\theta$.
+
+\smallskip\noindent\textbf{Step 2. The trial state.}
+Let $D^h(x;v)$ be the expansion of the density in
+Theorem~\ref{prop:density},
+\[
+ D^h(x;v)=p'(v(x))+h^2D_2(x;v)+h^4D_4(x;v).
+\]
+We expand $D^h(\cdot;w)$ at $u$, where $w=u+h^2u_2$. Put
+$v_t=u+th^2u_2$ for $t\in[0,1]$. By Taylor's formula with integral
+remainder,
+\[
+ p'(w)=p'(u)+h^2p''(u)u_2+h^4\mathcal R_0,\qquad
+ D_2(\cdot;w)=D_2(\cdot;u)+h^2\mathcal R_2 ,
+\]
+where, by~\eqref{eq:D2},
+\begin{align*}
+ \mathcal R_0&=u_2^2\int_0^1(1-t)\,p'''(v_t)\,\dd t,\\
+ \mathcal R_2&=\frac1{12}\int_0^1\Big(2p'''(v_t)\Delta u_2
+ +2p^{(4)}(v_t)\big(u_2\Delta v_t+\nabla v_t\cdot\nabla u_2\big)
+ +p^{(5)}(v_t)u_2|\nabla v_t|^2\Big)\dd t .
+\end{align*}
+By the bounds of Step~1 and Sobolev embedding, $u$ and $u_2$ are
+bounded in $C^8$ uniformly in $h$, and $u\ge u_0/2$. Hence
+$u_0/4\le v_t\le C$ and $\|v_t\|_{C^3}\le C$ for small $h$, and the
+derivatives of $p$ are bounded on $[u_0/4,C]$. Differentiating under
+the integrals gives
+\[
+ \|\mathcal R_0\|_{C^1}\le C\|u_2\|_{C^1}^2\le C,\qquad
+ \|\mathcal R_2\|_{C^1}\le C\|u_2\|_{C^3}\le C .
+\]
+In the same way $\|D_4(\cdot;w)\|_{C^1}\le C$ by~\eqref{eq:D4}, since
+$w$ is bounded in $C^5$. By the definitions of $u$ and $u_2$ we have
+$p'(u)=\rho$ and $p''(u)u_2+D_2(\cdot;u)=0$. Hence
+\[
+ \|D^h(\cdot;w)-\rho\|_{C^1}=h^4\|\mathcal R_0+\mathcal R_2+D_4(\cdot;w)\|_{C^1}\le Ch^4 .
+\]
+We now pass from $w$ to $u^h=w+g^h$. Put $w_t=w+tg^h$ for
+$t\in[0,1]$. In the same way as for $\mathcal R_0$ and $\mathcal R_2$,
+\begin{align*}
+ p'(u^h)-p'(w)&=g^h\int_0^1p''(w_t)\,\dd t,\\
+ D_2(\cdot;u^h)-D_2(\cdot;w)&=\frac1{12}\int_0^1\Big(2p'''(w_t)\Delta g^h
+ +p^{(5)}(w_t)g^h|\nabla w_t|^2\\
+ &\qquad\qquad\quad
+ +2p^{(4)}(w_t)\big(g^h\Delta w_t+\nabla w_t\cdot\nabla g^h\big)\Big)\dd t .
+\end{align*}
+For small $h$ the functions $w$ and $u^h$ are bounded in $C^8$ and
+bounded below by $u_0/2$, hence so is $w_t$. The factors of $g^h$ and
+of its derivatives in the two integrals are therefore bounded in $C^1$.
+This gives the following bounds in $H^j(\TT^3)$, $j=0,1$,
+\[
+ \|p'(u^h)-p'(w)\|_{H^j}\le C\|g^h\|_{H^j},\qquad
+ \|D_2(\cdot;u^h)-D_2(\cdot;w)\|_{H^j}\le C\|g^h\|_{H^{j+2}} .
+\]
+Moreover $\|D_4(\cdot;u^h)-D_4(\cdot;w)\|_{C^1}\le C$. Adding these
+three differences with the weights $1$, $h^2$, $h^4$ and the bound on
+$D^h(\cdot;w)-\rho$, we obtain from~\eqref{eq:fourier-tail}
+\begin{equation}\label{eq:approximate-density}
+ \begin{aligned}
+ \|D^h(\cdot;u^h)-\rho\|_2
+ &\le C\big(\|g^h\|_2+h^2\|g^h\|_{H^2}+h^4\big)\le Ch^3,\\
+ \|\nabla(D^h(\cdot;u^h)-\rho)\|_2
+ &\le C\big(\|g^h\|_{H^1}+h^2\|g^h\|_{H^3}+h^4\big)\le Ch^2 .
+ \end{aligned}
+\end{equation}
+
+The Fermi sea of $u^h$ need not have the same mass as $\rho$. We
+correct the mass by shifting the Fermi level by $\pm\Lambda h^3$ and
+mixing the two resulting states.
+Let $\Lambda>0$, to be fixed below, and let $|E|\le\Lambda h^3$.
+Adding the constant $E$ changes only the zero Fourier mode of
+$h^{-\theta}(u^h-u_0)$, by at most $\Lambda$. Hence
+$u^h+E\in\cP^h(u_0,\theta,M+\Lambda)$ for all such $E$. Put
+\[
+ r_E(x)=\rho^h(x;u^h+E)-D^h(x;u^h+E).
+\]
+By Theorem~\ref{prop:density},
+$\|r_E\|_\infty\le Ch^6$.
+As in the proof of that theorem, all derivatives of
+$x\mapsto u^h(h^\delta x)$ are uniformly bounded. Put
+\[
+ \tilde\rho(x)=h^{3(1-\delta)}\,
+ \1_{(-\infty,E)}\big(-h^{2(1-\delta)}\Delta-u^h(h^\delta\,\cdot)\big)(x,x) .
+\]
+Then $\rho^h(x;u^h+E)=\tilde\rho(h^{-\delta}x)$, since the dilation
+preserves the normalized diagonal. Lemma~\ref{lem:kernels}, applied
+with $h^{1-\delta}$ in place of $h$, bounds the derivatives of order $j$
+of $\tilde\rho$ by $Ch^{-j(1-\delta)}$, and each derivative in $x$
+carries a factor $h^{-\delta}$. This gives the first of the bounds
+\[
+ \|\rho^h(\cdot;u^h+E)\|_{C^4}\le Ch^{-4},\qquad
+ \|D^h(\cdot;u^h+E)\|_{C^4}\le C .
+\]
+The second holds because $u^h$ is
+bounded in $C^8$. Hence $\|r_E\|_{C^4}\le Ch^{-4}$. We interpolate
+between this bound and $\|r_E\|_\infty\le Ch^6$ by the
+Landau--Kolmogorov inequality
+\[
+ \|f\|_{C^j}\le C\|f\|_\infty^{1-j/4}\,\|f\|_{C^4}^{j/4},\qquad
+ f\in C^4(\TT^3),\quad j=1,2 .
+\]
+This gives
+\[
+ \|r_E\|_{C^1}\le C(h^6)^{3/4}(h^{-4})^{1/4}=Ch^{7/2},\qquad
+ \|r_E\|_{C^2}\le C(h^6)^{1/2}(h^{-4})^{1/2}=Ch .
+\]
+These constants depend on $\Lambda$. Moreover
+\[
+ \|\partial_ED^h(\cdot;u^h+E)-p''(u^h+E)\|_{C^1}\le Ch^2 ,
+\]
+so $\partial_ED^h(\cdot;u^h+E)$ is bounded above and away from zero,
+independently of $\Lambda$ for small $h$. Consider the Fermi
+projections
+\[
+ \gamma^h_\pm=\1_{(-\infty,\pm\Lambda h^3)}(-h^2\Delta-u^h),
+\]
+whose normalized densities are $\rho^h(\cdot;u^h\pm\Lambda h^3)$. We
+split
+\[
+ \rho^h(\cdot;u^h+E)-\rho=r_E
+ +\big(D^h(\cdot;u^h+E)-D^h(\cdot;u^h)\big)
+ +\big(D^h(\cdot;u^h)-\rho\big)
+\]
+at $E=\pm\Lambda h^3$ and integrate over $Q$. Let $c>0$ be a lower
+bound for $\partial_ED^h$, let $C_1$ be the constant
+in~\eqref{eq:approximate-density}, both independent of $\Lambda$, and
+let $C_\Lambda$ be the constant in $\|r_E\|_\infty\le C_\Lambda h^6$.
+Then
+\[
+ \pm\int_Q\big(\rho^h(x;u^h\pm\Lambda h^3)-\rho(x)\big)\,\dd x
+ \ge c\Lambda h^3-C_1h^3-C_\Lambda h^6 .
+\]
+We fix $\Lambda=2C_1/c$. For small $h$ the right side is positive, so
+the normalized masses of $\gamma^h_-$ and $\gamma^h_+$ lie below and
+above $\int_Q\rho$. Hence there is $\alpha\in[0,1]$ such that the
+convex combination
+\[
+ \boxed{\gamma=(1-\alpha)\,\gamma^h_-+\alpha\,\gamma^h_+}
+\]
+has exactly that mass. This is the trial state. Write
+$m=h^3\rho_\gamma$.
+Then $m-\rho$ is the same convex combination of the two functions
+$\rho^h(\cdot;u^h\pm\Lambda h^3)-\rho$. We bound the three terms of the
+splitting above for $|E|\le\Lambda h^3$. The first is $r_E$. The second
+satisfies
+\[
+ \|D^h(\cdot;u^h+E)-D^h(\cdot;u^h)\|_{C^1}\le C|E|\le Ch^3 ,
+\]
+since $\partial_ED^h$ is bounded in $C^1$. The third is bounded
+by~\eqref{eq:approximate-density}. In this order,
+\begin{align*}
+ \|\rho^h(\cdot;u^h+E)-\rho\|_2&\le C\big(h^6+h^3+h^3\big)\le Ch^3,\\
+ \|\nabla(\rho^h(\cdot;u^h+E)-\rho)\|_2&\le C\big(h^{7/2}+h^3+h^2\big)\le Ch^2 .
+\end{align*}
+Hence
+\[
+ \|m-\rho\|_2+h\|\nabla(m-\rho)\|_2\le Ch^3 .
+\]
+Moreover $m$ is bounded below by a positive constant and bounded in
+$C^2$, uniformly in $h$. Indeed
+$\rho^h(\cdot;u^h+E)=D^h(\cdot;u^h+E)+r_E$, and for $|E|\le\Lambda h^3$
+and small $h$,
+\[
+ D^h(x;u^h+E)\ge p'(u_0/4)-Ch^2,\qquad
+ \|D^h(\cdot;u^h+E)\|_{C^2}+\|r_E\|_{C^2}\le C ,
+\]
+since $u^h+E\ge u_0/4$ and $u^h$ is bounded in $C^8$. As
+$|r_E|\le Ch^6$, the two functions $\rho^h(\cdot;u^h\pm\Lambda h^3)$
+are at least $\frac12p'(u_0/4)>0$ and bounded in $C^2$ for small $h$,
+and so is their convex combination $m$.
+
+We now check that $h^5\tau_\gamma$ is bounded. We have
+$\gamma^h_\pm=F(-h^2\Delta-u^h)$ with $F=\1_{(-\infty,\pm\Lambda h^3)}$.
+As in the proof of Theorem~\ref{prop:density}, all derivatives of
+$x\mapsto u^h(h^\delta x)$ are uniformly bounded. Let
+$\tilde\gamma_\pm=F\big(-h^{2(1-\delta)}\Delta-u^h(h^\delta\,\cdot)\big)$.
+The dilation conjugates
+$\gamma^h_\pm$ to $\tilde\gamma_\pm$, and the kernels are related by
+\[
+ \gamma^h_\pm(x,x')=h^{-3\delta}\,\tilde\gamma_\pm(h^{-\delta}x,h^{-\delta}x').
+\]
+Write $\nabla_1$ and $\nabla_2$ for the gradients in the first and the
+second kernel variable. Lemma~\ref{lem:kernels}, applied to
+$\tilde\gamma_\pm$ with $h^{1-\delta}$ in place of $h$, with its cutoff
+parameter equal to one and with one derivative in each kernel variable,
+gives
+\[
+ \big|\nabla_x\cdot\nabla_{x'}\gamma^h_\pm(x,x')\big|
+ =h^{-5\delta}\big|(\nabla_1\cdot\nabla_2\tilde\gamma_\pm)(h^{-\delta}x,h^{-\delta}x')\big|
+ \le Ch^{-5\delta}h^{-5(1-\delta)}=Ch^{-5} .
+\]
+At $x'=x$ this bounds $\tau_{\gamma^h_\pm}$, and hence
+$h^5|\tau_\gamma|\le C$ for the convex combination $\gamma$.
+
+It remains to bound the excess $\mathcal E_{u^h}$ of the trial state.
+Write $H=-h^2\Delta-u^h$, so that
+$P^h(u^h)=h^3\Tr_QH_-=-h^3\Tr_Q\big(H\1_{(-\infty,0)}(H)\big)$. By the
+definition of the excess,
+\[
+ \mathcal E_{u^h}(\gamma^h_\pm)
+ =h^3\Tr_Q\big(H\gamma^h_\pm\big)-h^3\Tr_Q\big(H\1_{(-\infty,0)}(H)\big)
+ =\pm h^3\Tr_Q\big(H\1_{I_\pm}(H)\big),
+\]
+where $I_+=[0,\Lambda h^3)$ and $I_-=[-\Lambda h^3,0)$. Indeed
+$\gamma^h_\pm$ differs from the Fermi sea $\1_{(-\infty,0)}(H)$ by
+$\pm\1_{I_\pm}(H)$. Since $0\le\pm H\le\Lambda h^3$ on the range of
+$\1_{I_\pm}(H)$,
+\[
+ 0\le\mathcal E_{u^h}(\gamma^h_\pm)
+ \le\Lambda h^3\cdot h^3\Tr_Q\1_{I_\pm}(H)
+ =\pm\Lambda h^3\int_Q\big(\rho^h(x;u^h\pm\Lambda h^3)-\rho^h(x;u^h)\big)\,\dd x .
+\]
+The integral is the normalized number of states between the two
+levels. By the splitting $\rho^h(\cdot;u^h+E)=D^h(\cdot;u^h+E)+r_E$ and
+the bounds above,
+\begin{align*}
+ \big|\rho^h(x;u^h\pm\Lambda h^3)-\rho^h(x;u^h)\big|
+ &\le\big|D^h(x;u^h\pm\Lambda h^3)-D^h(x;u^h)\big|\\
+ &\quad+|r_{\pm\Lambda h^3}(x)|+|r_0(x)|
+ \le C\Lambda h^3+Ch^6\le Ch^3 .
+\end{align*}
+Hence $\mathcal E_{u^h}(\gamma^h_\pm)\le Ch^6$. The excess is affine in
+the state, by its definition, so $\mathcal E_{u^h}(\gamma)\le Ch^6$ for
+the convex combination $\gamma$. By the bounds of this step, $\gamma$
+and $m$ satisfy the assumptions of Theorem~\ref{thm:trial} with
+$u=u^h$, with constants uniform in $h$. Together with
+Proposition~\ref{prop:lower} we obtain
+\begin{equation}\label{eq:T=J}
+ \begin{aligned}
+ 0&\le h^5T(h^{-3}\rho)-e^h(\rho,u^h)\\
+ &\le2\mathcal E_{u^h}(\gamma)
+ +C\big(\|m-\rho\|_2^2+h^2\|\nabla(m-\rho)\|_2^2\big)\le Ch^6 .
+ \end{aligned}
+\end{equation}
+
+\smallskip\noindent\textbf{Step 3. Expansion of the dual functional.}
+Put $v=u^h-u=h^2u_2+g^h$. By~\eqref{eq:fourier-tail},
+$\|v\|_{H^2}\le Ch^2$, $\|v\|_\infty\le Ch^2$ and
+$\|g^h\|_2\le Ch^3$. By the definition~\eqref{eq:J} of the dual
+functional, the local pressure expansion of
+Theorem~\ref{prop:density} and~\eqref{eq:coeff},
+\begin{align*}
+ e^h(\rho,u^h)&=\int_Q\big(u^h(x)\rho(x)-p^h(x;u^h)\big)\,\dd x\\
+ &=\int_Q\big(u^h(x)\rho(x)-p(u^h(x))\big)\,\dd x
+ -h^2P_2(u^h)-h^4P_4(u^h)+O(h^6).
+\end{align*}
+Here $p(u^h(x))$ is the pressure function $p$ of
+Section~\ref{sec:notation} at the value $u^h(x)$.
+
+We now expand the three terms on the right at $u$, in powers of
+$v=u^h-u$. Since $v$ is of order $h^2$, an error $O(h^6)$ allows us to
+stop at second order in $v$ in the integral, at first order in $P_2$
+and at zeroth order in $P_4$:
+\begin{align*}
+ \int_Q\big(u^h(x)\rho(x)-p(u^h(x))\big)\,\dd x
+ &=T_\TF(\rho)-\frac12\int_Qp''(u)v^2\,\dd x+O(h^6),\\
+ -h^2P_2(u^h)&=-h^2P_2(u)-h^2\int_QD_2(\cdot;u)v\,\dd x+O(h^6),\\
+ -h^4P_4(u^h)&=-h^4P_4(u)+O(h^6).
+\end{align*}
+In the first line the value at $v=0$ is $T_\TF(\rho)$
+by~\eqref{eq:legendre-TF}, the term linear in $v$ vanishes since
+$p'(u)=\rho$, and the cubic remainder is bounded by
+$C\|v\|_\infty\|v\|_2^2\le Ch^6$. The second line follows
+from~\eqref{eq:P2} and~\eqref{eq:D2-variation}, with a remainder
+$O(h^2\|v\|_{H^2}^2)$. The third follows
+from~\eqref{eq:pressure-coeff}, with a remainder $O(h^4\|v\|_{H^2})$ on
+this bounded $C^2$ set. Adding the three lines gives
+\begin{align*}
+ e^h(\rho,u^h)&=T_\TF(\rho)-h^2P_2(u)-h^4P_4(u)\\
+ &\quad-\frac12\int_Qp''(u)v^2\,\dd x
+ -h^2\int_QD_2(\cdot;u)v\,\dd x+O(h^6).
+\end{align*}
+Only the two integrals depend on $v$. We complete the square in $v$,
+using $u_2=-D_2(\cdot;u)/p''(u)$ and $v-h^2u_2=g^h$,
+\begin{align*}
+ -\frac12\int_Q p''(u)v^2\,\dd x&-h^2\int_QD_2(\cdot;u)v\,\dd x\\
+ &=\frac{h^4}{2}\int_Q\frac{D_2(\cdot;u)^2}{p''(u)}\,\dd x
+ -\frac12\int_Qp''(u)(g^h)^2\,\dd x .
+\end{align*}
+The last integral is $O(h^6)$, since $\|g^h\|_2\le Ch^3$. Together
+with~\eqref{eq:T=J} this gives
+\begin{equation}\label{eq:legendre-expansion}
+ h^5T(h^{-3}\rho)=T_\TF(\rho)-h^2P_2(u)
+ +h^4\Big(\frac12\int_Q\frac{D_2(\cdot;u)^2}{p''(u)}\,\dd x-P_4(u)\Big)
+ +O(h^6).
+\end{equation}
+
+\smallskip\noindent\textbf{Step 4. Eliminating the potential.} Put
+\[
+ X=\frac{\Delta\rho}{\rho},\qquad Y=\frac{|\nabla\rho|^2}{\rho^2} .
+\]
+From $u=(6\pi^2\rho)^{2/3}$,
+\[
+ \nabla u=\frac23u\frac{\nabla \rho}{\rho},\qquad
+ |\nabla u|^2=\frac49u^2Y,\qquad
+ \Delta u=u\Big(\frac23X-\frac29Y\Big).
+\]
+Since $p'(u)=\rho$ and $p'(z)$ is proportional to $z^{3/2}$, we have
+\begin{gather*}
+ p''(u)=\frac32\,\rho u^{-1},\qquad
+ p'''(u)=\frac34\,\rho u^{-2},\qquad
+ p^{(4)}(u)=-\frac38\,\rho u^{-3},\\
+ p^{(5)}(u)=\frac9{16}\,\rho u^{-4},\qquad
+ p^{(6)}(u)=-\frac{45}{32}\,\rho u^{-5}.
+\end{gather*}
+Moreover
+$\rho/u=(6\pi^2)^{-2/3}\rho^{1/3}=\frac{3}{5c_\TF}\rho^{1/3}$.
+
+\emph{Order $h^2$.} By~\eqref{eq:P2},
+\[
+ \begin{split}
+ -P_2(u)&=\frac1{12}\int_Q\frac34\frac{\rho}{u^2}\cdot\frac49u^2Y
+ =\frac1{36}\int_Q\rho\,Y\\
+ &=\frac1{36}\int_Q\frac{|\nabla \rho|^2}{\rho}
+ =\frac19\int_Q|\nabla\sqrt\rho|^2=\TW(\rho).
+ \end{split}
+\]
+
+\emph{Order $h^4$.} By~\eqref{eq:D2},
+$D_2(\cdot;u)=\frac{\rho}{8u^2}(\Delta u-\frac{|\nabla u|^2}{4u})
+=\frac{\rho}{24u}(2X-Y)$. Hence
+\[
+ \frac12\int_Q\frac{D_2(\cdot;u)^2}{p''(u)}
+ =\frac{1}{1728}\int_Q\frac{\rho}{u}\big(4X^2-4XY+Y^2\big).
+\]
+By~\eqref{eq:pressure-coeff},
+\[
+ P_4(u)=\int_Q\frac{\rho}{u}\Big(-\frac{X^2}{720}+\frac{XY}{540}
+ -\frac{17\,Y^2}{25920}\Big).
+\]
+The $h^4$ coefficient in~\eqref{eq:legendre-expansion} is therefore
+\[
+ \begin{split}
+ \int_Q\frac{\rho}{u}\Big(\frac{X^2}{270}-\frac{XY}{240}+\frac{Y^2}{810}\Big)
+ &=\frac{1}{450\,c_\TF}\int_Q\rho^{1/3}
+ \Big(X^2-\frac98XY+\frac13Y^2\Big)\\
+ &=T_4(\rho).
+ \end{split}
+\]
+Inserting the two coefficients
+into~\eqref{eq:legendre-expansion} proves~\eqref{eq:rigorous-GE}.\qed
+
+\subsection{Proof of \texorpdfstring{Proposition~\ref{prop:sobolev-lower}}{Proposition 1.2}}\label{sec:sobolev-lower}
+
+It suffices to consider $s\ge0$, by inclusion of Sobolev balls. Let
+$K=2\pi n$, $h=\lambda/K$ and $a=h^\theta K^{-s}$, where $\lambda>0$
+will be fixed and $n\to\infty$. Define
+\[
+ F_j(x)=x_j+\frac{a}{K}\sin(Kx_j),\qquad f_j=1+a\cos(Kx_j),\qquad
+ J=\det\D F=\prod_{j=1}^3 f_j .
+\]
+Set $\rho=\rho_0J$. For $a\le1/2$, $F$ is a diffeomorphism of $\RR^3$ commuting with lattice
+translations. The mean of $J$ is one. Its nonconstant modes have
+frequencies between $K$ and $\sqrt3K$, and their finitely many
+coefficients are $O(a)$ uniformly in $n$. Thus
+$h^{-\theta}(\rho-\rho_0)$ is bounded in $H^s$.
+
+Let $u_0=(6\pi^2\rho_0)^{2/3}$. Conjugating $\gamma^h_{u_0}$ by the
+periodic unitary $U\psi=\sqrt J\,\psi\circ F$ gives an admissible state
+of normalized density $\rho$. Differentiating the occupied plane waves
+$\sqrt J\, e^{ip\cdot F/h}$ and averaging $p_i p_j$ over the Fermi ball
+gives
+\[
+ h^5T(h^{-3}\rho)\le t(\rho_0)\int_Q\frac{J}{3}\sum_{j=1}^3 f_j^2\,\dd x
+       +\frac{h^2\rho_0}{4}\int_Q\frac{|\nabla J|^2}{J}\,\dd x .
+\]
+Each integral $\int_Q J f_j^2\,\dd x$ equals $1+3a^2/2$. Since
+$|\nabla J|\le CaK$ and $T_\TF(\rho)\ge t(\rho_0)$ by convexity,
+we obtain $h^5T(h^{-3}\rho)-T_\TF(\rho)\le Ca^2(1+\lambda^2)$.
+Recall from~\eqref{eq:functionals} that the integrand of $T_4(\rho)$
+is a constant times $\rho^{1/3}\big(X^2-\tfrac98XY+\tfrac13Y^2\big)$,
+where, as in Step~4 of Section~\ref{sec:proof},
+\[
+ X=\frac{\Delta\rho}{\rho},\qquad Y=\frac{|\nabla\rho|^2}{\rho^2} .
+\]
+This quadratic form in $X$ and $Y$ is positive definite, since
+$(9/8)^2<4/3$. For $\rho=\rho_0J$ we have $X=\Delta J/J$. Since $J$ is
+bounded above and away from zero, we obtain
+$T_4(\rho)\ge c\|\Delta J\|_2^2$. The modes
+$\pm Ke_j$, where $e_j$ are the coordinate vectors, alone contribute
+$3a^2K^4/2$ to this squared norm. Consequently
+\[
+ T_\TF(\rho)+h^2\TW(\rho)+h^4T_4(\rho)
+ -h^5T(h^{-3}\rho)\ge a^2\big(c\lambda^4-C(1+\lambda^2)\big).
+\]
+The constants are independent of $\lambda$ and $n$. Fixing $\lambda$
+large makes the right side at least $a^2=\lambda^{-2s}h^{2s+2\theta}$.
+This proves both assertions.\qed
+
+\appendix
+
+\section{Kernels of spectral multipliers}
+
+\begin{lemma}[Kernels of spectral multipliers]\label{lem:kernels}
+Let $u\in C^\infty(\RR^3)$ be real, let $\|u\|_{C^m}\le M_m$ for all $m$,
+and let $\Lambda\in\RR$. Let $F$ be a Borel function on $\RR$ that is
+bounded on $[-M_0,\infty)$ and vanishes on $(\Lambda,\infty)$. Then the
+operator $F(-h^2\Delta-u)$ has a kernel in $C^\infty(\RR^3\times\RR^3)$, and for all
+multi-indices $\alpha,\alpha'$ and $h\in(0,1]$,
+\begin{equation}\label{eq:kernel-bounds}
+ \big|\partial_x^\alpha\partial_y^{\alpha'}F(-h^2\Delta-u)(x,y)\big|
+ \le C\,h^{-3-|\alpha|-|\alpha'|}\sup_{[-M_0,\infty)}|F| ,
+\end{equation}
+where $C$ depends only on $\alpha$, $\alpha'$, $\Lambda$ and $(M_m)$. In
+particular, for $E\le\Lambda$ the functions $\rho^h(\cdot;u+E)$ and $p^h(\cdot;u+E)$ are
+smooth, periodic if $u$ is, and $|\partial^\alpha \rho^h(\cdot;u+E)|\le C_\alpha
+h^{-|\alpha|}$.
+\end{lemma}
+
+\begin{proof}
+Since $\spec(-h^2\Delta-u)\subset[-M_0,\infty)$, we may fix $\chi\in C_c^\infty(\RR)$
+with $\chi=1$ on $[-M_0,\Lambda]$ and write
+\[
+ F(-h^2\Delta-u)=\chi(-h^2\Delta-u)\,F(-h^2\Delta-u)\,\chi(-h^2\Delta-u) .
+\]
+
+\smallskip\noindent\textbf{Step 1. Elliptic regularity.} We claim that
+\[
+ \big\|(\1-h^2\Delta)^s\chi(-h^2\Delta-u)\big\|\le C_s
+\]
+for every $s\in\NN$. Let $C_0=M_0+1$.
+Then $\1-h^2\Delta=(-h^2\Delta-u+C_0)+g$ with $g=1+u-C_0\in C_b^\infty$. We show by
+induction on $s$ that the operator
+\[
+ (\1-h^2\Delta)^s(-h^2\Delta-u+C_0)^{-s}
+\]
+is bounded uniformly in $h\in(0,1]$. For $s=1$ it equals
+$\1+g(-h^2\Delta-u+C_0)^{-1}$. For the induction step write
+\begin{multline*}
+ (\1-h^2\Delta)^s(-h^2\Delta-u+C_0)^{-s}
+ =(\1-h^2\Delta)^{s-1}(-h^2\Delta-u+C_0)^{-(s-1)}\\
+ +(\1-h^2\Delta)^{s-1}g\,(-h^2\Delta-u+C_0)^{-s}.
+\end{multline*}
+By Leibniz' rule, $(\1-h^2\Delta)^{s-1}g$ is a sum of terms
+$h^{|\gamma|}(\partial^\gamma g)(h\partial)^{\gamma'}$ with
+$|\gamma|+|\gamma'|\le2s-2$. Each $(h\partial)^{\gamma'}(-h^2\Delta-u+C_0)^{-s}$ is
+bounded by the induction hypothesis, since
+$\|(h\partial)^{\gamma'}(\1-h^2\Delta)^{-(s-1)}\|\le1$. Finally,
+\[
+ \big\|(\1-h^2\Delta)^s\chi(-h^2\Delta-u)\big\|
+ \le\big\|(\1-h^2\Delta)^s(-h^2\Delta-u+C_0)^{-s}\big\|\,
+ \sup_\lambda\big|(\lambda+C_0)^s\chi(\lambda)\big| .
+\]
+
+\smallskip\noindent\textbf{Step 2. Scaled Sobolev embedding.} If $2s>|\alpha|+\frac32$, then
+\[
+ \|\partial^\alpha\psi\|_\infty\le Ch^{-|\alpha|-3/2}\|(\1-h^2\Delta)^s\psi\|_2 .
+\]
+Indeed, by the Fourier inversion formula and the Cauchy--Schwarz inequality,
+\[
+ |\partial^\alpha\psi(x)|\le(2\pi)^{-3}\Big(\int|\xi|^{2|\alpha|}
+ (1+h^2|\xi|^2)^{-2s}\dd\xi\Big)^{1/2}\big\|(1+h^2|\xi|^2)^s\hat\psi\big\|_2 ,
+\]
+and the substitution $\xi=\eta/h$ shows that the integral is
+$Ch^{-2|\alpha|-3}$.
+
+\smallskip\noindent\textbf{Step 3. Kernels.} By Steps~1 and~2, the map
+\[
+ \psi\longmapsto\big(\partial^\alpha\chi(-h^2\Delta-u)\psi\big)(x)
+\]
+is a bounded linear functional on $L^2$ of norm at most
+$Ch^{-|\alpha|-3/2}$, uniformly in $x$. Let $e_{\alpha,x}\in L^2$ be its
+Riesz representative. The kernel of
+$\chi(-h^2\Delta-u)F(-h^2\Delta-u)\chi(-h^2\Delta-u)$ is
+\[
+ K(x,y)=\big\langle e_{0,x},F(-h^2\Delta-u)\,e_{0,y}\big\rangle ,
+\]
+and its derivatives are
+obtained by replacing $e_{0,x},e_{0,y}$ with $e_{\alpha,x},e_{\alpha',y}$.
+This gives smoothness and~\eqref{eq:kernel-bounds}. The bound on
+$\partial^\alpha \rho^h(\cdot;u+E)$ follows from Leibniz' rule for $K(x,x)$ with
+$F=\1_{(-\infty,E)}$, together with the prefactor $h^3$.
+Periodicity of $u$ implies that $F(-h^2\Delta-u)$ commutes with lattice translations.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:trial}}{Theorem 2.2}}\label{app:transport}
+
+We use the notation of Section~\ref{sec:potential}.
+The transport changes the kinetic energy density of the state. To define
+it, let $\psi_{q,j}$, $j=1,\dots,N_q$, be orthonormal periodic
+eigenfunctions spanning the occupied subspace of $\gamma_q$, with
+occupations $\mu_{q,j}>0$, chosen measurably in $q$. Here $N_q\le\infty$
+is the rank of $\gamma_q$. Finiteness of the kinetic energy gives
+$\psi_{q,j}\in H^1(\TT^3)$ for almost every $q$. Write
+$\varphi_{q,j}(x)=e^{iq\cdot x}\psi_{q,j}(x)$ for the corresponding
+quasiperiodic orbitals. The particle density and the kinetic
+energy density are given almost everywhere by
+\[
+ \begin{aligned}
+ \rho_\gamma(x)&=\frac1{(2\pi)^3}\int_{Q^*}\sum_{j=1}^{N_q}\mu_{q,j}|\varphi_{q,j}(x)|^2\,\dd q,\\
+ \tau_\gamma(x)&=\frac1{(2\pi)^3}\int_{Q^*}\sum_{j=1}^{N_q}\mu_{q,j}|\nabla\varphi_{q,j}(x)|^2\,\dd q .
+ \end{aligned}
+\]
+By~\eqref{eq:bloch-trace}, $\tau_\gamma$ is a nonnegative $L^1(Q)$
+function with $\int_Q\tau_\gamma\,\dd x=\Tr_Q(-\Delta\gamma)$.
+For a smooth kernel this gives
+$\tau_\gamma(x)=\nabla_x\cdot\nabla_y\gamma(x,y)|_{y=x}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:trial}]
+Set $\eta=m-\rho$ and $m_t=(1-t)m+t\rho$ for $t\in[0,1]$. Since $m$ and
+$\rho$ have equal integrals, $\eta$ has mean zero, and we let $\Delta^{-1}\eta$ be
+the unique mean-zero solution of $\Delta f=\eta$ on $\TT^3$, that is,
+\[
+ \widehat{\Delta^{-1}\eta}(k)=-\frac{\widehat\eta(k)}{4\pi^2|k|^2}\quad(k\ne0),
+ \qquad \widehat{\Delta^{-1}\eta}(0)=0 .
+\]
+For $t\in[0,1]$ define the $C^2$ vector field $X_t:\TT^3\to\RR^3$ by
+$X_t=m_t^{-1}\nabla\Delta^{-1}\eta$. Then
+\[
+ \partial_t m_t+\operatorname{div}(m_tX_t)=0 .
+\]
+Let $\Phi_t:\RR^3\to\RR^3$, $t\in[0,1]$, be the flow of $X_t$,
+\[
+ \partial_t\Phi_t=X_t\circ\Phi_t,\qquad \Phi_0=\mathrm{id}.
+\]
+The flow exists for all $t\in[0,1]$. Indeed, $m_t$ is affine in $t$ and
+$m_t\ge c$, so the field $X_t(x)$, extended periodically to $\RR^3$, is
+continuous in $(t,x)$ together with its first two derivatives in $x$, and
+these are bounded. In particular $X_t$ is Lipschitz in $x$ uniformly in
+$t$. By the Picard--Lindel\"of theorem, the equation has a unique solution
+on $[0,1]$ for every initial point $x\in\RR^3$, and the solution is $C^2$
+in $x$. The inverse of $\Phi_t$ is obtained by solving the equation
+backwards from time $t$ to time $0$, so each $\Phi_t$ is a $C^2$
+diffeomorphism of $\RR^3$. For $n\in\ZZ^3$ both $\Phi_t(x+n)$ and
+$\Phi_t(x)+n$ solve the equation with initial point $x+n$, since $X_t$ is
+periodic. By uniqueness they coincide. Thus $\Phi_t$ commutes with lattice
+translations, and $\Phi_t-\mathrm{id}$ is periodic.
+By the continuity equation, $\Phi_t$ pushes $m$ forward to $m_t$
+as in~\cite{moser1965}, that is,
+\[
+ m_t\big(\Phi_t(x)\big)\det\D\Phi_t(x)=m(x),\qquad x\in\RR^3,\ t\in[0,1].
+\]
+Indeed, differentiating the flow equation gives
+$\partial_t\D\Phi_t=\big((\D X_t)\circ\Phi_t\big)\,\D\Phi_t$, so by Jacobi's formula
+$\partial_t\det\D\Phi_t=\big((\operatorname{div}X_t)\circ\Phi_t\big)\det\D\Phi_t$. Hence
+\[
+ \partial_t\big((m_t\circ\Phi_t)\det\D\Phi_t\big)
+ =\Big(\big(\partial_tm_t+\operatorname{div}(m_tX_t)\big)\circ\Phi_t\Big)\det\D\Phi_t=0,
+\]
+and the identity holds at $t=0$.
+
+Since $|\widehat{\nabla\Delta^{-1}\eta}(k)|=|\widehat\eta(k)|/(2\pi|k|)$ for $k\ne0$,
+Parseval gives $\|\nabla\Delta^{-1}\eta\|_{H^{j+1}}\le C\|\eta\|_{H^j}$ for $j=0,1$. With the
+product rule and the $C^2$ bound on $m_t^{-1}$ this gives
+\[
+ \|X_t\|_{H^1}\le C\|\eta\|_2,\qquad \|X_t\|_{H^2}\le C\|\eta\|_{H^1}.
+\]
+The fields $X_t$ are bounded in $C^2(\TT^3)$ uniformly in $t\in[0,1]$.
+Indeed, $\eta=m-\rho$ is in $C^2(\TT^3)$, hence in the H\"older space
+$C^{1,1/2}(\TT^3)$, with
+\[
+ \|\eta\|_{C^{1,1/2}}\le C\|\eta\|_{C^2}\le C\big(\|m\|_{C^2}+\|\rho\|_{C^2}\big).
+\]
+The H\"older exponent is needed, since $\Delta f\in C^1$ does not imply
+$f\in C^3$. Each derivative $\partial_i\Delta^{-1}\eta$ solves the Poisson
+equation $\Delta\big(\partial_i\Delta^{-1}\eta\big)=\partial_i\eta$ on
+$\TT^3$, with right side in $C^{0,1/2}$. The interior Schauder estimate
+for the Poisson equation~\cite[Theorem~4.6]{gilbarg2001} holds for $C^2$
+solutions. We apply it on balls covering $Q$ to the difference quotients
+of $\Delta^{-1}\eta\in H^4(\TT^3)\subset C^2(\TT^3)$ and let the step tend
+to zero. This gives
+\[
+ \|\nabla\Delta^{-1}\eta\|_{C^{2,1/2}}
+ \le C\big(\|\nabla\eta\|_{C^{0,1/2}}+\|\nabla\Delta^{-1}\eta\|_\infty\big)
+ \le C\|\eta\|_{C^{1,1/2}} .
+\]
+In the last step we used the Sobolev embedding $H^2(\TT^3)\subset C(\TT^3)$
+and the preceding bound with $j=1$, so that
+$\|\nabla\Delta^{-1}\eta\|_\infty\le C\|\nabla\Delta^{-1}\eta\|_{H^2}
+\le C\|\eta\|_{H^1}\le C\|\eta\|_{C^{1,1/2}}$. Finally, $m_t\ge c$ and
+$\|m_t\|_{C^2}\le\|m\|_{C^2}+\|\rho\|_{C^2}$, so $m_t^{-1}$ is bounded in
+$C^2$ uniformly in $t$, and the product rule gives
+\[
+ \|X_t\|_{C^2}\le C\|m_t^{-1}\|_{C^2}\,\|\nabla\Delta^{-1}\eta\|_{C^2}\le C,
+ \qquad t\in[0,1].
+\]
+In particular $X_t$ is a $C^2$ vector field, as stated in its definition.
+Interpolation between $L^2$ and $H^2$ makes $\|\eta\|_{H^{7/4}}$
+small with $\|\eta\|_2$. Hence $\nabla\Delta^{-1}\eta$ is small in
+$H^{11/4}\subset C^1$, and therefore $\|X_t\|_{C^1}$ is small.
+
+Differentiating the flow gives uniform bounds on its first two
+derivatives and on its inverse Jacobian. Let
+\[
+ \zeta(x)=\Phi_1(x)-x=\int_0^1X_t\big(\Phi_t(x)\big)\,\dd t ,
+\]
+a periodic $C^2$ vector field. By Gr\"onwall's inequality,
+$\|\D\Phi_t\|_\infty\le e^{\varepsilon}$ with
+$\varepsilon=\sup_t\|X_t\|_{C^1}$, so
+$\D\zeta(x)=\int_0^1(\D X_t)\big(\Phi_t(x)\big)\,\D\Phi_t(x)\,\dd t$ satisfies
+$\|\D\zeta\|_\infty\le\varepsilon e^{\varepsilon}$. Since $\Phi_t$ is a
+bijection of $\RR^3$ commuting with lattice translations, the translates
+of $\Phi_t(Q)$ by $\ZZ^3$ tile $\RR^3$, so $\Phi_t(Q)$ is a fundamental
+domain. The inverse Jacobian of $\Phi_t$ is bounded, hence the
+substitution $y=\Phi_t(x)$ gives $\|f\circ\Phi_t\|_2\le C\|f\|_2$ for
+periodic $f$.
+By the chain rule,
+\begin{align*}
+ \D(X_t\circ\Phi_t)&=\big((\D X_t)\circ\Phi_t\big)\,\D\Phi_t,\\
+ \D^2(X_t\circ\Phi_t)&=\big((\D^2X_t)\circ\Phi_t\big)[\D\Phi_t,\D\Phi_t]
+                       +\big((\D X_t)\circ\Phi_t\big)\,\D^2\Phi_t .
+\end{align*}
+We apply the preceding estimate to the periodic functions $f=X_t$,
+$\D X_t$ and $\D^2X_t$, and use the uniform bounds on $\D\Phi_t$ and
+$\D^2\Phi_t$. This gives $\|X_t\circ\Phi_t\|_2\le C\|X_t\|_2$ and
+\[
+ \|\D(X_t\circ\Phi_t)\|_2\le C\|\D X_t\|_2,\qquad
+ \|\D^2(X_t\circ\Phi_t)\|_2\le C\big(\|\D^2X_t\|_2+\|\D X_t\|_2\big),
+\]
+hence $\|X_t\circ\Phi_t\|_{H^j}\le C\|X_t\|_{H^j}$ for $j=1,2$. By
+Minkowski's inequality in $t$,
+\[
+ \|\D\zeta\|_\infty<1/2,\qquad
+ \|\zeta\|_{H^1}\le C\|\eta\|_2,\qquad \|\zeta\|_{H^2}\le C\|\eta\|_{H^1}.
+\]
+
+Since $\|\D\zeta\|_\infty<1/2$ and $\zeta$ is periodic, both
+$\Psi_\pm(x)=x\pm\zeta(x)$ are diffeomorphisms commuting with
+lattice translations, with $|(\D\Psi_\pm(x))^{-1}|\le2$ and
+$\det\D\Psi_\pm(x)\ge1/8$. Define the unitaries
+$U_{\Psi_\pm}:L^2(\RR^3)\to L^2(\RR^3)$ by
+\[
+ (U_{\Psi_\pm}\varphi)(x)=\sqrt{\det\D(\Psi_\pm^{-1})(x)}\;
+ \varphi\big(\Psi_\pm^{-1}(x)\big),
+\]
+and put $\gamma_\pm=U_{\Psi_\pm}\gamma U_{\Psi_\pm}^*$. By the pushforward identity
+at $t=1$, $\gamma_+$ has normalized density $\rho$.
+
+Each occupied orbital $\varphi_q$ in the fiber $q$ satisfies
+$\varphi_q(x+n)=e^{iq\cdot n}\varphi_q(x)$ for $n\in\ZZ^3$.
+The kinetic energy of an orbital
+per unit cell is $h^2\int_Q|\nabla\varphi_q|^2$. Since $\Psi_\pm$ commute
+with lattice translations, $U_{\Psi_\pm}\varphi_q$ is quasiperiodic with
+the same $q$. After the substitution $y=\Psi_\pm(x)$, the kinetic energy
+of the transformed orbital is
+\begin{equation}\label{eq:orbital-kinetic}
+ h^2\int_Q\Big|\big(\D\Psi_\pm(x)\big)^{-T}\Big(\nabla\varphi_q(x)
+      -\tfrac12\varphi_q(x)\nabla\log\det\D\Psi_\pm(x)\Big)\Big|^2\,\dd x .
+\end{equation}
+The operators $\gamma_\pm$ are one-particle density matrices. They
+satisfy $0\le\gamma_\pm\le\1$ because $U_{\Psi_\pm}$ are unitary, and
+they are periodic because $U_{\Psi_\pm}$ commute with lattice
+translations. Their orbitals are the transformed orbitals
+$U_{\Psi_\pm}\varphi_q$ with the same occupations, so
+$\Tr_Q\gamma_\pm=\Tr_Q\gamma$. Since $|(\D\Psi_\pm)^{-1}|\le2$ and
+$\D^2\zeta$ is bounded, \eqref{eq:orbital-kinetic} bounds the kinetic
+energy of
+a transformed orbital by $Ch^2\int_Q(|\nabla\varphi_q|^2+|\varphi_q|^2)$.
+Summing over the orbitals with their occupations and integrating over
+the Bloch fibers gives
+$\Tr_Q(-\Delta\gamma_\pm)\le C\big(\Tr_Q(-\Delta\gamma)+\Tr_Q\gamma\big)
+<\infty$.
+
+It remains to bound the excess of $\gamma_+$. Since $\gamma_+$ is a
+one-particle density matrix with normalized density $\rho$, the
+definition of $\mathcal E_u$ gives
+\[
+ h^5T(h^{-3}\rho)\le h^5\Tr_Q(-\Delta\gamma_+)
+ =e^h(\rho,u)+\mathcal E_u(\gamma_+).
+\]
+We do not estimate $\mathcal E_u(\gamma_+)$ directly, because it contains
+terms that are linear in $\zeta$. These cancel in the symmetric
+combination with $\gamma_-$, and we claim that
+\begin{equation}\label{eq:second-difference}
+ \mathcal E_u(\gamma_+)+\mathcal E_u(\gamma_-)-2\mathcal E_u(\gamma)
+     \le C\big(\|\zeta\|_{H^1}^2+h^2\|\D^2\zeta\|_2^2\big).
+\end{equation}
+The pressure $P^h(u)$ cancels on the left side, which leaves a kinetic
+part and a potential part.
+
+\emph{Kinetic part.}
+Put $A_\pm=(\D\Psi_\pm)^{-1}(\D\Psi_\pm)^{-T}$ and
+$b_\pm=\frac12\nabla\log\det \D\Psi_\pm$. By~\eqref{eq:orbital-kinetic}, the
+kinetic energy of $U_{\Psi_\pm}\varphi_q$ is
+\[
+ h^2\int_Q\Big(\overline{\nabla\varphi_q}\cdot A_\pm\nabla\varphi_q
+   -2\Re\big(\overline{\varphi_q}\,A_\pm b_\pm\cdot\nabla\varphi_q\big)
+   +|\varphi_q|^2\,b_\pm\cdot A_\pm b_\pm\Big)\,\dd x .
+\]
+Since $\D\Psi_\pm=\1\pm\D\zeta$, Taylor's formula in $\D\zeta$ gives
+\[
+ A_\pm=\1\mp(\D\zeta+\D\zeta^T)+O(|\D\zeta|^2),\qquad
+ b_\pm=\pm\tfrac12\nabla\operatorname{div}\zeta+O(|\D\zeta|\,|\D^2\zeta|).
+\]
+The first-order terms cancel between the two signs, so
+\[
+ |A_++A_--2\cdot\1|\le C|\D\zeta|^2,\qquad
+ |A_+b_++A_-b_-|\le C|\D\zeta|\,|\D^2\zeta|,\qquad
+ |b_\pm|\le C|\D^2\zeta|.
+\]
+Summing the orbital energies with occupations $\mu_{q,j}$ and averaging
+over $q$, we find that the kinetic part of the left side
+of~\eqref{eq:second-difference}, which is
+$h^5\big(\Tr_Q(-\Delta\gamma_+)+\Tr_Q(-\Delta\gamma_-)
+-2\Tr_Q(-\Delta\gamma)\big)$, equals
+\begin{multline*}
+ \frac{h^5}{(2\pi)^3}\int_{Q^*}\sum_{j=1}^{N_q}\mu_{q,j}\int_Q\Big(
+   \overline{\nabla\varphi_{q,j}}\cdot(A_++A_--2\cdot\1)\nabla\varphi_{q,j}\\
+   -2\Re\big(\overline{\varphi_{q,j}}\,(A_+b_++A_-b_-)\cdot\nabla\varphi_{q,j}\big)\\
+   +|\varphi_{q,j}|^2\,(b_+\cdot A_+b_++b_-\cdot A_-b_-)\Big)\,\dd x\,\dd q .
+\end{multline*}
+We bound the three terms separately, with constants depending on
+$\|m\|_\infty$ and $\|h^5\tau_\gamma\|_\infty$. The first term is at most
+\[
+ \int_Q|A_++A_--2\cdot\1|\,h^5\tau_\gamma\,\dd x
+ \le C\int_Q|\D\zeta|^2\,\dd x .
+\]
+For the second term, the Cauchy--Schwarz inequality gives
+\[
+ \frac1{(2\pi)^3}\int_{Q^*}\sum_{j=1}^{N_q}\mu_{q,j}
+ |\varphi_{q,j}|\,|\nabla\varphi_{q,j}|\,\dd q
+ \le(\rho_\gamma\tau_\gamma)^{1/2} .
+\]
+Since $h^5\rho_\gamma=h^2m$, the second term is at most
+\[
+ 2h\int_Q|A_+b_++A_-b_-|\,(m\,h^5\tau_\gamma)^{1/2}\,\dd x
+ \le Ch\int_Q|\D\zeta|\,|\D^2\zeta|\,\dd x .
+\]
+For the third term, $|A_\pm|\le4$ gives the bound
+\[
+ h^2\int_Q\big(|A_+|\,|b_+|^2+|A_-|\,|b_-|^2\big)\,m\,\dd x
+ \le Ch^2\int_Q|\D^2\zeta|^2\,\dd x .
+\]
+Since $2h|\D\zeta|\,|\D^2\zeta|\le|\D\zeta|^2+h^2|\D^2\zeta|^2$, the
+kinetic part is at most
+$C(\|\D\zeta\|_2^2+h^2\|\D^2\zeta\|_2^2)$.
+
+\emph{Potential part.}
+The density of $\gamma_\pm$ satisfies
+$\rho_{\gamma_\pm}(\Psi_\pm(x))\det\D\Psi_\pm(x)=\rho_\gamma(x)$, so the
+substitution $y=\Psi_\pm(x)$ gives
+$\int_Qu\rho_{\gamma_\pm}\,\dd x=\int_Q(u\circ\Psi_\pm)\rho_\gamma\,\dd x$.
+Hence the potential part is
+\[
+ -\int_Q\big(u\circ\Psi_++u\circ\Psi_--2u\big)\,m\,\dd x .
+\]
+Since $\Psi_\pm(x)=x\pm\zeta(x)$, Taylor's formula bounds it by
+$C\|u\|_{C^2}\|m\|_\infty\|\zeta\|_2^2$ in absolute value. This
+proves~\eqref{eq:second-difference}.
+
+\emph{Conclusion.}
+By Proposition~\ref{prop:lower}, $\mathcal E_u(\gamma_-)\ge0$.
+Hence~\eqref{eq:second-difference} gives
+\[
+ \mathcal E_u(\gamma_+)\le2\mathcal E_u(\gamma)
+   +C\big(\|\zeta\|_{H^1}^2+h^2\|\D^2\zeta\|_2^2\big),
+\]
+and~\eqref{eq:upper} follows from the bounds
+$\|\zeta\|_{H^1}\le C\|\eta\|_2$ and $\|\zeta\|_{H^2}\le C\|\eta\|_{H^1}$,
+where $\eta=m-\rho$ and $h\le1$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:fc}}{Theorem 2.4}}\label{app:fc}
+
+(i)--(ii). We have $-h^2\Delta-u=\Op_h^{\mathrm{W}}(|\xi|^2-u(x))$ in the Weyl
+quantization, whose kernels are
+\[
+ \Op_h^{\mathrm{W}}(a)(x,y)=(2\pi h)^{-3}\int_{\RR^3}e^{i(x-y)\cdot\xi/h}\,
+ a\big(\tfrac{x+y}2,\xi\big)\,\dd\xi .
+\]
+We expand $\varphi(-h^2\Delta-u)$ by the Helffer--Sj\"ostrand functional
+calculus~\cite[Ch.~8]{dimassi1999spectral},~\cite[Ch.~14]{zworski2012}.
+The argument has three steps. Write $H=-h^2\Delta-u$.
+
+First, for any given $N$ and $L$ the function $\varphi$ has an almost
+analytic extension $\tilde\varphi\in C^\infty(\mathbb C)$, that is,
+$\tilde\varphi=\varphi$ on $\RR$ and
+\[
+ |\bar\partial\tilde\varphi(z)|\le C|\Im z|^N\langle z\rangle^{-L},
+ \qquad\langle z\rangle=(1+|z|^2)^{1/2},
+\]
+see~\cite[Sec.~2.2]{davies1995spectral}. We fix $N$ and $L$ below,
+depending on $K$. Since $\tilde\varphi$ is not
+holomorphic, Cauchy's contour formula is replaced by the
+Cauchy--Pompeiu formula
+\[
+ \varphi(\lambda)=-\frac1\pi\int_{\mathbb C}\bar\partial\tilde\varphi(z)\,
+ (z-\lambda)^{-1}\,\dd^2z,\qquad\lambda\in\RR .
+\]
+This is an integral over the plane, and the factor
+$\bar\partial\tilde\varphi$ measures the failure of $\tilde\varphi$ to
+be holomorphic. By the spectral theorem it gives the
+Helffer--Sj\"ostrand formula, which expresses $\varphi(H)$ through the
+resolvent,
+\[
+ \varphi(H)=-\frac1\pi\int_{\mathbb C}\bar\partial\tilde\varphi(z)\,
+ (z-H)^{-1}\,\dd^2z .
+\]
+
+Second, for $\Im z\ne0$ we construct a parametrix, that is, an
+approximate inverse of $z-H$ with an explicit symbol and an error of
+order $h^{K+1}$. There are symbols $q_k(x,\xi;z)$, $k\ge0$, with
+$q_0=(z-|\xi|^2+u(x))^{-1}$, and a symbol $r_K(x,\xi;z)$ such that
+\[
+ (z-H)\,\Op_h^{\mathrm{W}}\Big(\sum_{k=0}^Kh^kq_k\Big)
+ =\1-h^{K+1}\Op_h^{\mathrm{W}}(r_K) .
+\]
+The $q_k$ are determined recursively by the composition formula of the
+Weyl calculus. For $k\ge1$, each $q_k$ is a finite sum of terms
+$d(x,\xi)\,(z-|\xi|^2+u(x))^{-j-1}$ with $j\ge1$, where $d$ is a
+polynomial in $\xi$ whose coefficients are universal polynomials in the
+derivatives of $u$ at $x$. There is an $M$, depending on
+$K$, such that
+$\|\Op_h^{\mathrm{W}}(r_K)\|\le C(\langle z\rangle/|\Im z|)^M$,
+uniformly for $u\in\cU$ and $0<h\le1$.
+
+Third, we insert the parametrix into the Helffer--Sj\"ostrand formula.
+Multiplying the parametrix identity by $(z-H)^{-1}$ from the left gives
+\[
+ (z-H)^{-1}=\Op_h^{\mathrm{W}}\Big(\sum_{k=0}^Kh^kq_k\Big)
+ +h^{K+1}(z-H)^{-1}\,\Op_h^{\mathrm{W}}(r_K) .
+\]
+We multiply this by $-\frac1\pi\bar\partial\tilde\varphi(z)$ and integrate
+over $z\in\mathbb C$. The left side becomes $\varphi(H)$. Since the
+quantization is linear in the symbol, the right side becomes
+\[
+ \varphi(-h^2\Delta-u)=\Op_h^{\mathrm{W}}\Big(\sum_{k=0}^Kh^ka_k\Big)+h^{K+1}\mathcal R_K
+\]
+with the symbols and the remainder
+\begin{gather*}
+ a_k(x,\xi)=-\frac1\pi\int_{\mathbb C}\bar\partial\tilde\varphi(z)\,
+ q_k(x,\xi;z)\,\dd^2z,\\
+ \mathcal R_K=-\frac1\pi\int_{\mathbb C}\bar\partial\tilde\varphi(z)\,
+ (z-H)^{-1}\,\Op_h^{\mathrm{W}}(r_K)\,\dd^2z .
+\end{gather*}
+To evaluate $a_k$, put $\lambda=|\xi|^2-u(x)$. For $k=0$ the
+Cauchy--Pompeiu formula gives $a_0(x,\xi)=\varphi(|\xi|^2-u(x))$.
+Differentiating that formula $j$ times in $\lambda$ gives
+\[
+ -\frac1\pi\int_{\mathbb C}\bar\partial\tilde\varphi(z)\,
+ (z-\lambda)^{-j-1}\,\dd^2z=\frac{\varphi^{(j)}(\lambda)}{j!},
+\]
+so a term $d(x,\xi)\,(z-\lambda)^{-j-1}$ of $q_k$ contributes
+$d(x,\xi)\,\varphi^{(j)}(\lambda)/j!$ to $a_k$. Collecting the terms with
+the same $j$, we obtain for $k\ge1$
+\[
+ a_k(x,\xi)=\sum_{j=1}^{2k-1}d_{k,j}(x,\xi)\,\varphi^{(j)}\big(|\xi|^2-u(x)\big),
+\]
+where $d_{k,j}$ are polynomials in $\xi$ whose coefficients are universal
+polynomials in the derivatives of $u$ at $x$.
+
+The integral defining $\mathcal R_K$ converges in operator norm. Indeed,
+$\|(z-H)^{-1}\|\le|\Im z|^{-1}$ because $H$ is self-adjoint. Together
+with the bounds on $r_K$ and on $\bar\partial\tilde\varphi$, the norm
+of the integrand is at most
+\[
+ C\,|\Im z|^N\langle z\rangle^{-L}\cdot|\Im z|^{-1}\cdot
+ \Big(\frac{\langle z\rangle}{|\Im z|}\Big)^M
+ =C\,|\Im z|^{N-M-1}\langle z\rangle^{M-L} .
+\]
+We choose $N=M+1$ and $L=M+3$. Then the powers of $1/|\Im z|$ are
+compensated and the bound is $C\langle z\rangle^{-3}$, which is
+integrable over $\mathbb C$. In particular $\|\mathcal R_K\|\le C$ for
+every $K$. In~\cite[Ch.~8]{dimassi1999spectral} the expansion is derived
+for $\varphi\in C_c^\infty(\RR)$. The bound on
+$\bar\partial\tilde\varphi$ shows that the same argument applies to
+$\varphi\in\mathcal S(\RR)$, and this is the case used in~(iii) below.
+
+The remainder also satisfies
+$\|(\1-h^2\Delta)^s\mathcal R_K(\1-h^2\Delta)^s\|\le C$ for every
+$s\in\NN$, uniformly for $u\in\cU$ and $0<h\le1$. We prove this by
+interpolation. First, for every $s'\in\NN$ the operators
+\[
+ (\1-h^2\Delta)^{s'}\varphi(H)\,(\1-h^2\Delta)^{s'},\qquad
+ (\1-h^2\Delta)^{s'}\,\Op_h^{\mathrm{W}}(a_k)\,(\1-h^2\Delta)^{s'}
+\]
+are bounded uniformly. For the first one, let
+$C_0=\sup_{u\in\cU}\|u\|_\infty+1$ and write it as
+$B\,(H+C_0)^{2s'}\varphi(H)\,B^*$ with
+$B=(\1-h^2\Delta)^{s'}(H+C_0)^{-s'}$. Here $B$ is bounded by Step~1 of the
+proof of Lemma~\ref{lem:kernels}, and $(H+C_0)^{2s'}\varphi(H)$ is bounded
+because $\varphi$ is a Schwartz function. For the second one, $a_k$ is a
+Schwartz function of $\xi$, uniformly in $x$ and $u$, so the bound
+follows from the Calder\'on--Vaillancourt
+theorem~\cite[Ch.~4]{zworski2012}. Since
+$h^{K+1}\mathcal R_K=\varphi(H)-\Op_h^{\mathrm{W}}(\sum_{k\le K}h^ka_k)$,
+we obtain
+\[
+ \|(\1-h^2\Delta)^{s'}\mathcal R_K(\1-h^2\Delta)^{s'}\|\le Ch^{-K-1} .
+\]
+This bound has the weights but loses powers of $h$, while
+$\|\mathcal R_K\|\le C$ has no loss and no weights. We apply both to
+$\mathcal R_{K+1}$, with $s'=s(K+2)$, and interpolate. Complex
+interpolation with the parameter $1/(K+2)$ gives
+\[
+ \|(\1-h^2\Delta)^{s}\mathcal R_{K+1}(\1-h^2\Delta)^{s}\|
+ \le C^{(K+1)/(K+2)}\big(Ch^{-K-2}\big)^{1/(K+2)}=Ch^{-1} .
+\]
+Finally $\mathcal R_K=\Op_h^{\mathrm{W}}(a_{K+1})+h\mathcal R_{K+1}$, and
+both terms satisfy the weighted bound.
+
+By Step~2 of the proof of Lemma~\ref{lem:kernels}, the kernel of $\mathcal R_K$
+is $O(h^{-3})$ on the diagonal. Since $\Op_h^{\mathrm{W}}(a)(x,x)=(2\pi
+h)^{-3}\int a(x,\xi)\,\dd\xi$, (ii)~holds with
+\[
+ \langle\nu_k(x;u),\varphi\rangle
+ =(2\pi)^{-3}\int_{\RR^3}a_k(x,\xi)\,\dd\xi .
+\]
+In polar coordinates, $\int\xi^\gamma\psi(|\xi|^2)\,\dd\xi$ vanishes for
+odd $|\gamma|$ and equals a constant times
+$\int_0^\infty\lambda^{(|\gamma|+1)/2}\psi(\lambda)\,\dd\lambda$ for even
+$|\gamma|$. Hence $\nu_k(x;u)$ is a finite linear combination of
+distributional derivatives of $(\lambda+u(x))_+^{s}$ with
+$s\in\frac12+\NN_0$, whose coefficients are constant multiples of the
+coefficients of the polynomials $d_{k,j}$. This proves~(i).
+
+(iii). First let $u$ be fixed, that is, independent of $h$. Choose
+$\chi\in C^\infty(\RR)$ with $\chi=1$ on $[-\|u\|_\infty-1,\infty)$ and $\chi=0$
+on $(-\infty,-\|u\|_\infty-2]$, and put $\varphi_\beta=\chi e^{-\beta\,\cdot}\in
+\mathcal S(\RR)$ for $\beta>0$. Then $\varphi_\beta(-h^2\Delta-u)=e^{\beta(h^2\Delta+u)}$.
+Comparing~(ii) with Proposition~\ref{prop:heat}, and using that the coefficients of
+an asymptotic expansion in powers of $h$ are unique, we find
+\[
+ \langle\nu_k(x;u),\varphi_\beta\rangle=0\ \ (k\text{ odd}),\qquad
+ \langle\nu_{2k}(x;u),\varphi_\beta\rangle
+ =(4\pi\beta)^{-3/2}e^{\beta u(x)}c_{2k}(x,\beta;u).
+\]
+Because $\chi=1$ on the support of $\nu_k(x;u)$, the left sides are the
+Laplace transforms $\mathcal L[\nu_k(x;u)](\beta)$. Now
+$\mathcal L[\nu_0](\beta)=\frac{1}{4\pi^2}\Gamma(\frac32)\beta^{-3/2}e^{\beta u}
+=(4\pi\beta)^{-3/2}e^{\beta u}$, and
+$\mathcal L[\partial^j_\lambda\nu_0]=\beta^j\mathcal L[\nu_0]$ because the support
+is bounded below. Therefore $\mathcal L[\nu_{2k}]=\mathcal L[\sum_jc_{2k,j}
+\partial^j\nu_0]$ for all $\beta>0$, and $\mathcal L[\nu_{2k+1}]=0$. The
+Laplace transform is injective on distributions supported in a half-line
+$[a,\infty)$, which proves~(iii) for fixed $u$. Both sides of~(iii) are given
+by universal formulas in the jet of $u$ at $x$, so~(iii) holds for every $u$.
+
+(iv). We have
+\begin{gather*}
+ \big(\pint\nu_0(x;u)\big)(E)=\frac{(E+u(x))_+^{3/2}}{6\pi^2}=p'(E+u(x)),\\
+ \big(\piint\nu_0(x;u)\big)(E)=p(E+u(x)).
+\end{gather*}
+The distributions
+$\pint\partial^j\nu_0$ and $\partial^j\pint\nu_0$ both vanish on
+$(-\infty,-u(x))$ and have the same derivative, so they coincide. In the
+same way $\piint\partial^j\nu_0=\partial^j\piint\nu_0$. On
+$(-u(x),\infty)$ these equal $p^{(j+1)}(u(x)+E)$ and $p^{(j)}(u(x)+E)$,
+respectively. Now~(iv)
+follows from~(iii) and~\eqref{eq:coeff}.\qed
+
+\section{Momentum localization}\label{app:momentum}
+
+For a bounded function $Q$ on $\RR^3$ we denote by
+$Q(-ih\nabla)$ the Fourier multiplier
+\[
+ \big(Q(-ih\nabla)f\big)(x)=(2\pi h)^{-3}\int_{\RR^3}\int_{\RR^3}
+ e^{i(x-y)\cdot\xi/h}\,Q(\xi)\,f(y)\,\dd y\,\dd\xi .
+\]
+It is a bounded operator on $L^2(\RR^3)$, and it multiplies the plane
+wave $e^{ip\cdot x/h}$ by $Q(p)$. We call $Q$ a momentum cutoff.
+
+\begin{theorem}[Momentum localization]\label{lem:truncated-confinement}
+Let $Q_1,Q_2\in C^\infty(\RR^3)$ be bounded together with all their
+derivatives. Suppose that $Q_1$ has compact support and that
+\[
+ \dist(\supp Q_1,\supp Q_2)>0 .
+\]
+Let $w^h$ be a real Fourier polynomial satisfying~\eqref{eq:cutoff-hyp},
+with $\delta$ as in~\eqref{eq:frequency-scales}.
+For all $L,m>0$ there is $C$ such that
+\[
+ \|Q_2(-ih\nabla)e^{-it(-h^2\Delta-h^\theta w^h)/h}Q_1(-ih\nabla)\|\le C h^L,
+ \qquad |t|\le h^{-m}.
+\]
+Here $\|\cdot\|$ is the operator norm on $L^2(\RR^3)$. The constants are
+uniform in $w^h$.
+\end{theorem}
+
+\begin{remark}[Related work]
+The conjugation in the proof below is a normal form transformation that
+removes the nonresonant Fourier modes of the potential. In the spectral
+theory of periodic operators such transformations are known as the
+gauge transform method. It was adapted to periodic Schr\"odinger
+operators by Sobolev~\cite{sobolev2005} and to almost-periodic ones by
+Parnovski and Shterenberg, who used it to prove complete high-energy
+asymptotic expansions of the integrated density of
+states~\cite{parnovski2012} and of the spectral
+function~\cite{parnovski2016}. Galkowski, Parnovski and
+Shterenberg~\cite{galkowski2023} combined the gauge transform with wave
+methods in dimension one. This is close in spirit to the way
+Theorem~\ref{lem:truncated-confinement} enters the proof of
+Theorem~\ref{prop:density}. Related long-time bounds, on the growth
+of Sobolev norms of solutions of Schr\"odinger equations on flat tori,
+were obtained by normal form methods by Bambusi, Langella and
+Montalto~\cite{bambusi2022}. The classical counterpart of the theorem is
+the stability of the momenta over long times under small perturbations
+of the convex Hamiltonian $|\xi|^2$, in the sense of Nekhoroshev;
+see~\cite{bounemoura2011} and, for finitely differentiable
+perturbations, where the stability times are
+polynomial,~\cite{bounemoura2010}. In the present theorem the setting is
+semiclassical. The potential has size $h^\theta$ and frequencies up to
+$h^{-\delta}$, and the theorem controls both the size and the direction
+of the momentum, in operator norm, for the times $|t|\le h^{-m}$.
+\end{remark}
+
+\begin{proof}
+We first describe the plan, which follows perturbation theory. We
+regard $-h^\theta w^h$ as a perturbation of $-h^2\Delta$. The
+generalized eigenfunctions of $-h^2\Delta$ are the plane waves
+$e^{ip\cdot x/h}$, with the energies $|p|^2$. The Fourier mode of the
+perturbation with index $k$ couples the plane wave of momentum $p$ to
+the one of momentum $p+2\pi hk$. The shift is small: we have
+$|2\pi hk|\le2\pi h^{1-\delta}$, because $\widehat w^h(k)=0$ for
+$|k|>h^{-\delta}$. The two energies differ by
+$|p+2\pi hk|^2-|p|^2=4\pi h\,\xi\cdot k$, where $\xi=p+\pi hk$ is the
+midpoint. This
+difference is the energy denominator of first-order perturbation
+theory. As long as it is not small, the coupling can be removed by a
+unitary
+transformation close to the identity, and it does not transport the
+momentum. The modes with small $\xi\cdot k$ are called resonant, and
+only they can move the momentum. The momentum can leave the support of $Q_1$
+in two ways, by changing its length or by changing its direction. A
+change of length is excluded because the kinetic energy is almost
+conserved. A change of direction is excluded because, near a given
+momentum, all resonant modes lie in a single plane, and the
+conservation of the kinetic energy leaves no room to move within that
+plane.
+
+The proof has seven steps. Step~1 sets up a calculus for symbols that
+are Fourier polynomials in $x$. Step~2 removes the nonresonant modes of
+the potential by unitary conjugations, up to an error $O(h^J)$. Step~3
+reduces the theorem to an estimate for the resulting operator
+$-h^2\Delta+Z$ between two sets $S_1$ and $S_2$ of momenta. Step~4
+shows that this operator conserves the kinetic energy up to $O(h^\theta)$
+for all times, which settles the case in which $S_1$ and $S_2$ have
+different kinetic energies. Step~5 reduces the remaining case to sets
+$S_1$ and $S_2$ on opposite sides of a plane through the origin with
+an integer normal $k_0$. To cross this plane, the momentum must pass
+through a thin corridor about it. Step~6 shows that a state that starts
+in the corridor stays close to its initial momentum for the times
+$|t|\le h^{-m}$, and in particular does not reach $S_1$. By time
+reversal, a state that starts in $S_1$ does not enter the corridor.
+Step~7 concludes that such a state cannot cross the plane.
+
+Put $a=\theta/4$ and $\varsigma=\theta-2a-2\delta=\theta/2-2\delta>0$.
+The proof
+uses~\eqref{eq:cutoff-hyp} only through the support condition and
+$\sum_{k\in\ZZ^3}|\widehat w^h(k)|\le CM$.
+
+\smallskip\noindent\textbf{Step 1. Symbols.}
+We use Weyl symbols of the form
+\begin{equation}\label{eq:symbol}
+ G(x,\xi)=\sum_{k\in\ZZ^3}G_k(\xi)\,e^{2\pi ik\cdot x},
+ \qquad x,\xi\in\RR^3 ,
+\end{equation}
+with finitely many terms. Here $x$ is the position and $\xi$ the
+momentum, and the coefficients $G_k$ are functions of the momentum
+alone. We denote the Weyl quantization of $G$ by the same letter. The
+term with index $k$ is the operator
+\[
+ e^{i\pi k\cdot x}\,G_k(-ih\nabla)\,e^{i\pi k\cdot x} .
+\]
+It maps $e^{ip\cdot x/h}$ to
+$G_k(p+\pi hk)\,e^{i(p+2\pi hk)\cdot x/h}$. Thus it
+shifts the momentum $p$ by $2\pi hk$, with coefficient evaluated at the
+midpoint $\xi=p+\pi hk$. We say that $G$ has order $\ell$ if $G_k=0$
+for $|k|>Dh^{-\delta}$, with some constant $D$, and
+\[
+ \sum_{k\in\ZZ^3}\sup_\xi|\partial_\xi^\alpha G_k(\xi)|
+ \le C_\alpha h^{\ell-(a+\delta)|\alpha|}
+\]
+for every multi-index $\alpha$. Then $\|G\|\le Ch^\ell$. The
+perturbation $-h^\theta w^h$ has order $\theta$, and a cutoff
+$Q(-ih\nabla)$ with bounded derivatives has order zero.
+
+Let $G$ and $B$ be two such symbols. Applying first $B$ and then $G$
+to $e^{ip\cdot x/h}$ shows that the product $GB$ is again of this form,
+with the coefficients
+\[
+ (GB)_n(\xi)=\sum_{k+l=n}G_k(\xi+\pi hl)\,B_l(\xi-\pi hk),
+ \qquad n\in\ZZ^3 .
+\]
+Exchanging the roles of $G$ and $B$ gives the coefficients of $BG$.
+The commutator therefore has the coefficients
+\[
+ [G,B]_n(\xi)=\sum_{k+l=n}\Big(G_k(\xi+\pi hl)\,B_l(\xi-\pi hk)
+ -G_k(\xi-\pi hl)\,B_l(\xi+\pi hk)\Big) .
+\]
+We write each summand as
+\[
+ \big(G_k(\xi+\pi hl)-G_k(\xi-\pi hl)\big)B_l(\xi-\pi hk)
+ -G_k(\xi-\pi hl)\big(B_l(\xi+\pi hk)-B_l(\xi-\pi hk)\big) .
+\]
+Let $\|\cdot\|_\infty$ denote the supremum over $\xi$. By the mean
+value theorem,
+\begin{align*}
+ |G_k(\xi+\pi hl)-G_k(\xi-\pi hl)|&\le2\pi h\,|l|\,\|\nabla G_k\|_\infty,\\
+ |B_l(\xi+\pi hk)-B_l(\xi-\pi hk)|&\le2\pi h\,|k|\,\|\nabla B_l\|_\infty .
+\end{align*}
+Thus each term pairs a momentum derivative of one factor with a
+frequency of the other. Let $G$ and $B$ have orders $\ell$ and $\ell'$. By
+the definition of the order, a momentum derivative costs a factor
+$h^{-a-\delta}$, and a frequency costs a factor $h^{-\delta}$, because
+$|k|,|l|\le Dh^{-\delta}$. Dividing by $h$ and summing over $n$, we
+obtain
+\begin{align*}
+ \sum_{n\in\ZZ^3}\Big\|\frac ih[G,B]_n\Big\|_\infty
+ &\le2\pi\sum_{k,l\in\ZZ^3}\Big(|l|\,\|\nabla G_k\|_\infty\|B_l\|_\infty
+ +|k|\,\|G_k\|_\infty\|\nabla B_l\|_\infty\Big)\\
+ &\le Ch^{-\delta}\big(h^{\ell-a-\delta}h^{\ell'}+h^\ell h^{\ell'-a-\delta}\big)
+ =Ch^{\ell+\ell'-a-2\delta} .
+\end{align*}
+Derivatives with respect to $\xi$ are distributed over the factors by
+Leibniz' rule, and each costs another factor $h^{-a-\delta}$. Moreover
+the coefficients vanish for $|n|>2Dh^{-\delta}$. Hence $(i/h)[G,B]$ has
+order $\ell+\ell'-a-2\delta$.
+
+\smallskip\noindent\textbf{Step 2. Conjugation.}
+We regard the potential term $-h^\theta w^h$ of the operator
+$-h^2\Delta-h^\theta w^h$ as a perturbation of the kinetic term
+$-h^2\Delta$, and we remove its nonresonant part by a sequence of
+unitary conjugations. Here a Fourier mode $k$ of a symbol is called
+resonant at the momentum $\xi$ if $|\xi\cdot k|\le2h^a$. We will see
+that the term with index $k$ changes the kinetic energy by
+$4\pi h\,\xi\cdot k$, so the resonant modes are those that almost
+conserve the kinetic energy; see Figure~\ref{fig:conjugation}.
+
+\begin{figure}[t]
+\centering
+\definecolor{lindblue}{HTML}{257DE0}
+\definecolor{lindorange}{HTML}{F47230}
+\begin{tikzpicture}[>=stealth,font=\footnotesize]
+\begin{scope}
+\clip (-3.3,0) rectangle (4.7,4.15);
+\fill[lindblue!10] (-1.2,0) rectangle (1.2,4.15);
+\fill[lindblue!24] (-0.6,0) rectangle (0.6,4.15);
+\draw[lindblue,line width=0.4pt] (0,0)--(0,4.15);
+\foreach \r in {1.75,2.5,3.25,4,4.75,5.5}
+  \draw[black!40,line width=0.4pt] (0,0) circle (\r);
+\end{scope}
+\node[fill=white,inner sep=1.5pt] at (136:3.25) {$|\xi|^2=\mathrm{const}$};
+\draw[lindblue,->,line width=0.9pt] (-0.3,3.236)--(0.7,3.236);
+\fill (-0.3,3.236) circle (1.1pt);
+\fill (0.2,3.236) circle (1.1pt);
+\node at (0.2,3.62) {resonant};
+\draw[lindorange,->,line width=0.9pt] (1.656,1.873)--(2.656,1.873);
+\fill (1.656,1.873) circle (1.1pt) node[left=1pt,fill=white,inner sep=1pt] {$p$};
+\fill (2.156,1.873) circle (1.1pt) node[below=2pt,fill=white,inner sep=1pt] {$\xi$};
+\node[right=1pt,fill=white,inner sep=1pt] at (2.656,1.873) {$p+2\pi hk$};
+\node[fill=white,inner sep=1pt] at (2.3,2.3) {nonresonant};
+\draw[->,line width=0.5pt] (-3.3,0)--(5.1,0) node[right] {$\xi\cdot k$};
+\foreach \x in {-1.2,-0.6,0,0.6,1.2} \draw[line width=0.5pt] (\x,0)--(\x,-0.08);
+\node[below] at (0,-0.08) {$0$};
+\node[below] at (0.6,-0.08) {$h^a$};
+\node[below] at (1.2,-0.08) {$2h^a$};
+\fill (0,0) circle (1.1pt);
+\end{tikzpicture}
+\caption{The term with index $k$ shifts the momentum $p$
+to \mbox{$p+2\pi hk$}, and its coefficient is evaluated at the midpoint
+\mbox{$\xi=p+\pi hk$}. The shift changes the kinetic energy by
+$4\pi h\,\xi\cdot k$. The circles are the kinetic energy shells. If
+$|\xi\cdot k|\le h^a$ (dark), the shift almost conserves the kinetic
+energy, and the term is kept in $Z$. If \mbox{$|\xi\cdot k|\ge2h^a$}, the
+shift leads to a different shell, and the term is removed by the
+conjugation with $e^{iP/h}$. In between (light), the cutoff
+\mbox{$\chi(h^{-a}\xi\cdot k)$} divides the term between the two parts.}
+\label{fig:conjugation}
+\end{figure}
+
+Let $\chi$ be a real even smooth cutoff equal to one on $[-1,1]$ and
+supported in $[-2,2]$. Let $G$ be a self-adjoint symbol of the
+form~\eqref{eq:symbol}, of order $\ell\ge\theta$. Self-adjointness means that
+$G_{-k}=\overline{G_k}$ for all $k$. We split $G=G^{\mathrm{res}}+G^{\mathrm{nr}}$ into its
+resonant and its nonresonant part,
+\[
+ G^{\mathrm{res}}_k(\xi)=\chi(h^{-a}\xi\cdot k)\,G_k(\xi),\qquad
+ G^{\mathrm{nr}}_k(\xi)=\big(1-\chi(h^{-a}\xi\cdot k)\big)\,G_k(\xi) .
+\]
+Then $|\xi\cdot k|\le2h^a$ on the support of $G^{\mathrm{res}}_k$ and
+$|\xi\cdot k|\ge h^a$ on the support of $G^{\mathrm{nr}}_k$. In particular
+$G^{\mathrm{nr}}_0=0$. Both parts are self-adjoint, since $\chi$ is real and even.
+A derivative of $\chi(h^{-a}\xi\cdot k)$ with respect to $\xi$ costs a
+factor $h^{-a}|k|\le Dh^{-a-\delta}$, so both parts have order $\ell$.
+This is the reason for the exponent $a+\delta$ in the definition of
+the order.
+
+We define the generator $P$ by
+\[
+ P_k(\xi)=\frac{G^{\mathrm{nr}}_k(\xi)}{4\pi i\,\xi\cdot k}\quad(k\ne0),
+ \qquad P_0=0 .
+\]
+The symbol $P$ is self-adjoint. It has order $\ell-a$, since
+$|\xi\cdot k|\ge h^a$ on the support of $G^{\mathrm{nr}}_k$ and a derivative of
+$1/(\xi\cdot k)$ costs a factor
+$|k|/|\xi\cdot k|\le Dh^{-a-\delta}$ there.
+
+We claim that
+\[
+ \frac ih\,[P,-h^2\Delta]=-G^{\mathrm{nr}}
+\]
+exactly, without a remainder. To prove the claim, recall that the
+plane wave $e^{ip\cdot x/h}$ is an eigenfunction of $-h^2\Delta$ with
+the eigenvalue $|p|^2$. The term of $P$ with index $k$ maps it to
+$P_k(\xi)\,e^{i(p+2\pi hk)\cdot x/h}$ with $\xi=p+\pi hk$, which is
+an eigenfunction with the eigenvalue $|p+2\pi hk|^2$. We apply this
+term and $-h^2\Delta$ to $e^{ip\cdot x/h}$ in both orders. If
+$-h^2\Delta$ acts first, we obtain the factor $|p|^2$, and if it acts
+last, the factor $|p+2\pi hk|^2$. Hence the commutator of this term
+with $-h^2\Delta$ maps $e^{ip\cdot x/h}$ to
+\[
+ \big(|p|^2-|p+2\pi hk|^2\big)\,P_k(\xi)\,e^{i(p+2\pi hk)\cdot x/h}
+ =-4\pi h\,\xi\cdot k\,P_k(\xi)\,e^{i(p+2\pi hk)\cdot x/h} .
+\]
+Thus $[P,-h^2\Delta]$ is again of the form~\eqref{eq:symbol}, with
+the coefficients
+\[
+ -4\pi h\,\xi\cdot k\,P_k(\xi)=-\frac hi\,G^{\mathrm{nr}}_k(\xi)
+ =ih\,G^{\mathrm{nr}}_k(\xi)
+\]
+by the definition of $P_k$. Multiplying by $i/h$ proves the claim.
+
+We now conjugate by the unitary $e^{iP/h}$. For an operator $X$ we
+write
+\[
+ \operatorname{ad}X=\frac ih\,[P,X],\qquad
+ F(s)=e^{isP/h}Xe^{-isP/h}\quad(0\le s\le1) .
+\]
+Then $F(0)=X$ and $F(1)=e^{iP/h}Xe^{-iP/h}$. Suppose first that $X$ is
+bounded. Since $P$ is bounded, $F$ is differentiable in norm, and
+\[
+ F'(s)=e^{isP/h}\,\frac ih\big(PX-XP\big)\,e^{-isP/h}
+ =e^{isP/h}\big(\operatorname{ad}X\big)e^{-isP/h} .
+\]
+This is the same function with $\operatorname{ad}X$ in place of $X$.
+By induction,
+\[
+ F^{(q)}(s)=e^{isP/h}\big(\operatorname{ad}^qX\big)e^{-isP/h},
+ \qquad q\ge0 ,
+\]
+and in particular $F^{(q)}(0)=\operatorname{ad}^qX$. By Taylor's
+formula with integral remainder, for every $N\ge1$,
+\[
+ F(1)=\sum_{q=0}^{N-1}\frac{F^{(q)}(0)}{q!}
+ +\int_0^1\frac{(1-s)^{N-1}}{(N-1)!}\,F^{(N)}(s)\,\dd s .
+\]
+That is,
+\begin{equation}\label{eq:conj-expansion}
+ e^{iP/h}Xe^{-iP/h}=\sum_{q=0}^{N-1}\frac1{q!}\operatorname{ad}^qX
+ +\int_0^1\frac{(1-s)^{N-1}}{(N-1)!}\,
+ e^{isP/h}\big(\operatorname{ad}^NX\big)e^{-isP/h}\,\dd s .
+\end{equation}
+By unitarity the remainder has norm at most
+\[
+ \|\operatorname{ad}^NX\|\int_0^1\frac{(1-s)^{N-1}}{(N-1)!}\,\dd s
+ =\frac{\|\operatorname{ad}^NX\|}{N!} .
+\]
+If $X$ is a symbol of order $\ell'$, then by
+the commutator estimate above $\operatorname{ad}X$ has order
+\[
+ \ell'+(\ell-a)-a-2\delta=\ell'+\ell-\theta+\varsigma\ge\ell'+\varsigma .
+\]
+Thus each commutation with $P$ raises the order by at least
+$\varsigma$. The expansion of $e^{iP/h}Xe^{-iP/h}$ also holds for
+$X=-h^2\Delta$. Indeed, at fixed $h$ the finite Fourier shifts preserve
+the domain of $-h^2\Delta$, so $F$ is defined on this domain. By the
+claim above, $\operatorname{ad}(-h^2\Delta)=-G^{\mathrm{nr}}$ is
+bounded, so the derivatives of $F$ are computed as before.
+
+Suppose that $Z'$ is a self-adjoint symbol of order $\theta$. Adding
+the expansions~\eqref{eq:conj-expansion} of $-h^2\Delta$, $Z'$ and
+$G$, we obtain
+\[
+ e^{iP/h}\big(-h^2\Delta+Z'+G\big)e^{-iP/h}
+ =-h^2\Delta+Z'+G-G^{\mathrm{nr}}+G'=-h^2\Delta+(Z'+G^{\mathrm{res}})+G' ,
+\]
+up to the Taylor remainders, where
+\[
+ G'=\sum_{q=1}^{N-1}\frac1{q!}\operatorname{ad}^q(Z'+G)
+ -\sum_{q=2}^{N}\frac1{q!}\operatorname{ad}^{q-1}G^{\mathrm{nr}} .
+\]
+Thus the conjugation cancels $G^{\mathrm{nr}}$ and keeps only the resonant part
+$G^{\mathrm{res}}$ of $G$. The price is the new term $G'$. It is self-adjoint, and
+all its terms contain at least one commutation with $P$ applied to a
+symbol of order at least $\theta$. Hence $G'$ has order at least
+$\theta+(\ell-\theta+\varsigma)=\ell+\varsigma$. Fix $J$. We choose $N$
+so large that $\theta+N\varsigma\ge J$. Then the Taylor remainders are
+$O(h^J)$ in norm.
+
+We iterate this step. Start with $Z_0=0$ and $G_0=-h^\theta w^h$, which
+has order $\theta$. After $j$ steps the operator is
+\[
+ -h^2\Delta+Z_j+G_j+O(h^J),
+\]
+where $Z_j=G_0^{\mathrm{res}}+\dots+G_{j-1}^{\mathrm{res}}$ collects the retained resonant parts
+and $G_j$ is self-adjoint of order $\theta+j\varsigma$. The next step
+takes $Z'=Z_j$ and $G=G_j$. As soon as $\theta+j\varsigma\ge J$, the
+term $G_j$ is itself $O(h^J)$ in norm and we stop. The finitely many
+steps give a product $\mathcal U$ of unitaries with
+\[
+ \mathcal U^*(-h^2\Delta-h^\theta w^h)\,\mathcal U=-h^2\Delta+Z+O(h^J).
+\]
+Here $Z$ is self-adjoint of order $\theta$, and by the support of
+$\chi(h^{-a}\xi\cdot k)$,
+\begin{equation}\label{eq:resonant}
+ Z_k(\xi)\ne0\quad\Longrightarrow\quad
+ |k|\le Dh^{-\delta}\ \text{ and }\ |\xi\cdot k|\le2h^a .
+\end{equation}
+The constants now depend on $J$, since the number of steps and of
+commutations does.
+
+The unitaries $\mathcal U$ and $\mathcal U^*$ preserve momentum
+supports up to any fixed enlargement, in the following sense. If $Q$
+and $Q'$ are smooth momentum cutoffs with bounded derivatives and
+supports a positive distance apart, then
+\[
+ \|Q'(-ih\nabla)\,\mathcal U\,Q(-ih\nabla)\|
+ +\|Q'(-ih\nabla)\,\mathcal U^*\,Q(-ih\nabla)\|=O(h^J) .
+\]
+To see this for a single factor $e^{\pm iP/h}$, apply the
+expansion~\eqref{eq:conj-expansion} to $X=Q(-ih\nabla)$, with $-P$ in
+place of $P$ for the lower sign. The cutoff $Q(-ih\nabla)$ is bounded
+and has order zero. Each commutation with $P$ gains at least
+$\varsigma$, so the remainder is $O(h^J)$ for large $N$. By the
+product formula, the coefficients of $[P,Q]$ are
+\[
+ P_k(\xi)\big(Q(\xi-\pi hk)-Q(\xi+\pi hk)\big) .
+\]
+They vanish unless $\xi$ lies within $\pi h|k|\le\pi Dh^{1-\delta}$ of
+$\supp Q$. In the same way the coefficients of every iterated
+commutator are supported within $O(h^{1-\delta})$ of $\supp Q$. For
+small $h$ the product of $Q'(-ih\nabla)$ with each of these terms
+therefore vanishes. Hence
+$Q'(-ih\nabla)\,e^{\pm iP/h}Q(-ih\nabla)\,e^{\mp iP/h}=O(h^J)$, and
+multiplying by $e^{\pm iP/h}$ from the right gives the claim for a
+single factor. For the product $\mathcal U$ we insert cutoffs with
+nested supports between the factors.
+
+\smallskip\noindent\textbf{Step 3. Reduction.}
+Write $H_0=-h^2\Delta-h^\theta w^h$ and $H=-h^2\Delta+Z$. By Step~2,
+\[
+ \mathcal U^*H_0\,\mathcal U=H+R,\qquad\|R\|\le C_Jh^J ,
+\]
+where $R$ is the remainder, a bounded operator. Since $\mathcal U$ is
+unitary, it follows that
+\[
+ e^{-itH_0/h}=\mathcal U\,e^{-it(H+R)/h}\,\mathcal U^*,
+ \qquad t\in\RR .
+\]
+We compare the evolutions of $H+R$ and $H$. On the domain of $H$, the
+derivative of $s\mapsto e^{-i(t-s)(H+R)/h}e^{-isH/h}$ is
+\[
+ \frac ih\,e^{-i(t-s)(H+R)/h}\big((H+R)-H\big)e^{-isH/h}
+ =\frac ih\,e^{-i(t-s)(H+R)/h}\,R\,e^{-isH/h} .
+\]
+Integrating from $s=0$ to $s=t$ gives Duhamel's formula,
+\[
+ e^{-itH/h}-e^{-it(H+R)/h}
+ =\frac ih\int_0^te^{-i(t-s)(H+R)/h}\,R\,e^{-isH/h}\,\dd s .
+\]
+The two propagators are unitary, so the right side has norm at most
+$|t|\,\|R\|/h$. Hence
+\[
+ \big\|e^{-itH_0/h}-\mathcal U\,e^{-itH/h}\,\mathcal U^*\big\|
+ \le\frac{|t|\,\|R\|}h\le C_Jh^{J-1-m},\qquad|t|\le h^{-m} .
+\]
+Moreover $\mathcal U$ and
+$\mathcal U^*$ preserve the two supports up to a fixed enlargement,
+which keeps a positive separation. Taking $J\ge L+m+1$, it therefore
+suffices to prove for $H=-h^2\Delta+Z$ and every $N$ that
+\begin{equation}\label{eq:sets}
+ \|\1_{S_2}e^{-itH/h}\1_{S_1}\|=O(h^N),\qquad|t|\le h^{-m}.
+\end{equation}
+Here $S_1,S_2\subset\RR^3$ are closed sets of momenta a positive
+distance apart, $S_1$ is compact, and $\1_S$ stands for
+$\1_S(-ih\nabla)$.
+
+We prove~\eqref{eq:sets} fiber by fiber in the Bloch--Floquet
+decomposition of Section~\ref{sec:notation}. The operator $H$ is
+periodic, since $-h^2\Delta$ commutes with all translations and the
+symbol $Z$ is $\ZZ^3$-periodic in $x$. Fix a quasimomentum $q\in Q^*$.
+The functions $e^{2\pi in\cdot x}$, $n\in\ZZ^3$, form an orthonormal
+basis of the fiber space $L^2(\TT^3)$. The basis function with index
+$n$ represents the plane wave
+\[
+ e^{ip\cdot x/h}=e^{iq\cdot x}\,e^{2\pi in\cdot x},\qquad p=h(2\pi n+q),
+\]
+and we denote it by $\delta_p$. We call the points $p$ of the shifted
+lattice $h(2\pi\ZZ^3+q)$ the lattice momenta of the fiber. By Step~1,
+$H$ maps $e^{ip\cdot x/h}$ to
+\[
+ |p|^2e^{ip\cdot x/h}
+ +\sum_{k\in\ZZ^3}Z_k(p+\pi hk)\,e^{i(p+2\pi hk)\cdot x/h} .
+\]
+Hence the fiber of $H$ is the matrix, indexed by the lattice momenta,
+whose entry from $p$ to $p+2\pi hk$ is $Z_k(p+\pi hk)$ for $k\ne0$ and
+whose diagonal entry at $p$ is $|p|^2+Z_0(p)$. A function of the
+momentum, such as $\1_S$, acts in the fiber as the diagonal matrix of
+its values at the lattice momenta. The norm of a periodic operator is
+the essential supremum over $q$ of the norms of its
+fibers~\cite[Sec.~XIII.16]{reed1978methods}. It therefore suffices to
+prove~\eqref{eq:sets} in each fiber, with constants independent of
+$q$. From now on $H$, $Z$ and $\1_S$ denote the fibers at a fixed $q$,
+and all estimates are uniform in $q$.
+
+\smallskip\noindent\textbf{Step 4. Kinetic energy shells.}
+In this step we show that the evolution of $H$ conserves the kinetic
+energy up to $O(h^\theta)$, for all times.
+Fix a constant $C_J$ with $\|Z\|\le C_Jh^\theta$, and let $I$ be an
+interval of length $16C_Jh^\theta$ with center in a bounded
+kinetic energy range. Write $lI$ for the interval with the same center
+and $l$ times the length. We claim that for every fixed $N$,
+\[
+ \|\1_{(3I)^c}(-h^2\Delta)\,\1_{2I}(H)\|
+ +\|\1_{(2I)^c}(H)\,\1_I(-h^2\Delta)\|=O(h^N).
+\]
+The first term concerns a state with energy in $2I$: almost none of it
+has kinetic energy outside $3I$. The second term concerns a state with
+kinetic energy in $I$: almost none of it has energy outside $2I$. Since
+$\|Z\|$ is of the same order as the length of $I$, the size of $Z$ alone
+only shows that the two norms are less than one. The gain comes
+from~\eqref{eq:resonant}, by which $Z$ changes the kinetic energy by
+much less than $h^\theta$.
+
+We first prove a general gap estimate. Let $A$ and $B$ be self-adjoint
+operators with the same domain and with $A-B$ bounded. Let $T$ be a
+bounded interval and let $S\subset\RR$ be a Borel set at a distance at
+least $b>0$ from $T$. Then
+\begin{equation}\label{eq:gap}
+ \|\1_S(A)\1_T(B)\|\le\frac2b\,\big\|\1_S(A)(A-B)\1_T(B)\big\| .
+\end{equation}
+To prove this, put $X=\1_S(A)\1_T(B)$ and $Y=\1_S(A)(A-B)\1_T(B)$,
+so that \mbox{$AX-XB=Y$}. Suppose first that $S$ lies above $T$, and let $\mu$ be
+the midpoint of the gap between them. Then $A-\mu\ge b/2$ on the range
+of $\1_S(A)$ and $B-\mu\le-b/2$ on the range of $\1_T(B)$. Hence, for
+$s\ge0$, both $e^{-s(A-\mu)}\1_S(A)$ and $e^{s(B-\mu)}\1_T(B)$ have norm
+at most $e^{-sb/2}$. The function $s\mapsto e^{-s(A-\mu)}Xe^{s(B-\mu)}$
+equals $X$ at $s=0$ and tends to zero as $s\to\infty$, and its
+derivative is
+\[
+ -e^{-s(A-\mu)}\big(AX-XB\big)e^{s(B-\mu)}=-e^{-s(A-\mu)}\,Y\,e^{s(B-\mu)} .
+\]
+Integrating over $s\ge0$ gives
+\[
+ X=\int_0^\infty e^{-s(A-\mu)}\,Y\,e^{s(B-\mu)}\,\dd s,\qquad
+ \|X\|\le\|Y\|\int_0^\infty e^{-sb}\,\dd s=\frac{\|Y\|}b .
+\]
+If $S$ lies below $T$, the same argument applies to $-A$ and $-B$. In
+general, split $S$ into its parts $S_+$ above and $S_-$ below $T$. Then
+$X=\1_{S_+}(A)X+\1_{S_-}(A)X$, and each of the two terms has norm at most
+$\|\1_{S_\pm}(A)Y\|/b\le\|Y\|/b$. This proves~\eqref{eq:gap}.
+
+Next, $Z$ is local in the kinetic energy. Recall that the entry of $Z$
+from $p$ to $p+2\pi hk$ is $Z_k(\xi)$ with $\xi=p+\pi hk$, and that the
+kinetic energies of these two momenta differ by $4\pi h\,\xi\cdot k$.
+By~\eqref{eq:resonant} the entry vanishes unless
+$|\xi\cdot k|\le2h^a$. Thus $Z$ changes the kinetic energy by at most
+$8\pi h^{1+a}$, that is,
+\begin{equation}\label{eq:Z-local}
+ \1_S(-h^2\Delta)\,Z\,\1_{S'}(-h^2\Delta)=0
+\end{equation}
+for all Borel sets $S,S'\subset\RR$ at a distance greater than
+$8\pi h^{1+a}$.
+
+We now bound the first term of the claim. Let $n\ge1$ and put
+\[
+ l_j=3-\frac j{2n},\qquad
+ X_j=\1_{(l_jI)^c}(-h^2\Delta)\,\1_{2I}(H),\qquad0\le j\le n .
+\]
+Thus $l_0=3$ and $l_n=5/2$, and $X_0$ is the operator in the first
+term. Since $lI$ extends by $8lC_Jh^\theta$ to either side of its
+center, the sets $(l_jI)^c$ and $2I$ are at a distance
+$8(l_j-2)C_Jh^\theta\ge4C_Jh^\theta$. We apply~\eqref{eq:gap} with
+$A=-h^2\Delta$, $B=H$ and $b=4C_Jh^\theta$. Here $A-B=-Z$, so
+\[
+ \|X_j\|\le\frac1{2C_Jh^\theta}\,
+ \big\|\1_{(l_jI)^c}(-h^2\Delta)\,Z\,\1_{2I}(H)\big\| .
+\]
+The sets $(l_jI)^c$ and $l_{j+1}I$ are at a distance
+$8(l_j-l_{j+1})C_Jh^\theta=4C_Jh^\theta/n$. Suppose that
+\begin{equation}\label{eq:n-condition}
+ 8\pi h^{1+a}<\frac{4C_Jh^\theta}n .
+\end{equation}
+Then $\1_{(l_jI)^c}(-h^2\Delta)\,Z\,\1_{l_{j+1}I}(-h^2\Delta)=0$
+by~\eqref{eq:Z-local}, so we may insert the projection
+$\1_{(l_{j+1}I)^c}(-h^2\Delta)$ to the right of $Z$,
+\[
+ \1_{(l_jI)^c}(-h^2\Delta)\,Z\,\1_{2I}(H)
+ =\1_{(l_jI)^c}(-h^2\Delta)\,Z\,X_{j+1} .
+\]
+Therefore
+\[
+ \|X_j\|\le\frac{\|Z\|}{2C_Jh^\theta}\,\|X_{j+1}\|\le\frac12\,\|X_{j+1}\|,
+ \qquad0\le j<n ,
+\]
+and hence $\|X_0\|\le2^{-n}\|X_n\|\le2^{-n}$.
+
+The second term is similar, with the roles of the two operators
+exchanged. Put
+\[
+ l'_j=1+\frac j{2n},\qquad
+ X'_j=\1_{(2I)^c}(H)\,\1_{l'_jI}(-h^2\Delta),\qquad0\le j\le n .
+\]
+Thus $l'_0=1$ and $l'_n=3/2$, and $X'_0$ is the operator in the second
+term. The sets $(2I)^c$ and $l'_jI$ are at a distance
+$8(2-l'_j)C_Jh^\theta\ge4C_Jh^\theta$. By~\eqref{eq:gap} with $A=H$ and
+$B=-h^2\Delta$, where $A-B=Z$,
+\[
+ \|X'_j\|\le\frac1{2C_Jh^\theta}\,
+ \big\|\1_{(2I)^c}(H)\,Z\,\1_{l'_jI}(-h^2\Delta)\big\| .
+\]
+The sets $l'_jI$ and $(l'_{j+1}I)^c$ are at a distance
+$4C_Jh^\theta/n$. Under~\eqref{eq:n-condition} we may therefore insert
+$\1_{l'_{j+1}I}(-h^2\Delta)$ to the left of $Z$, which gives
+\[
+ \1_{(2I)^c}(H)\,Z\,\1_{l'_jI}(-h^2\Delta)
+ =X'_{j+1}\,Z\,\1_{l'_jI}(-h^2\Delta) .
+\]
+As before, $\|X'_j\|\le\frac12\|X'_{j+1}\|$ and
+$\|X'_0\|\le2^{-n}$.
+
+To prove the claim, we choose $n$ as the smallest integer with
+$2^{-n}\le h^N$. This $n$ is at most $C|\log h|$, so
+\eqref{eq:n-condition} holds for small $h$, because $1+a>\theta$.
+
+Finally, we pass to the evolution. The projections $\1_{2I}(H)$ and
+$\1_{(2I)^c}(H)$ add up to the identity and commute with
+$e^{-itH/h}$. Hence
+\begin{multline*}
+ \1_{(3I)^c}(-h^2\Delta)\,e^{-itH/h}\,\1_I(-h^2\Delta)
+ =\1_{(3I)^c}(-h^2\Delta)\,\1_{2I}(H)\,e^{-itH/h}\,\1_I(-h^2\Delta)\\
+ +\1_{(3I)^c}(-h^2\Delta)\,e^{-itH/h}\,\1_{(2I)^c}(H)\,\1_I(-h^2\Delta) .
+\end{multline*}
+The first term on the right contains the operator of the first term
+of the claim, and the second contains that of the second term. The
+other factors have norm at most one. Therefore
+\begin{equation}\label{eq:shell-persistence}
+ \|\1_{(3I)^c}(-h^2\Delta)\,e^{-itH/h}\,\1_I(-h^2\Delta)\|=O(h^N)
+\end{equation}
+for all $t\in\RR$.
+
+\smallskip\noindent\textbf{Step 5. Separating planes.}
+In this step we reduce~\eqref{eq:sets} to the case in which $S_1$ and
+$S_2$ lie on opposite sides of a plane through the origin.
+
+Suppose first that the kinetic energies in $S_1$ and $S_2$ are a fixed
+distance apart, that is, for some $\beta>0$,
+\[
+ \big||p_1|^2-|p_2|^2\big|\ge\beta,\qquad p_1\in S_1,\ p_2\in S_2 .
+\]
+Then~\eqref{eq:sets} follows from~\eqref{eq:shell-persistence}, for all
+$t\in\RR$. Indeed, since $S_1$ is compact, its kinetic energies lie in
+a bounded interval. We cover this interval by $O(h^{-\theta})$
+disjoint intervals $I_i$ of length $16C_Jh^\theta$ and keep those that
+contain the kinetic energy of a point of $S_1$. Then
+$\1_{S_1}=\sum_i\1_{I_i}(-h^2\Delta)\,\1_{S_1}$. The interval $3I_i$
+extends by $16C_Jh^\theta$ beyond $I_i$ on either side, so each of its
+points is within $32C_Jh^\theta$ of the kinetic energy of a point of
+$S_1$. For $32C_Jh^\theta<\beta$ it therefore contains no kinetic
+energy of $S_2$, that is,
+$\1_{S_2}=\1_{S_2}\,\1_{(3I_i)^c}(-h^2\Delta)$. Hence
+\[
+ \1_{S_2}\,e^{-itH/h}\,\1_{S_1}
+ =\sum_i\1_{S_2}\,\1_{(3I_i)^c}(-h^2\Delta)\,e^{-itH/h}\,
+ \1_{I_i}(-h^2\Delta)\,\1_{S_1} .
+\]
+By~\eqref{eq:shell-persistence} each of the $O(h^{-\theta})$ terms is
+$O(h^N)$ in norm, uniformly in $i$ and $t$. Since $N$ is arbitrary,
+this gives~\eqref{eq:sets}.
+
+In particular we may take $S_2$ bounded. Indeed, let
+$S_1\subset\{|p|\le c_0\}$. The part of $S_2$ in $\{|p|\ge c_0+1\}$ has
+kinetic energies at least $(c_0+1)^2$, which are separated from those
+of $S_1$, so the first case applies to it. The remaining part of $S_2$
+is compact. From now on $S_1$ and $S_2$ are both compact.
+
+Let $p_1\in S_1$ and $p_2\in S_2$. Then $p_1\ne p_2$. If
+$|p_1|\ne|p_2|$, the two kinetic energies differ. If $|p_1|=|p_2|$, put
+$v=p_1-p_2$. Then $p_1\cdot v-p_2\cdot v=|v|^2$ and
+$p_1\cdot v+p_2\cdot v=|p_1|^2-|p_2|^2=0$, so
+\[
+ p_1\cdot v=\tfrac12|v|^2>0,\qquad p_2\cdot v=-\tfrac12|v|^2<0 .
+\]
+Thus $p_1$ and $p_2$ lie strictly on opposite sides of the plane
+through the origin with normal $v$. The two inequalities persist under
+a small change of the direction of $v$, and the directions of the
+integer vectors are dense. Hence there is $0\ne k_0\in\ZZ^3$ with
+\[
+ p_1\cdot k_0>0>p_2\cdot k_0 .
+\]
+Moreover $p_1\ne0$ in this case.
+
+Both alternatives are stable under small changes of $p_1$ and $p_2$.
+Hence there is $r>0$, depending on the pair $(p_1,p_2)$, such that the
+closed balls $\mathcal B_1$ and $\mathcal B_2$ of radius $2r$ about
+$p_1$ and $p_2$ have one of the following two properties.
+\begin{enumerate}
+\item[(a)] The kinetic energies in $\mathcal B_1$ and $\mathcal B_2$ are
+a positive distance apart.
+\item[(b)] There are $0\ne k_0\in\ZZ^3$ and constants $\eta_0>0$ and
+$0<c_1<c_2$ such that
+\[
+ \mathcal B_1\subset\{p\cdot k_0\ge\eta_0\}\cap\{2c_1\le|p|\le c_2/2\},
+ \qquad\mathcal B_2\subset\{p\cdot k_0<0\} .
+\]
+\end{enumerate}
+The products of the open balls of radius $r$ about $p_1$ and $p_2$
+cover the compact set $S_1\times S_2$, so finitely many of them
+suffice. Let $r_*$ be the smallest of their radii. We cover $S_1$ by
+finitely many closed balls of radius $r_*$ with centers in $S_1$, and
+$S_2$ in the same way. Take a ball $\mathcal B$ of the first cover and
+a ball $\mathcal B'$ of the second. The pair of their centers lies in
+one of the finitely many products, and therefore
+$\mathcal B\times\mathcal B'$ lies in the corresponding product
+$\mathcal B_1\times\mathcal B_2$. Thus the sets
+$S_1\cap\mathcal B$ and $S_2\cap\mathcal B'$ have property~(a)
+or~(b).
+
+Since $S_1$ is the union of the sets $S_1\cap\mathcal B$, the function
+$\1_{S_1}$ is a sum of indicator functions of disjoint subsets of
+these sets, and similarly for $\1_{S_2}$. Hence
+\[
+ \|\1_{S_2}\,e^{-itH/h}\,\1_{S_1}\|
+ \le\sum_{\mathcal B,\mathcal B'}
+ \|\1_{S_2\cap\mathcal B'}\,e^{-itH/h}\,\1_{S_1\cap\mathcal B}\| .
+\]
+The number of terms does not depend on $h$. The terms with
+property~(a) were treated in the first case. It therefore suffices to
+prove~\eqref{eq:sets} when, for some $k_0$ and constants $\eta_0>0$
+and $0<c_1<c_2$,
+\[
+ S_1\subset\{p\cdot k_0\ge\eta_0\},\qquad
+ S_2\subset\{p\cdot k_0<0\},\qquad
+ S_1\subset\{2c_1\le|p|\le c_2/2\}.
+\]
+
+\begin{figure}[t]
+\centering
+\definecolor{lindblue}{HTML}{257DE0}
+\definecolor{lindorange}{HTML}{F47230}
+\begin{tikzpicture}[>=stealth,font=\footnotesize,scale=1.25]
+\fill[lindorange!10] (-0.5,2.4) rectangle (6.4,3.0);
+\draw[lindorange,line width=0.9pt,dash pattern=on 4pt off 2.5pt] (-0.5,2.4)--(6.4,2.4);
+\node[anchor=south east,inner sep=2pt] at (6.4,2.4) {$p\cdot k_0\ge\eta_0$};
+\fill[black!9] (1.4,-0.3) rectangle (5.7,0.3);
+\node[anchor=south,inner sep=2pt] at (1.9,0.3) {$\mathcal Y$};
+\begin{scope}
+\clip (-0.5,-1.75) rectangle (6.4,3.0);
+\fill[black!22,even odd rule] (0,0) circle (4.1485) (0,0) circle (3.856);
+\draw[black!50,line width=0.4pt] (0,0) circle (4.1485) (0,0) circle (3.856);
+\end{scope}
+\node[anchor=east,inner sep=2pt] at (3.52,-1.45) {$|p|^2=E$};
+\draw[->,line width=0.5pt] (-0.5,0)--(6.4,0) node[right] {$\varpi$};
+\draw[->,line width=0.5pt] (0,-1.75)--(0,3.2) node[above] {$k_0$};
+\fill (0,0) circle (1.1pt) node[below left=-1pt] {$0$};
+\draw[lindblue,line width=0.5pt] (4,-1.75)--(4,3.0);
+\node[anchor=north,inner sep=2pt] at (4,-1.75) {$p_0+W$};
+\draw[lindblue,line width=1.8pt] (4,-1.1)--(4,1.1);
+\foreach \y in {-1.4,1.4,1.8,2.2,2.6}
+  \draw[black!55,fill=white,line width=0.4pt] (4,\y) circle (1.3pt);
+\foreach \y in {-1.0,-0.6,-0.2,0.6,1.0}
+  \fill[lindblue!60!black] (4,\y) circle (1.3pt);
+\fill (4,0.2) circle (1.5pt);
+\node[anchor=west,inner sep=3pt] at (4,0.2) {$p_0$};
+\node[anchor=west,inner sep=3pt] at (4,0.78) {$\mathcal C$};
+\draw[|<->|,line width=0.4pt] (4.85,0)--(4.85,1.1);
+\node[anchor=west,inner sep=2pt] at (4.85,0.62) {$\varrho$};
+\draw[black!60,->,line width=0.5pt,dash pattern=on 2pt off 1.5pt] (4,-0.6)--(4.95,-1.05);
+\draw[black!75,line width=0.6pt] (4.42,-0.72)--(4.56,-0.92) (4.56,-0.72)--(4.42,-0.92);
+\node[anchor=west,inner sep=2pt] at (4.95,-1.05) {$k\notin W$};
+\end{tikzpicture}
+\caption{The geometry of Step~6 in the plane spanned by $\varpi$ and
+$k_0$. The corridor $\mathcal Y$ (light gray) is a strip about the plane
+$k_0^\perp$. The plane $p_0+W$ is nearly tangent to the kinetic energy
+shell (dark gray), and its lattice momenta in the shell form
+$\mathcal C$ (thick). Shifts with $k\notin W$ do not occur in $Z$
+(crossed arrow), so the state stays in $\mathcal C$, far below the
+level $\eta_0$ (dashed).}
+\label{fig:corridor}
+\end{figure}
+
+\smallskip\noindent\textbf{Step 6. Evolution from the corridor.}
+Let $\mathcal Y$ be the corridor of lattice momenta with
+\[
+ |p\cdot k_0|\le2\pi Dh^{1-\delta}|k_0|,\qquad c_1\le|p|\le c_2 .
+\]
+Its width includes every shift of $Z$ that can cross the plane. Fix
+$p_0\in\mathcal Y$ and put $E=|p_0|^2$. We show that, uniformly in
+$p_0$,
+\begin{equation}\label{eq:corridor}
+ \|\1_{\{p\cdot k_0\ge\eta_0\}}e^{-itH/h}\delta_{p_0}\|=O(h^N),
+ \qquad|t|\le h^{-m}.
+\end{equation}
+We approximate the direction of $p_0$ by a rational one. A related use
+of rational resonances for classical trajectories is given
+in~\cite[Sec.~3]{bounemoura2011}. Let $e$ be the unit vector along the projection of $p_0$ to the plane
+$k_0^\perp$, and let $e'\perp e$ be a unit vector in that plane. The
+lattice $\ZZ^3\cap k_0^\perp$ has rank two, with a covolume $v_0$
+depending only on $k_0$. By Minkowski's theorem, for any $C_1>0$ and
+small $h$ it contains a vector $\varpi$ with
+\[
+ 0<\varpi\cdot e\le C_1h^{-\delta},\qquad
+ |\varpi\cdot e'|\le\frac{v_0h^\delta}{C_1}\le\frac12 .
+\]
+Let $W=\varpi^\perp$, a plane containing $k_0$, and let $P_W$ be the
+orthogonal projection onto it. Then $|\varpi|\le2C_1h^{-\delta}$.
+Since $p_0$ lies within $2\pi Dh^{1-\delta}$ of $k_0^\perp$, for small $h$
+\[
+ p_0\cdot\frac{\varpi}{|\varpi|}\ge\frac{c_1}2,\qquad
+ |P_Wp_0|\le2\pi Dh^{1-\delta}+\frac{c_2v_0h^\delta}{C_1|\varpi|} .
+\]
+Let $\mathcal C$ consist of the lattice momenta $p$ with
+\[
+ p-p_0\in W,\qquad\big||p|^2-E\big|\le24C_Jh^\theta .
+\]
+On $\mathcal C$ the component $p\cdot\varpi$ is constant. Hence
+$|P_Wp|^2=|P_Wp_0|^2+|p|^2-E$ and
+\[
+ |P_Wp|\le\varrho:=|P_Wp_0|+\sqrt{32C_J}\,h^{\theta/2} .
+\]
+See Figure~\ref{fig:corridor}.
+
+We claim that every shift of $Z$ from $\mathcal C$ belongs to $W$ if
+$C_1=4c_2v_0D/c_1$. Let $p\in\mathcal C$ and $k\notin W$ with
+$|k|\le Dh^{-\delta}$. Then $|k\cdot\varpi|\ge1$, and the midpoint $\xi=p+\pi hk$
+satisfies
+\[
+ |\xi\cdot k|\ge\frac{c_1}{2|\varpi|}-\varrho Dh^{-\delta}-\pi D^2h^{1-2\delta}
+ \ge\frac{c_1}{4|\varpi|}-3\pi D^2h^{1-2\delta}
+ -D\sqrt{32C_J}\,h^{\theta/2-\delta} .
+\]
+The first term on the right is at least $c\,h^\delta$. The other two
+are $O(h^{1-2\delta}+h^{\theta/2-\delta})=o(h^\delta)$, because
+$\delta<\theta/4$. Since $a>\delta$, this
+contradicts~\eqref{eq:resonant} for small $h$.
+
+Thus $Z\1_{\mathcal C}$ has range in the momenta of $p_0+W$, and those
+not in $\mathcal C$ lie outside the shell. Put
+$u_t=e^{-itH/h}\delta_{p_0}$ and let $I$ be the interval of length
+$16C_Jh^\theta$ centered at $E$. Since $-h^2\Delta$ is diagonal,
+\[
+ \Big|\frac{\dd}{\dd t}\|\1_{\mathcal C^c}u_t\|^2\Big|
+ =\frac2h\big|\Im\langle\1_{\mathcal C^c}u_t,Z\1_{\mathcal C}u_t\rangle\big|
+ \le\frac2h\,\|Z\|\,\|\1_{(3I)^c}(-h^2\Delta)u_t\| .
+\]
+By~\eqref{eq:shell-persistence} the right side is $O(h^N)$ for every
+$N$. Hence $\|\1_{\mathcal C^c}u_t\|=O(h^N)$ for $|t|\le h^{-m}$.
+Finally $|p\cdot k_0|\le|k_0|\varrho=o(1)$ on $\mathcal C$, because
+$k_0\in W$. This proves~\eqref{eq:corridor}.
+
+\smallskip\noindent\textbf{Step 7. Crossing a plane.}
+Let $u_t=e^{-itH/h}f$ with a unit vector $f$ supported in $S_1$,
+and let $D_-$ project onto $p\cdot k_0<0$. Since $-h^2\Delta$ commutes with $D_-$
+and all shifts are at most $2\pi Dh^{1-\delta}$, only momenta with
+$|p\cdot k_0|\le2\pi Dh^{1-\delta}|k_0|$ enter $[H,D_-]$. Outside the annulus
+$c_1\le|p|\le c_2$ they are negligible
+by~\eqref{eq:shell-persistence}. Hence
+\[
+ \Big|\frac{\dd}{\dd t}\|D_-u_t\|^2\Big|
+ \le\frac2h\,\|Z\|\,\|\1_{\mathcal Y}u_t\|^2+O(h^N) .
+\]
+The corridor contains $O(h^{-3})$ lattice momenta.
+Taking the adjoint in~\eqref{eq:corridor} and summing over them gives
+$\|\1_{\mathcal Y}e^{-itH/h}\1_{S_1}\|=O(h^N)$ for $|t|\le h^{-m}$.
+Therefore $\|D_-u_t\|=O(h^N)$, which is~\eqref{eq:sets}. The
+numbers of balls, energy intervals and lattice momenta grow at most
+polynomially in $h^{-1}$, and all bounds are uniform in the fiber.
+\end{proof}
+
+\begin{thebibliography}{10}
+
+\bibitem{kohn1965self}
+W.~Kohn and L.~J.~Sham,
+\href{https://doi.org/10.1103/PhysRev.140.A1133}{Self-consistent
+equations including exchange and correlation effects},
+Phys.~Rev. \textbf{140} (1965), A1133--A1138.
+
+\bibitem{benguria1981thomas}
+R.~Benguria, H.~Brezis and E.~H.~Lieb,
+\href{https://doi.org/10.1007/BF01942059}{The Thomas--Fermi--von
+Weizs\"acker theory of atoms and molecules},
+Comm. Math. Phys. \textbf{79} (1981), 167--180.
+
+\bibitem{thomas1927}
+L.~H.~Thomas,
+\href{https://doi.org/10.1017/S0305004100011683}{The calculation of
+atomic fields},
+Proc. Cambridge Philos. Soc. \textbf{23} (1927), 542--548.
+
+\bibitem{fermi1927}
+E.~Fermi,
+Un metodo statistico per la determinazione di alcune propriet\`a
+dell'atomo,
+Rend. Accad. Naz. Lincei \textbf{6} (1927), 602--607.
+
+\bibitem{weizsacker1935}
+C.~F.~von~Weizs\"acker,
+Zur Theorie der Kernmassen,
+Z.~Phys. \textbf{96} (1935), 431--458.
+
+\bibitem{kirzhnits1957}
+D.~A.~Kirzhnits,
+\href{https://jetp.ras.ru/cgi-bin/e/index/e/5/1/p64?a=list}{Quantum
+corrections to the Thomas--Fermi equation},
+Sov.\ Phys. JETP \textbf{5} (1957), 64. Russian original in
+Zh. Eksp. Teor. Fiz. \textbf{32} (1957), 115.
+
+\bibitem{parr1989density}
+R.~G.~Parr and W.~Yang,
+\emph{Density-Functional Theory of Atoms and Molecules},
+Oxford University Press, New York, 1989,
+\href{https://doi.org/10.1093/oso/9780195092769.003.0008}{Sec.~6.7,
+pp.~127--132} and
+\href{https://doi.org/10.1093/oso/9780195092769.005.0017}{Appendix~D,
+pp.~265--270}.
+
+\bibitem{hodges1973quantum}
+C.~H.~Hodges,
+\href{https://doi.org/10.1139/p73-189}{Quantum corrections to the
+Thomas--Fermi approximation---the Kirzhnits method},
+Can.~J.~Phys. \textbf{51} (1973), 1428--1437.
+
+\bibitem{murphy1981sixth}
+D.~R.~Murphy,
+\href{https://doi.org/10.1103/PhysRevA.24.1682}{Sixth-order term of the
+gradient expansion of the kinetic-energy density functional},
+Phys.~Rev.~A \textbf{24} (1981), 1682--1688.
+
+\bibitem{lieb1983density}
+E.~H.~Lieb,
+\href{https://doi.org/10.1002/qua.560240302}{Density functionals for
+Coulomb systems},
+Int.~J.~Quantum Chem. \textbf{24} (1983), 243--277.
+
+\bibitem{lewin2023universal}
+M.~Lewin, E.~H.~Lieb and R.~Seiringer,
+\href{https://doi.org/10.1007/978-3-031-22340-2_3}{Universal functionals
+in density functional theory},
+in \emph{Density Functional Theory} (\'E.~Canc\`es and G.~Friesecke,
+eds.), Springer, 2023, pp.~115--182.
+
+\bibitem{lindhard1954}
+J.~Lindhard,
+\href{https://gymarkiv.sdu.dk/MFM/kdvs/mfm\%2020-29/mfm-28-8.pdf}{On the
+properties of a gas of charged particles},
+Dan. Mat. Fys. Medd. \textbf{28} (1954), no.~8, 1--57.
+
+\bibitem{reed1978methods}
+M.~Reed and B.~Simon,
+\emph{Methods of Modern Mathematical Physics IV: Analysis of Operators},
+Academic Press, New York, 1978.
+
+\bibitem{lewin2024spectral}
+M.~Lewin,
+\href{https://doi.org/10.1007/978-3-031-66878-4}{\emph{Spectral Theory
+and Quantum Mechanics}}, Universitext, Springer, Cham, 2024.
+
+\bibitem{moser1965}
+J.~Moser,
+\href{https://doi.org/10.1090/S0002-9947-1965-0182927-5}{On the
+volume elements on a manifold},
+Trans. Amer. Math. Soc. \textbf{120} (1965), 286--294.
+
+\bibitem{bokanowski1996decomposition}
+O.~Bokanowski and B.~Gr\'ebert,
+\href{https://doi.org/10.1142/S021820259600016X}{A decomposition theorem
+for wave functions in molecular quantum chemistry},
+Math. Models Methods Appl. Sci. \textbf{6} (1996), 437--466.
+
+\bibitem{bokanowski1996deformations}
+O.~Bokanowski and B.~Gr\'ebert,
+\href{https://doi.org/10.1063/1.531468}{Deformations of density functions
+in molecular quantum chemistry},
+J.~Math. Phys. \textbf{37} (1996), 1553--1573.
+
+\bibitem{bokanowski1998utilization}
+O.~Bokanowski and B.~Gr\'ebert,
+\href{https://doi.org/10.1002/(SICI)1097-461X(1998)68:4\%3C221::AID-QUA1\%3E3.0.CO;2-X}{Utilization
+of deformations in molecular quantum chemistry and application to density
+functional theory},
+Int.~J.~Quantum Chem. \textbf{68} (1998), 221--231.
+
+\bibitem{gilbarg2001}
+D.~Gilbarg and N.~S.~Trudinger,
+\href{https://doi.org/10.1007/978-3-642-61798-0}{\emph{Elliptic Partial
+Differential Equations of Second Order}}, reprint of the 1998 edition,
+Classics in Mathematics, Springer, Berlin, 2001.
+
+\bibitem{simon2005functional}
+B.~Simon,
+\emph{Functional Integration and Quantum Physics}, 2nd ed.,
+AMS Chelsea Publishing, Providence, RI, 2005.
+
+\bibitem{dimassi1999spectral}
+M.~Dimassi and J.~Sj\"ostrand,
+\emph{Spectral Asymptotics in the Semi-Classical Limit},
+London Math. Soc. Lecture Note Ser. \textbf{268},
+Cambridge University Press, Cambridge, 1999.
+
+\bibitem{davies1995spectral}
+E.~B.~Davies,
+\emph{Spectral Theory and Differential Operators},
+Cambridge Studies in Advanced Mathematics \textbf{42},
+Cambridge University Press, Cambridge, 1995.
+
+\bibitem{bounemoura2011}
+A.~Bounemoura and J.-P.~Marco,
+\href{https://doi.org/10.1088/0951-7715/24/1/005}{Improved exponential
+stability for near-integrable quasi-convex Hamiltonians},
+Nonlinearity \textbf{24} (2011), 97--112.
+
+\bibitem{ivrii2018}
+V.~Ivrii,
+\href{https://doi.org/10.1007/978-3-030-37326-9_12}{Complete
+semiclassical spectral asymptotics for periodic and almost periodic
+perturbations of constant operators},
+in \emph{Differential Equations on Manifolds and Mathematical Physics}
+(V.~M.~Manuilov, A.~S.~Mishchenko, V.~E.~Nazaikinskii, B.-W.~Schulze and
+W.~Zhang, eds.), Trends in Mathematics, Springer, Cham, 2021,
+pp.~183--201, Theorem~1.4 and Corollary~1.5;
+\href{https://arxiv.org/abs/1808.01619}{arXiv:1808.01619}.
+
+\bibitem{zworski2012}
+M.~Zworski,
+\href{https://doi.org/10.1090/gsm/138}{\emph{Semiclassical Analysis}},
+Graduate Studies in Mathematics \textbf{138}, American Mathematical
+Society, Providence, RI, 2012.
+
+\bibitem{sobolev2005}
+A.~V.~Sobolev,
+\href{https://doi.org/10.1007/s00023-005-0198-8}{Integrated density of
+states for the periodic Schr\"odinger operator in dimension two},
+Ann. Henri Poincar\'e \textbf{6} (2005), 31--84.
+
+\bibitem{parnovski2012}
+L.~Parnovski and R.~Shterenberg,
+\href{https://doi.org/10.4007/annals.2012.176.2.8}{Complete asymptotic
+expansion of the integrated density of states of multidimensional
+almost-periodic Schr\"odinger operators},
+Ann. of Math. (2) \textbf{176} (2012), 1039--1096.
+
+\bibitem{parnovski2016}
+L.~Parnovski and R.~Shterenberg,
+\href{https://doi.org/10.1215/00127094-3166415}{Complete asymptotic
+expansion of the spectral function of multidimensional almost-periodic
+Schr\"odinger operators},
+Duke Math.~J. \textbf{165} (2016), 509--561.
+
+\bibitem{galkowski2023}
+J.~Galkowski, L.~Parnovski and R.~Shterenberg,
+\href{https://doi.org/10.1007/s00039-023-00650-x}{Classical wave methods
+and modern gauge transforms: spectral asymptotics in the one dimensional
+case},
+Geom. Funct. Anal. \textbf{33} (2023), 1454--1538.
+
+\bibitem{bambusi2022}
+D.~Bambusi, B.~Langella and R.~Montalto,
+\href{https://doi.org/10.1016/j.jde.2022.02.024}{Growth of Sobolev norms
+for unbounded perturbations of the Schr\"odinger equation on flat tori},
+J.~Differential Equations \textbf{318} (2022), 344--358.
+
+\bibitem{bounemoura2010}
+A.~Bounemoura,
+\href{https://doi.org/10.1016/j.jde.2010.06.004}{Nekhoroshev estimates
+for finitely differentiable quasi-convex Hamiltonians},
+J.~Differential Equations \textbf{249} (2010), 2905--2920.
+
+\end{thebibliography}
+\end{document}
